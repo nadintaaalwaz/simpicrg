@@ -4,18 +4,21 @@
     <meta charset="UTF-8">
     <title>Login - SIMPI-CRG</title>
 
-    <!-- Tambahkan ini jika menggunakan ikon Flaticon UIcons -->
+    <!-- Flaticon UIcons -->
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
+
     <style>
         body {
             margin: 0;
             font-family: Arial, sans-serif;
             background: #f5f5f5;
         }
+
         .container {
             display: flex;
             height: 100vh;
         }
+
         .sidebar {
             background-color: #600000;
             width: 20%;
@@ -25,30 +28,37 @@
             color: white;
             flex-direction: column;
         }
+
         .sidebar img {
             width: 230px;
             margin-bottom: 550px;
         }
+
         .content {
             width: 75%;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-direction: column;
+            padding: 20px;
         }
+
         .login-box {
             background-color: #600000;
             padding: 50px;
             border-radius: 20px;
             color: white;
             width: 400px;
+            max-width: 100%;
         }
+
         .login-box h2 {
             text-align: center;
             margin-bottom: 30px;
             font-size: 30px;
             font-weight: bold;
         }
+
         input[type="email"],
         input[type="password"] {
             width: 80%;
@@ -58,6 +68,7 @@
             border-radius: 50px;
             display: block;
         }
+
         button {
             background-color: white;
             color: #600000;
@@ -66,12 +77,15 @@
             border-radius: 20px;
             cursor: pointer;
             margin-top: 10px;
+            font-size: 16px;
         }
+
         .register-link {
             margin-top: 15px;
             text-align: center;
-            font-size: 14px;
+            font-size: 16px;
         }
+
         .register-link a {
             background: white;
             color: #600000;
@@ -79,12 +93,15 @@
             border-radius: 15px;
             text-decoration: none;
         }
+
         .content h3 {
-            font-size: 30px;
+            font-size: 22px;
             font-weight: bold;
             color: #600000;
-            margin-bottom : 20px;
+            margin-bottom: 20px;
+            text-align: center;
         }
+
         label {
             display: block;
             width: 80%;
@@ -92,10 +109,45 @@
             font-weight: bold;
             text-align: center;
         }
+
         .icon-user {
             text-align: center;
             font-size: 50px;
             margin-bottom: 10px;
+        }
+
+        /* Responsive Style */
+        @media screen and (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                padding: 20px 0;
+            }
+
+            .sidebar img {
+                margin-bottom: 20px;
+            }
+
+            .content {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .login-box {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            input[type="email"],
+            input[type="password"],
+            label {
+                width: 100%;
+            }
         }
     </style>
 </head>

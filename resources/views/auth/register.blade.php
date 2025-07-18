@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <title>Registrasi - SIMPI-CRG</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-straight/css/uicons-regular-straight.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
     <style>
         * {
             box-sizing: border-box;
@@ -104,6 +106,7 @@
             border-radius: 20px;
             cursor: pointer;
             font-weight: bold;
+            font-size: 20px;
         }
     </style>
 </head>
@@ -113,12 +116,12 @@
         <div class="sidebar">
             <img src="/logo.png" alt="Logo">
             <ul>
-                <li>🏠 Dashboard</li>
-                <li>🕒 Presensi</li>
-                <li>📜 Riwayat</li>
-                <li>📥 Pengajuan Izin, Cuti, Sakit</li>
-                <li>👤 Profile</li>
-                <li style="margin-top: 100px;">🔓 Logout</li>
+                <li><i class="fas fa-home"></i> Dashboard</li>
+                <li><i class="fas fa-pen"></i> Presensi</li>
+                <li><i class="fas fa-file-alt"></i> Pengajuan</li>
+                <li><i class="fas fa-history"></i> Riwayat</li>
+                <li><i class="fas fa-user"></i> Profile</li>
+                <li style="margin-top: 100px;"><i class="fas fa-sign-out-alt"></i> Logout</li>
             </ul>
         </div>
 
@@ -129,8 +132,10 @@
 
             <form action="{{ url('/register') }}" method="POST" enctype="multipart/form-data" class="register-box">
                 @csrf
-                <h2><i class="fa fa-user"></i> Registrasi</h2>
-
+                <h2 style="display: flex; flex-direction: column; align-items: center;">
+                    <i class="fa fa-user" style="font-size: 40px; margin-bottom: 10px;"></i>
+                    Registrasi
+                </h2>
                 <div class="form-group">
                     <label for="name">Nama Lengkap</label>
                     <input type="text" name="name" required>
