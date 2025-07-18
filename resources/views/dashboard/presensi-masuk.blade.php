@@ -1,18 +1,14 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Presensi Masuk</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', sans-serif;
             background-color: #f2f2f2;
         }
 
@@ -22,16 +18,16 @@
         }
 
         .sidebar {
-            width: 240px;
-            background-color: #600000;
+            width: 250px;
+            background-color: #6A1B1A;
             color: white;
-            padding: 20px;
+            padding: 20px 0;
         }
 
         .sidebar img {
-            width: 120px;
-            margin: 0 auto 30px;
             display: block;
+            margin: 0 auto 20px;
+            width: 100px;
         }
 
         .sidebar ul {
@@ -40,46 +36,67 @@
         }
 
         .sidebar ul li {
-            margin: 20px 0;
+            padding: 12px 20px;
             font-size: 16px;
+        }
+
+        .sidebar ul li:hover {
+            background-color: #8b2c2a;
+            cursor: pointer;
         }
 
         .sidebar ul li i {
             margin-right: 10px;
         }
 
-        .main {
+        .sidebar form.logout-form {
+            margin-top: 100px;
+            padding: 0 20px;
+        }
+
+        .sidebar form.logout-form button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 12px 0;
+            text-align: left;
+            width: 100%;
+        }
+
+        .content {
             flex: 1;
-            background-color: white;
-            padding: 30px;
+            padding: 40px;
         }
 
         .header {
             display: flex;
             align-items: center;
-            font-size: 16px;
+            font-size: 20px;
             font-weight: bold;
-            color: #600000;
-            margin-bottom: 30px;
+            color: #6A1B1A;
+            margin-bottom: 20px;
         }
 
         .header i {
             margin-right: 10px;
-            cursor: pointer;
         }
 
-        .form-box {
-            background-color: #781f1f;
+        .form-container {
+            background-color: #6A1B1A;
             color: white;
             padding: 30px;
-            width: 500px;
-            margin: 0 auto;
             border-radius: 20px;
+            width: 500px;
+            max-width: 90%;
+            margin: 0 auto;
+            text-align: left;
         }
 
-        .form-box h3 {
+        .form-container h3 {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .form-group {
@@ -93,44 +110,33 @@
         }
 
         .form-group input[type="text"],
-        .form-group input[type="file"] {
+        .form-group select {
             width: 100%;
-            padding: 8px;
-            border-radius: 15px;
+            padding: 10px;
             border: none;
+            border-radius: 6px;
+        }
+
+        .form-group input[type="file"] {
+            padding: 5px;
         }
 
         .note {
-            font-size: 11px;
-            margin-top: -10px;
-            margin-bottom: 15px;
+            font-size: 12px;
             color: #ddd;
+            margin-top: -10px;
+            margin-bottom: 10px;
         }
 
         .form-group button {
-            width: 100%;
-            padding: 10px;
             background-color: white;
-            color: #781f1f;
-            font-weight: bold;
+            color: #6A1B1A;
             border: none;
-            border-radius: 15px;
+            padding: 10px 20px;
+            border-radius: 6px;
             cursor: pointer;
-        }
-
-        @media screen and (max-width: 768px) {
-            .form-box {
-                width: 90%;
-            }
-
-            .sidebar {
-                width: 100%;
-                text-align: center;
-            }
-
-            .container {
-                flex-direction: column;
-            }
+            font-weight: bold;
+            float: right;
         }
     </style>
 </head>
@@ -138,57 +144,61 @@
     <div class="container">
         <!-- Sidebar -->
         <div class="sidebar">
-            <img src="{{ asset('logo.png') }}" alt="Logo">
+            <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
-                <li><i class="fas fa-home"></i> <a href="{{ route('dashboard.karyawan') }}" style="color: white; text-decoration: none;">Dashboard</a></li>
-                <li><i class="fas fa-pen"></i> <a href="{{ route('presensi.index') }}" style="color: white; text-decoration: none;">Presensi</a></li>
+                <li><i class="fas fa-home"></i> Dashboard</li>
+                <li><i class="fas fa-pen"></i> Presensi</li>
+                <li><i class="fas fa-file-alt"></i> Pengajuan</li>
                 <li><i class="fas fa-history"></i> Riwayat</li>
-                <li><i class="fas fa-file-alt"></i> Pengajuan Izin, Cuti, Sakit</li>
                 <li><i class="fas fa-user"></i> Profile</li>
             </ul>
 
-            <form action="{{ route('logout') }}" method="POST" style="margin-top: 50px;">
+            <!-- Logout Form -->
+            <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
-                <button type="submit" style="background: none; border: none; color: white; font-size: 16px; cursor: pointer;">
-                    <i class="fas fa-sign-out-alt"></i> Logout
-                </button>
+                <button type="submit"><i class="fas fa-sign-out-alt"></i> Logout</button>
             </form>
         </div>
 
-        <!-- Main Content -->
-        <div class="main">
+        <!-- Content -->
+        <div class="content">
             <div class="header">
-                <a href="{{ route('dashboard.karyawan') }}"><i class="fas fa-arrow-left"></i></a>
+                <a href="{{ route('presensi.index') }}" style="color: #6A1B1A; text-decoration: none;">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
                 PRESENSI MASUK
             </div>
 
-            <div class="form-box">
+            <div class="form-container">
                 <h3>From Presensi Masuk</h3>
                 <form action="#" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="form-group">
-                        <label>Nama Lengkap</label>
-                        <input type="text" name="nama" required>
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama">
                     </div>
                     <div class="form-group">
-                        <label>Divisi</label>
-                        <input type="text" name="divisi" required>
+                        <label for="divisi">Divisi</label>
+                        <input type="text" id="divisi" name="divisi">
                     </div>
                     <div class="form-group">
-                        <label>Jenis Kelamin</label>
-                        <input type="text" name="gender" required>
+                        <label for="jenis_kelamin">Jenis Kelamin</label>
+                        <select id="jenis_kelamin" name="jenis_kelamin">
+                            <option value="">-- Pilih --</option>
+                            <option value="L">Laki-laki</option>
+                            <option value="P">Perempuan</option>
+                        </select>
                     </div>
                     <div class="form-group">
-                        <label>Upload Foto</label>
-                        <input type="file" name="foto" accept=".jpg,.jpeg,.png" required>
-                        <div class="note">Hanya Dapat Upload Foto Format JPG, JPEG, PNG.</div>
+                        <label for="foto">Upload Foto</label>
+                        <input type="file" id="foto" name="foto">
+                        <div class="note">Hanya dapat upload foto format JPG, JPEG, PNG.</div>
                     </div>
                     <div class="form-group">
                         <button type="submit">Submit</button>
                     </div>
                 </form>
             </div>
-
         </div>
     </div>
 </body>
