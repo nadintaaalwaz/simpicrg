@@ -14,8 +14,8 @@ class AuthController extends Controller
     public function login(Request $request) {
         $credentials = $request->only('email', 'password');
 
-        if (!Auth::attempt($credentials)) {
-            return redirect()->intended('/');
+        if (Auth::attempt($credentials)) {
+            return redirect()->intended('/dashboard-karyawan'); // login berhasil
         }
 
         return back()->withErrors(['email' => 'Login gagal. Cek kembali email dan password.']);
@@ -23,5 +23,14 @@ class AuthController extends Controller
 
     public function registerForm() {
         return view('auth.register'); 
+    }
+
+    // ✅ Tambahkan method logout
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect('/login');
     }
 }

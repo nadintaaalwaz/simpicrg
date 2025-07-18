@@ -44,8 +44,9 @@
             margin-right: 10px;
         }
 
-        .sidebar ul li.logout {
-            margin-top: 100px;
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
         }
 
         .main {
@@ -135,18 +136,29 @@
             <img src="{{ asset('logo.png') }}" alt="Logo">
             <ul>
                 <li><i class="fas fa-home"></i> Dashboard</li>
-                <li><i class="fas fa-pen"></i> Presensi</li>
+                <li>
+                    <a href="{{ route('presensi.index') }}">
+                        <i class="fas fa-pen"></i> Presensi
+                    </a>
+                </li>
                 <li><i class="fas fa-file-alt"></i> Pengajuan</li>
                 <li><i class="fas fa-history"></i> Riwayat</li>
                 <li><i class="fas fa-user"></i> Profile</li>
-                <li class="logout"><i class="fas fa-sign-out-alt"></i> Logout</li>
             </ul>
+
+            <!-- ✅ Form logout -->
+            <form action="{{ route('logout') }}" method="POST" style="margin-top: 100px;">
+                @csrf
+                <button type="submit" style="background: none; border: none; color: white; font-size: 16px; cursor: pointer;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </form>
         </div>
 
         <!-- Main Content -->
         <div class="main">
             <div class="title">
-                <i class="fas fa-arrow-left"></i> DASHBOARD KARYAWAN
+                DASHBOARD KARYAWAN
             </div>
 
             <div class="search-bar">
