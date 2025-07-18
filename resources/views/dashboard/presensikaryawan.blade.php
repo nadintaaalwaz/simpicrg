@@ -134,25 +134,49 @@
             display: inline-block;
         }
 
+        .hamburger {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-size: 22px;
+            color: #6A1B1A;
+            padding: 10px 12px;
+            border-radius: 8px;
+            z-index: 1001;
+            cursor: pointer;
+        }
+
         @media (max-width: 768px) {
-            .cards {
-                flex-direction: column;
-                align-items: center;
-            }
-
             .sidebar {
-                width: 200px;
+                position: fixed;
+                top: 0;
+                left: -250px;
+                height: 100%;
+                z-index: 1000;
+                transition: left 0.3s ease;
             }
 
-            .card {
-                width: 80%;
+            .sidebar.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .content {
+                padding-top: 60px;
             }
         }
+
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Sidebar -->
+        <div class="hamburger" onclick="toggleSidebar(event)">
+            <i class="fas fa-bars"></i>
+        </div>
         <div class="sidebar">
             <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
@@ -173,12 +197,15 @@
         <!-- Content -->
         <div class="content">
             <div class="header">
+                <div class="hamburger" onclick="toggleSidebar(event)">
+                    <i class="fas fa-bars"></i>
+                </div>
                 <a href="{{ route('dashboard.karyawan') }}" style="color: #6A1B1A; text-decoration: none;">
                     <i class="fas fa-arrow-left" style="margin-right: 10px;"></i>
                 </a>
                 PRESENSI
             </div>
-
+            
             <div class="welcome">
                 HALO {{ strtoupper($nama) }} SELAMAT DATANG DI WEBSITE SIMPI-CRG
             </div>
@@ -201,4 +228,19 @@
         </div>
     </div>
 </body>
+    <script>
+        function toggleSidebar(event) {
+            event.stopPropagation(); 
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+
+        document.addEventListener('click', function (event) {
+            const sidebar = document.querySelector('.sidebar');
+            const hamburger = document.querySelector('.hamburger');
+
+            if (!sidebar.contains(event.target) && !hamburger.contains(event.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
 </html>
