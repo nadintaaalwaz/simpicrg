@@ -211,15 +211,20 @@
             </div>
 
             <div class="cards">
-                <div class="card">
-                    <div class="label">Presensi Masuk</div>
-                    <img src="{{ asset('images/calendar.png') }}" alt="calendar" width="50">
-                    <div class="value">{{ date('d') }}</div>
-                </div>
+                <!-- ✅ Link ditambahkan ke Presensi Masuk -->
+                <a href="{{ route('presensi.masuk') }}" style="text-decoration: none;">
+                    <div class="card">
+                        <div class="label">Presensi Masuk</div>
+                        <img src="{{ asset('images/calendar.png') }}" alt="calendar" width="50">
+                        <div class="value">{{ date('d') }}</div>
+                    </div>
+                </a>
+
                 <div class="card">
                     <div class="label">Presensi Kegiatan</div>
                     <img src="{{ asset('images/mail.png') }}" alt="mail" width="50">
                 </div>
+
                 <div class="card">
                     <div class="label">Presensi Keluar</div>
                     <img src="{{ asset('images/check.png') }}" alt="check" width="50">
@@ -228,6 +233,7 @@
         </div>
     </div>
 </body>
+<<<<<<< HEAD
     <script>
         function toggleSidebar(event) {
             event.stopPropagation(); 
@@ -244,3 +250,6 @@
         });
     </script>
 </html>
+=======
+</html>
+>>>>>>> f0820674a1c8a0ef6ca1577335416bd34db0fa43
