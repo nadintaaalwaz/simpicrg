@@ -1,51 +1,63 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Login - SIMPI-CRG</title>
-
     <!-- Flaticon UIcons -->
-    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
-
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css" />
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: #f5f5f5;
+            background: #f2f2f2;
         }
 
         .container {
             display: flex;
-            height: 100vh;
+            min-height: 100vh;
         }
 
         .sidebar {
+            width: 250px;
             background-color: #600000;
-            width: 20%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             color: white;
+            height: 100vh;
+            padding: 20px;
+            display: flex;
             flex-direction: column;
+            align-items: center;
         }
 
         .sidebar img {
-            width: 230px;
-            margin-bottom: 550px;
+            width: 100%;
+            margin-bottom: 20px;
         }
 
-        .content {
-            width: 75%;
+        .main-content {
+            flex: 1;
+            padding: 30px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            flex-direction: column;
-            padding: 20px;
+        }
+
+        .main-content h3 {
+            font-size: 22px;
+            font-weight: bold;
+            color: #600000;
+            margin-bottom: 20px;
+            text-align: center;
         }
 
         .login-box {
             background-color: #600000;
-            padding: 50px;
+            padding: 40px;
             border-radius: 20px;
             color: white;
             width: 400px;
@@ -54,19 +66,33 @@
 
         .login-box h2 {
             text-align: center;
-            margin-bottom: 30px;
-            font-size: 30px;
+            margin-bottom: 25px;
+            font-size: 26px;
             font-weight: bold;
+        }
+
+        .icon-user {
+            text-align: center;
+            font-size: 50px;
+            margin-bottom: 10px;
         }
 
         input[type="email"],
         input[type="password"] {
-            width: 80%;
-            padding: 20px;
-            margin: 8px auto;
+            width: 90%;
+            padding: 15px;
+            margin: 10px auto;
             border: none;
             border-radius: 50px;
             display: block;
+        }
+
+        label {
+            display: block;
+            width: 80%;
+            margin: 10px auto 0;
+            font-weight: bold;
+            text-align: center;
         }
 
         button {
@@ -76,8 +102,11 @@
             border: none;
             border-radius: 20px;
             cursor: pointer;
-            margin-top: 10px;
+            margin-top: 13px;
             font-size: 16px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .register-link {
@@ -94,48 +123,20 @@
             text-decoration: none;
         }
 
-        .content h3 {
-            font-size: 22px;
-            font-weight: bold;
-            color: #600000;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        label {
-            display: block;
-            width: 80%;
-            margin: 10px auto 0;
-            font-weight: bold;
-            text-align: center;
-        }
-
-        .icon-user {
-            text-align: center;
-            font-size: 50px;
-            margin-bottom: 10px;
-        }
-
-        /* Responsive Style */
+        /* Responsive: Sembunyikan sidebar, login full lebar */
         @media screen and (max-width: 768px) {
             .container {
-                flex-direction: column;
-                height: auto;
+                display: block;
+                min-height: auto;
             }
 
             .sidebar {
-                width: 100%;
-                height: auto;
-                padding: 20px 0;
+                display: none; /* hilangkan sidebar sama sekali */
             }
 
-            .sidebar img {
-                margin-bottom: 20px;
-            }
-
-            .content {
-                width: 100%;
+            .main-content {
                 padding: 20px;
+                width: 100%;
             }
 
             .login-box {
@@ -153,10 +154,12 @@
 </head>
 <body>
     <div class="container">
+        <!-- Sidebar dengan hanya logo -->
         <div class="sidebar">
-            <img src="/logo.png" alt="Logo"> {{-- Ganti logo sesuai file --}}
+            <img src="/logo.png" alt="Logo" />
         </div>
-        <div class="content">
+
+        <div class="main-content">
             <h3>SELAMAT DATANG DI WEBSITE SIMPI-CRG</h3>
             <form action="{{ url('/login') }}" method="POST" class="login-box">
                 @csrf
@@ -166,14 +169,12 @@
                 <h2>Login</h2>
 
                 <label for="email">Email</label>
-                <input type="email" name="email" placeholder="Email" required>
+                <input type="email" name="email" placeholder="Email" required />
 
                 <label for="password">Password</label>
-                <input type="password" name="password" placeholder="Password" required>
+                <input type="password" name="password" placeholder="Password" required />
 
-                <div style="text-align: center;">
-                    <button type="submit">Submit</button>
-                </div>
+                <button type="submit">Submit</button>
 
                 <div class="register-link">
                     Anda belum memiliki akun? <a href="{{ route('register') }}">Registrasi</a>

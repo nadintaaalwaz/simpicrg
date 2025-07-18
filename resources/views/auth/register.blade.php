@@ -22,7 +22,7 @@
             width: 250px;
             background-color: #600000;
             color: white;
-            height: 100vh;
+            height: 109vh;
             padding: 20px;
         }
         .sidebar img {
@@ -45,6 +45,7 @@
             font-weight: bold;
             color: #600000;
             margin-bottom: 20px;
+            font-size: 22px;
         }
         .title {
             text-align: center;
@@ -77,17 +78,33 @@
             text-align: left;
             font-weight: bold;
         }
-        .form-group input,
+        .form-group select {
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg width='10' height='7' viewBox='0 0 10 7' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23600000' stroke-width='2' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.2em center;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"],
+        .form-group input[type="file"],
         .form-group select {
             flex: 2;
             padding: 10px 15px;
             border: none;
             border-radius: 20px;
             outline: none;
+            background-color: white;
+            color: black;
+            font-family: Arial, sans-serif;
+            appearance: none;
+            background-repeat: no-repeat;
+            background-position: right 1.2em center;
         }
-        .form-group input[type="file"] {
-            border-radius: 0;
-        }
+
         .file-note {
             font-size: 11px;
             color: #fff;
@@ -121,13 +138,14 @@
                 <li><i class="fas fa-file-alt"></i> Pengajuan</li>
                 <li><i class="fas fa-history"></i> Riwayat</li>
                 <li><i class="fas fa-user"></i> Profile</li>
-                <li style="margin-top: 100px;"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                <li style="margin-top: 250px;"><i class="fas fa-sign-out-alt"></i> Logout</li>
             </ul>
         </div>
-
-        <!-- Main Content -->
+        
         <div class="main-content">
-            <div class="back"><i class="fas fa-arrow-left"></i> REGISTRASI</div>
+            <a href="{{ url('/login') }}" class="back" style="text-decoration: none;">
+                <i class="fas fa-arrow-left" style="margin-right: 10px;"></i> REGISTRASI
+            </a>
             <div class="title">SELAMAT DATANG DI WEBSITE SIMPI-CRG</div>
 
             <form action="{{ url('/register') }}" method="POST" enctype="multipart/form-data" class="register-box">
@@ -162,7 +180,6 @@
                         <option value="Produksi">Produksi</option>
                         <option value="Gudang">Gudang</option>
                         <option value="HRD">HRD</option>
-                        <!-- Tambahkan divisi lainnya sesuai kebutuhan -->
                     </select>
                 </div>
 
@@ -178,7 +195,7 @@
                 <div class="file-note">Hanya mendukung JPG, JPEG, IMG MAX 2 MB</div>
 
                 <div class="submit-btn">
-                    <button type="submit">Daftar</button>
+                    <button type="submit">Registrasi</button>
                 </div>
             </form>
         </div>
