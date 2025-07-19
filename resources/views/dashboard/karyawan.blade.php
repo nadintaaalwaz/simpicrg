@@ -18,27 +18,17 @@
         }
 
         .sidebar {
-            width: 240px;
-            background-color: #600000;
+            width: 250px;
+            background-color: #6A1B1A;
             color: white;
-            padding: 20px;
-            position: fixed;
+            padding: 20px 0;
             height: 100vh;
-            top: 0;
-            left: 0;
-            transform: translateX(0);
-            transition: transform 0.3s ease;
-            z-index: 1000;
-        }
-
-        .sidebar.hide {
-            transform: translateX(-100%);
         }
 
         .sidebar img {
-            width: 120px;
-            margin: 0 auto 30px;
             display: block;
+            margin: 0 auto 20px;
+            width: 100px;
         }
 
         .sidebar ul {
@@ -47,19 +37,48 @@
         }
 
         .sidebar ul li {
-            margin: 20px 0;
+            padding: 12px 20px;
             font-size: 16px;
+        }
+
+        .sidebar ul li:hover {
+            background-color: #8b2c2a;
+            cursor: pointer;
         }
 
         .sidebar ul li i {
             margin-right: 10px;
         }
 
-        .sidebar ul li a {
-            color: white;
-            text-decoration: none;
+        .sidebar form.logout-form {
+            margin-top: 100px;
+            padding: 0 20px;
         }
 
+        .sidebar form.logout-form button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 12px 0;
+            text-align: left;
+            width: 100%;
+        }
+
+        .mobile-navbar {
+            display: none;
+            background-color: #6A1B1A;
+            padding: 15px 20px;
+            color: white;
+            font-size: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .toggle-btn {
+            cursor: pointer;
+        }
         .main {
             flex: 1;
             background-color: #eee;
@@ -135,33 +154,26 @@
             color: white;
         }
 
-        @media screen and (max-width: 768px) {
-            .container {
-                flex-direction: column;
-            }
-
+        @media (max-width: 768px) {
             .sidebar {
-                transform: translateX(-100%);
-                width: 240px;
-                height: 100vh;
+                position: absolute;
+                left: -250px;
+                top: 0;
+                bottom: 0;
+                transition: left 0.3s ease;
+                z-index: 1;
             }
 
-            .sidebar.show {
-                transform: translateX(0);
+            .sidebar.active {
+                left: 0;
             }
 
-            .hamburger {
+            .mobile-navbar {
                 display: block;
             }
 
-            .main {
-                margin-left: 0;
-                padding: 20px;
-            }
-
-            table {
-                width: 100%;
-                font-size: 14px;
+            .container {
+                flex-direction: column;
             }
         }
 
@@ -186,45 +198,28 @@
 </head>
 <body>
     <div class="container">
-        <!-- Sidebar -->
-        <div class="sidebar" id="sidebar">
-            <img src="{{ asset('logo.png') }}" alt="Logo">
+        <div class="sidebar">
+            @include('dashboard.karyawan')
+            <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
-                <li>
-                    <a href="#">
-                        <i class="fas fa-home"></i> Dashboard
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('presensi.index') }}">
-                        <i class="fas fa-pen"></i> Presensi
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <i class="fas fa-file-alt"></i> Pengajuan
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <i class="fas fa-history"></i> Riwayat
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <i class="fas fa-user"></i> Profile
-                    </a>
-                </li>
+                <li><i class="fas fa-home"></i> Dashboard</li>
+                <li><i class="fas fa-pen"></i> Presensi</li>
+                <li><i class="fas fa-file-alt"></i> Pengajuan</li>
+                <li><i class="fas fa-history"></i> Riwayat</li>
+                <li><i class="fas fa-user"></i> Profile</li>
             </ul>
 
-            <form action="{{ route('logout') }}" method="POST" style="margin-top: 100px;">
+            <!-- Logout Form -->
+            <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
-                <button type="submit" style="background: none; border: none; color: white; font-size: 16px; cursor: pointer; display: flex; align-items: center; padding: 10px; border-radius: 8px;">
-                    <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i> Logout
-                </button>
+                <button type="submit"><i class="fas fa-sign-out-alt"></i> Logout</button>
             </form>
         </div>
 
+        <!-- Navbar Mobile -->
+        <div class="mobile-navbar">
+            <i class="fas fa-bars toggle-btn"></i>
+        </div>
         <!-- Main Content -->
         <div class="main" id="main">
             <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
@@ -262,21 +257,18 @@
         </div>
     </div>
 
+    <!-- Script Toggle -->
     <script>
-        const sidebar = document.getElementById('sidebar');
-        const hamburger = document.getElementById('hamburger');
-        const main = document.getElementById('main');
+        const toggleBtn = document.querySelector('.toggle-btn');
+        const sidebar = document.querySelector('.sidebar');
 
-        // Tampilkan / sembunyikan sidebar saat hamburger diklik
-        hamburger.addEventListener('click', (e) => {
-            e.stopPropagation(); // mencegah event bubbling
-            sidebar.classList.toggle('show');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
         });
 
-        // Sembunyikan sidebar saat klik di luar sidebar
-        document.addEventListener('click', (e) => {
-            if (!sidebar.contains(e.target) && !hamburger.contains(e.target)) {
-                sidebar.classList.remove('show');
+        document.addEventListener('click', function (e) {
+            if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+                sidebar.classList.remove('active');
             }
         });
     </script>
