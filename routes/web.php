@@ -10,19 +10,33 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+#Login
 Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'loginSubmit']);
+
+#Register
 Route::get('/register', [RegisterController::class, 'showForm'])->name('register');
 Route::post('/register', [RegisterController::class, 'store']);
+
+#Dashboard Karyawan
 Route::get('/dashboard-karyawan', [DashboardKaryawan::class, 'index'])->name('dashboard.dashboard_karyawan');
+
+#Presensi Karyawan 
 Route::get('/dashboard/presensi', [PresensiKaryawanController::class, 'index'])->name('presensi.index');
+
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+#Presensi Masuk
 Route::get('/dashboard/presensi/masuk', function () {
     return view('dashboard.presensi-masuk');
 })->name('presensi.masuk');
+
+#Presensi Kegiatan
 Route::get('/presensi-kegiatan', function () {
     return view('dashboard.presensi-kegiatan');
 })->name('presensi.kegiatan');
+
+#Presensi Keluar
 Route::get('/presensi-keluar', function () {
     return view('dashboard.presensi-keluar');
 })->name('presensi.keluar');
