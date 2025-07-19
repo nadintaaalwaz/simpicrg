@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Registrasi - SIMPI-CRG</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css" />
   <style>
     * {
@@ -26,7 +26,7 @@
       width: 250px;
       background-color: #600000;
       color: white;
-      height: 125vh;
+      height: 135vh;
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -44,8 +44,8 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: flex-start; /* ubah dari center ke flex-start */
-        padding-top: 60px; /* tambahkan ini agar form tidak nempel atas */
+        justify-content: flex-start;
+        padding-top: 60px;
         }
 
 
@@ -73,16 +73,29 @@
       font-size: 26px;
       font-weight: bold;
     }
-
+    
+    /* === PERUBAHAN CSS UTAMA DI SINI === */
     .form-group {
       margin-bottom: 18px;
       display: flex;
-      flex-direction: column;
+      flex-direction: row; /* Membuat item sejajar ke samping */
+      align-items: center; /* Membuat label dan input sejajar di tengah */
     }
 
     .form-group label {
       font-weight: bold;
-      margin-bottom: 6px;
+      margin-bottom: 0; /* Hapus margin bawah */
+      margin-right: 15px; /* Beri jarak ke input */
+      width: 150px; /* Beri lebar tetap agar lurus */
+      flex-shrink: 0; /* Mencegah label menyusut */
+    }
+    
+    /* Membuat semua input, select, dan wrapper mengisi sisa ruang */
+    .form-group input,
+    .form-group select,
+    .form-group .password-wrapper,
+    .form-group .input-wrapper {
+        flex: 1; /* Shorthand untuk flex-grow: 1 */
     }
 
     .form-group input,
@@ -93,7 +106,27 @@
       background-color: white;
       color: black;
       font-size: 14px;
+      width: 100%;
     }
+
+    .password-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+    .password-wrapper input {
+        padding-right: 45px;
+    }
+
+    #togglePassword {
+        position: absolute;
+        top: 50%;
+        right: 15px;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #777;
+    }
+
 
     .file-note {
       font-size: 11px;
@@ -195,6 +228,18 @@
             width: 100%;
             margin-top: 0;
         }
+        
+        /* Mengembalikan layout form di mobile */
+        .form-group {
+            flex-direction: column; /* Label kembali ke atas */
+            align-items: stretch;
+        }
+        
+        .form-group label {
+            width: auto; /* Hapus lebar tetap */
+            margin-right: 0;
+            margin-bottom: 6px; /* Kembalikan margin bawah */
+        }
 
         .register-box {
             width: 90%;
@@ -215,6 +260,10 @@
             font-size: 14px;
             padding: 10px 12px;
         }
+        
+        .password-wrapper input {
+            padding-right: 40px;
+        }
 
         .submit-btn button {
             font-size: 16px;
@@ -225,7 +274,7 @@
             font-size: 10px;
             margin-left: 0;
         }
-        }
+    }
   </style>
 </head>
 
@@ -280,13 +329,18 @@
 
         <div class="form-group">
           <label for="password">Password</label>
-          <input type="password" name="password" required />
+          <div class="password-wrapper">
+            <input type="password" name="password" required id="password" />
+            <i class="fa-solid fa-eye" id="togglePassword"></i>
+          </div>
         </div>
 
         <div class="form-group">
           <label for="photo">Upload Foto Profil</label>
-          <input type="file" name="photo" accept=".jpg,.jpeg,.png" required />
-          <div class="file-note">Hanya mendukung JPG, JPEG, PNG, max 2MB</div>
+          <div class="input-wrapper">
+            <input type="file" name="photo" accept=".jpg,.jpeg,.png" required />
+            <div class="file-note">Hanya mendukung JPG, JPEG, PNG, max 2MB</div>
+          </div>
         </div>
 
         <div class="submit-btn">
@@ -301,6 +355,17 @@
       document.getElementById('sidebar').classList.toggle('active');
       document.querySelector('.overlay').classList.toggle('active');
     }
+
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#password');
+
+    togglePassword.addEventListener('click', function () {
+      const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+      password.setAttribute('type', type);
+      
+      this.classList.toggle('fa-eye');
+      this.classList.toggle('fa-eye-slash');
+    });
   </script>
 </body>
 </html>

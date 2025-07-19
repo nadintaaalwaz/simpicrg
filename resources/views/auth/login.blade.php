@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Login - SIMPI-CRG</title>
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     * {
       box-sizing: border-box;
@@ -75,16 +76,46 @@
       font-size: 50px;
       margin-bottom: 10px;
     }
+    
+    .password-wrapper {
+        position: relative;
+        width: 90%;
+        margin: 10px auto;
+    }
 
-    input[type="email"],
-    input[type="password"] {
-      width: 90%;
+    /* Menggunakan CLASS agar style konsisten */
+    .form-input {
+      width: 100%; 
       padding: 15px;
-      margin: 10px auto;
       border: none;
       border-radius: 50px;
       display: block;
+      transition: background-color 0.3s ease; /* Transisi halus */
     }
+    
+    input[type="email"].form-input {
+        width: 90%;
+        margin: 10px auto;
+    }
+
+    .password-wrapper .form-input {
+        padding-right: 45px;
+    }
+    
+    /* Style BARU saat password terlihat */
+    .form-input.password-visible {
+        background-color: #f0f8ff; /* Warna AliceBlue sebagai indikator */
+    }
+
+    #togglePassword {
+        position: absolute;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #777;
+    }
+
 
     label {
       display: block;
@@ -173,7 +204,7 @@
         height: 100vh;
         background-color: #600000;
         transition: left 0.3s ease;
-        z-index: 1001; /* lebih tinggi dari navbar */
+        z-index: 1001;
       }
 
       .sidebar.active {
@@ -195,9 +226,12 @@
         width: 100%;
         max-width: 400px;
       }
+      
+      .password-wrapper {
+        width: 100%;
+      }
 
-      input[type="email"],
-      input[type="password"],
+      input[type="email"].form-input,
       label {
         width: 100%;
       }
@@ -205,22 +239,17 @@
   </style>
 </head>
 <body>
-  <!-- Navbar Mobile -->
   <div class="mobile-navbar">
     <div class="hamburger" onclick="toggleSidebar()">☰</div>
   </div>
 
-  <!-- Overlay -->
   <div class="overlay" onclick="toggleSidebar()"></div>
 
-  <!-- Kontainer -->
   <div class="container">
-    <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
       <img src="/logo.png" alt="Logo" />
     </div>
 
-    <!-- Konten Utama -->
     <div class="main-content">
       <h3>SELAMAT DATANG DI WEBSITE SIMPI-CRG</h3>
       <form action="{{ url('/login') }}" method="POST" class="login-box">
@@ -231,10 +260,13 @@
         <h2>Login</h2>
 
         <label for="email">Email</label>
-        <input type="email" name="email" placeholder="Email" required />
+        <input type="email" name="email" placeholder="Email" required class="form-input" />
 
         <label for="password">Password</label>
-        <input type="password" name="password" placeholder="Password" required />
+        <div class="password-wrapper">
+          <input type="password" name="password" placeholder="Password" required id="password" class="form-input" />
+          <i class="fa-solid fa-eye" id="togglePassword"></i>
+        </div>
 
         <button type="submit">Submit</button>
 
@@ -245,12 +277,25 @@
     </div>
   </div>
 
-  <!-- Script -->
   <script>
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('active');
       document.querySelector('.overlay').classList.toggle('active');
     }
+
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#password');
+
+    togglePassword.addEventListener('click', function () {
+      const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+      password.setAttribute('type', type);
+      
+      // Tambah/hapus class untuk mengubah background
+      password.classList.toggle('password-visible', type === 'text');
+      
+      this.classList.toggle('fa-eye');
+      this.classList.toggle('fa-eye-slash');
+    });
   </script>
 </body>
 </html>
