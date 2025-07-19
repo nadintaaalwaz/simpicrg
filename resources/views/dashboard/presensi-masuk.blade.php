@@ -147,7 +147,7 @@
             <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
                 <li><i class="fas fa-home"></i> Dashboard</li>
-                <li><i class="fas fa-pen"></i> Presensi</li>
+                <li><a href="{{ route('presensi.index') }}"><i class="fas fa-pen"></i> Presensi</a></li>
                 <li><i class="fas fa-file-alt"></i> Pengajuan</li>
                 <li><i class="fas fa-history"></i> Riwayat</li>
                 <li><i class="fas fa-user"></i> Profile</li>
