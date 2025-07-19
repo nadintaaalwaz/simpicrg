@@ -41,3 +41,7 @@ Route::get('/presensi-keluar', function () {
     return view('dashboard.presensi-keluar');
 })->name('presensi.keluar');
 
+#Form Riwayat
+Route::get('/riwayat', function () {
+    return view('dashboard.riwayat');
+})->name('riwayat');

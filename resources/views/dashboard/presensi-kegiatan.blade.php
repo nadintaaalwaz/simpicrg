@@ -1,15 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Presensi Kegiatan</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body {
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
             margin: 0;
-            font-family: 'Segoe UI', sans-serif;
+            padding: 0;
+            font-family: Arial, sans-serif;
             background-color: #f2f2f2;
+            overflow-x: hidden;
         }
 
         .container {
@@ -17,140 +23,245 @@
             min-height: 100vh;
         }
 
+        /* === Gaya Navigasi === */
         .sidebar {
             width: 250px;
-            background-color: #6A1B1A;
+            background-color: #600000;
             color: white;
-            padding: 20px 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1001;
+            transition: left 0.3s ease;
         }
 
         .sidebar img {
-            display: block;
-            margin: 0 auto 20px;
-            width: 100px;
+            width: 90%;
+            margin-bottom: 20px;
         }
 
         .sidebar ul {
             list-style: none;
             padding: 0;
+            width: 100%;
         }
 
-        .sidebar ul li {
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
             padding: 12px 20px;
+            border-radius: 10px;
+            transition: background 0.3s;
             font-size: 16px;
         }
 
-        .sidebar ul li:hover {
+        .sidebar ul li a:hover {
             background-color: #8b2c2a;
-            cursor: pointer;
         }
 
         .sidebar ul li i {
             margin-right: 10px;
+            width: 20px;
+            text-align: center;
         }
 
-        .sidebar ul li a {
-            text-decoration: none;
-            color: white;
-            display: block;
+        .logout-form {
+            margin-top: auto;
+            width: 100%;
         }
 
-        .sidebar form.logout-form {
-            margin-top: 100px;
-            padding: 0 20px;
-        }
-
-        .sidebar form.logout-form button {
+        .logout-form button {
             background: none;
             border: none;
             color: white;
             font-size: 16px;
+            padding: 12px 20px;
             cursor: pointer;
-            padding: 12px 0;
-            text-align: left;
             width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            border-radius: 10px;
+            transition: background 0.3s;
         }
 
-        .content {
+        .logout-form button:hover {
+            background-color: #8b2c2a;
+        }
+
+        .logout-form i {
+             margin-right: 10px;
+             width: 20px;
+             text-align: center;
+        }
+
+        .main-content {
+            margin-left: 250px;
             flex: 1;
-            padding: 40px;
+            padding: 30px;
+            transition: margin-left 0.3s ease;
         }
 
+        .mobile-navbar {
+            display: none;
+            background-color: #600000;
+            padding: 10px 20px;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 60px;
+        }
+
+        .hamburger {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1000;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* === Gaya Spesifik untuk Konten Halaman Ini === */
         .header {
             display: flex;
             align-items: center;
+            margin-bottom: 20px;
             font-size: 20px;
             font-weight: bold;
-            color: #6A1B1A;
-            margin-bottom: 20px;
+            color: #600000;
         }
 
         .header i {
-            margin-right: 10px;
+            margin-right: 15px;
         }
-
+        
         .form-container {
-            background-color: #6A1B1A;
+            background-color: #600000;
             color: white;
-            padding: 30px;
+            padding: 30px 40px;
             border-radius: 20px;
-            width: 500px;
-            max-width: 90%;
-            margin: 0 auto;
+            max-width: 600px;
+            margin: 20px auto;
             text-align: left;
         }
 
         .form-container h3 {
             text-align: center;
+            margin-top: 0;
             margin-bottom: 25px;
+            font-size: 22px;
         }
 
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .form-group label {
             display: block;
             font-weight: bold;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
         }
 
+        /* === PERUBAHAN GAYA INPUT DI SINI === */
         .form-group input[type="text"],
         .form-group select,
         .form-group textarea {
             width: 100%;
-            padding: 10px;
+            padding: 12px 15px;
             border: none;
-            border-radius: 6px;
+            border-radius: 20px; /* Dibuat lebih membulat */
+            font-size: 14px;
+            color: black;
+        }
+        
+        /* Menghilangkan panah pada dropdown */
+        .form-group select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: none;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
         }
 
         .form-group input[type="file"] {
-            padding: 5px;
+            color: white;
         }
 
         .note {
             font-size: 12px;
             color: #ddd;
-            margin-top: -10px;
-            margin-bottom: 10px;
+            margin-top: 5px;
         }
 
-        .form-group button {
+        .submit-container {
+            text-align: right;
+            margin-top: 30px;
+        }
+
+        .submit-container button {
             background-color: white;
-            color: #6A1B1A;
+            color: #600000;
             border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
+            padding: 12px 25px;
+            border-radius: 20px; /* Disesuaikan agar seragam */
             cursor: pointer;
             font-weight: bold;
-            float: right;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-navbar {
+                display: flex;
+            }
+            .sidebar {
+                left: -250px;
+            }
+            .sidebar.active {
+                left: 0;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+                padding-top: 80px;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="mobile-navbar">
+        <div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
+    </div>
+
+    <div class="overlay" onclick="toggleSidebar()"></div>
+
     <div class="container">
-        <!-- Sidebar -->
-        <div class="sidebar">
+        <div class="sidebar" id="sidebar">
             <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
                 <li><a href="{{ route('dashboard.dashboard_karyawan') }}"><i class="fas fa-home"></i> Dashboard</a></li>
@@ -159,18 +270,15 @@
                 <li><a href="{{ route('riwayat') }}"><i class="fas fa-history"></i> Riwayat</a></li>
                 <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
             </ul>
-
-            <!-- Logout Form -->
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
                 <button type="submit"><i class="fas fa-sign-out-alt"></i> Logout</button>
             </form>
         </div>
 
-        <!-- Content -->
-        <div class="content">
+        <div class="main-content">
             <div class="header">
-                <a href="{{ route('presensi.index') }}" style="color: #6A1B1A; text-decoration: none;">
+                <a href="{{ route('presensi.index') }}" style="color: #600000; text-decoration: none;">
                     <i class="fas fa-arrow-left"></i>
                 </a>
                 PRESENSI KEGIATAN
@@ -187,15 +295,16 @@
                     <div class="form-group">
                         <label for="divisi">Divisi</label>
                         <select id="divisi" name="divisi">
-                            <option value="">-- Pilih Divisi --</option>
+                            <option value="">Pilih</option>
                             <option value="Produksi">Produksi</option>
-                            <option value="Marketing">Marketing</option>
+                            <option value="Gudang">Gudang</option>
+                            <option value="HRD">HRD</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label for="jenis_kelamin">Jenis Kelamin</label>
                         <select id="jenis_kelamin" name="jenis_kelamin">
-                            <option value="">-- Pilih Jenis Kelamin --</option>
+                            <option value="">Pilih</option>
                             <option value="L">Laki-laki</option>
                             <option value="P">Perempuan</option>
                         </select>
@@ -209,12 +318,19 @@
                         <label for="lokasi">Lokasi Saya</label>
                         <textarea id="lokasi" name="lokasi" rows="3"></textarea>
                     </div>
-                    <div class="form-group">
+                    <div class="submit-container">
                         <button type="submit">Submit</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
+    
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.querySelector('.overlay').classList.toggle('active');
+        }
+    </script>
 </body>
 </html>

@@ -1,15 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Riwayat</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <title>Riwayat Presensi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body {
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
             margin: 0;
-            font-family: 'Segoe UI', sans-serif;
+            padding: 0;
+            font-family: Arial, sans-serif;
             background-color: #f2f2f2;
+            overflow-x: hidden;
         }
 
         .container {
@@ -19,108 +25,173 @@
 
         .sidebar {
             width: 250px;
-            background-color: #6A1B1A;
+            background-color: #600000;
             color: white;
-            padding: 20px 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1001;
+            transition: left 0.3s ease;
         }
 
         .sidebar img {
-            display: block;
-            margin: 0 auto 20px;
-            width: 100px;
+            width: 90%;
+            margin-bottom: 20px;
         }
 
         .sidebar ul {
             list-style: none;
             padding: 0;
+            width: 100%;
         }
 
-        .sidebar ul li {
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
             padding: 12px 20px;
+            border-radius: 10px;
+            transition: background 0.3s;
             font-size: 16px;
         }
 
-        .sidebar ul li:hover {
+        .sidebar ul li a:hover {
             background-color: #8b2c2a;
-            cursor: pointer;
         }
 
         .sidebar ul li i {
             margin-right: 10px;
+            width: 20px;
+            text-align: center;
         }
 
-        .sidebar ul li a {
-            text-decoration: none;
-            color: white;
-            display: block;
+        .logout-form {
+            margin-top: auto;
+            width: 100%;
         }
 
-        .sidebar form.logout-form {
-            margin-top: 100px;
-            padding: 0 20px;
-        }
-
-        .sidebar form.logout-form button {
+        .logout-form button {
             background: none;
             border: none;
             color: white;
             font-size: 16px;
+            padding: 12px 20px;
             cursor: pointer;
-            padding: 12px 0;
-            text-align: left;
             width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            border-radius: 10px;
+            transition: background 0.3s;
         }
 
-        .content {
+        .logout-form button:hover {
+            background-color: #8b2c2a;
+        }
+
+        .logout-form i {
+             margin-right: 10px;
+             width: 20px;
+             text-align: center;
+        }
+
+        .main-content {
+            margin-left: 250px;
             flex: 1;
-            padding: 40px;
+            padding: 30px;
+            transition: margin-left 0.3s ease;
+        }
+
+        .mobile-navbar {
+            display: none;
+            background-color: #600000;
+            padding: 10px 20px;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 60px;
+        }
+
+        .hamburger {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1000;
+        }
+
+        .overlay.active {
+            display: block;
         }
 
         .header {
             display: flex;
             align-items: center;
+            margin-bottom: 20px;
             font-size: 20px;
             font-weight: bold;
-            color: #6A1B1A;
-            margin-bottom: 20px;
+            color: #600000;
         }
 
         .header i {
-            margin-right: 10px;
+            margin-right: 15px;
         }
-
+        
         .table-container {
             background-color: white;
             padding: 20px;
             border-radius: 12px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
-
-        .table-container h3 {
-            margin-bottom: 20px;
-            color: #6A1B1A;
-        }
-
+        
         .table-actions {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
         }
 
         .table-actions input[type="text"] {
-            padding: 8px;
+            padding: 10px;
             border: 1px solid #ccc;
-            border-radius: 6px;
+            border-radius: 8px;
             width: 250px;
+            font-size: 14px;
         }
 
         .table-actions button {
-            background-color: #6A1B1A;
+            background-color: #600000;
             color: white;
             border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
+            padding: 10px 20px;
+            border-radius: 8px;
             cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .table-container p {
+            margin-bottom: 20px;
+            color: #555;
         }
 
         table {
@@ -130,20 +201,43 @@
 
         th, td {
             border: 1px solid #ddd;
-            padding: 10px;
+            padding: 12px;
             text-align: center;
         }
 
         th {
-            background-color: #f5f5f5;
+            background-color: #600000;
+            color: white;
             font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-navbar {
+                display: flex;
+            }
+            .sidebar {
+                left: -250px;
+            }
+            .sidebar.active {
+                left: 0;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+                padding-top: 80px;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="mobile-navbar">
+        <div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
+    </div>
+
+    <div class="overlay" onclick="toggleSidebar()"></div>
+
     <div class="container">
-        <!-- Sidebar -->
-        <div class="sidebar">
+        <div class="sidebar" id="sidebar">
             <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
                 <li><a href="{{ route('dashboard.dashboard_karyawan') }}"><i class="fas fa-home"></i> Dashboard</a></li>
@@ -152,24 +246,23 @@
                 <li><a href="{{ route('riwayat') }}"><i class="fas fa-history"></i> Riwayat</a></li>
                 <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
             </ul>
-
-            <!-- Logout Form -->
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
                 <button type="submit"><i class="fas fa-sign-out-alt"></i> Logout</button>
             </form>
         </div>
 
-        <!-- Content -->
-        <div class="content">
+        <div class="main-content">
             <div class="header">
-                <i class="fas fa-history"></i>
+                <a href="{{ route('dashboard.dashboard_karyawan') }}" style="color: #600000; text-decoration: none;">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
                 RIWAYAT PRESENSI
             </div>
 
             <div class="table-container">
                 <div class="table-actions">
-                    <input type="text" placeholder="Search">
+                    <input type="text" placeholder="Search...">
                     <button>Export</button>
                 </div>
                 <p>Menampilkan Seluruh Riwayat Absensi yang Anda Lakukan</p>
@@ -190,5 +283,12 @@
             </div>
         </div>
     </div>
+    
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.querySelector('.overlay').classList.toggle('active');
+        }
+    </script>
 </body>
 </html>
