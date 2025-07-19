@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Karyawan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- Sidebar Styles --- */
+        .sidebar {
+            width: 250px;
+            background-color: #600000;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1001;
+            transition: left 0.3s ease;
+        }
+
+        .sidebar img {
+            width: 90%;
+            margin-bottom: 20px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+        }
+
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            border-radius: 10px;
+            transition: background 0.3s;
+            font-size: 16px;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #8b2c2a;
+        }
+
+        .sidebar ul li i {
+            margin-right: 10px;
+            width: 20px; /* Aligns text neatly */
+            text-align: center;
+        }
+
+        .logout-form {
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .logout-form button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            padding: 12px 20px;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+
+        .logout-form button:hover {
+            background-color: #8b2c2a;
+        }
+
+        .logout-form i {
+             margin-right: 10px;
+             width: 20px; /* Aligns text neatly */
+             text-align: center;
+        }
+
+        /* --- Main Content Area --- */
+        .main-content {
+            margin-left: 250px; /* Matches sidebar width */
+            flex: 1;
+            padding: 30px;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* Styling untuk Judul */
+        .main-content h1 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            color: #600000;
+            font-size: 28px;
+        }
+
+        .main-content h3 {
+            font-size: 18px;
+            font-weight: bold; /* Diubah kembali menjadi tebal */
+            color: #600000;   /* Warna disesuaikan dengan permintaan */
+            margin-top: 0;
+        }
+
+        /* Table styles */
+        .table-container {
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 14px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background-color: #600000;
+            color: white;
+        }
+        
+        /* Mobile Navbar & Overlay */
+        .mobile-navbar {
+            display: none;
+            background-color: #600000;
+            padding: 10px 20px;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 60px;
+        }
+
+        .hamburger {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1000;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Responsive Media Query */
+        @media (max-width: 768px) {
+            .mobile-navbar {
+                display: flex;
+            }
+
+            .sidebar {
+                left: -250px; /* Hide sidebar off-screen */
+            }
+
+            .sidebar.active {
+                left: 0; /* Show sidebar */
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+                padding-top: 80px; /* Push content below mobile navbar */
+            }
+
+            .main-content h1 {
+                font-size: 24px;
+            }
+
+            .main-content h3 {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-navbar">
+        <div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
+    </div>
+
+    <div class="overlay" onclick="toggleSidebar()"></div>
+
+    <div class="container">
+        <div class="sidebar" id="sidebar">
+            <img src="{{ asset('/logo.png') }}" alt="Logo">
+            <ul>
+                <li><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#"><i class="fas fa-pen"></i> Presensi</a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
+                <li><a href="#"><i class="fas fa-history"></i> Riwayat</a></li>
+                <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+            <form action="{{ route('logout') }}" method="POST" class="logout-form">
+                @csrf
+                <button type="submit"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </form>
+        </div>
+
+        <div class="main-content">
+            <h1>DASHBOARD KARYAWAN</h1>
+            <h3>HALO SELAMAT DATANG ({{ strtoupper($nama) }}) DI WEBSITE SIMPI-CRG</h3>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TANGGAL HARI INI</th>
+                            <th>JAM MASUK</th>
+                            <th>JAM KELUAR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}</td>
+                            <td>08:00</td>
+                            <td>17:00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.querySelector('.overlay').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
