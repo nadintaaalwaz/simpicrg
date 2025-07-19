@@ -112,6 +112,7 @@
             width: 200px;
             text-align: center;
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            height: 220px;
         }
 
         .card i, .card img {
@@ -200,7 +201,7 @@
                 <div class="hamburger" onclick="toggleSidebar(event)">
                     <i class="fas fa-bars"></i>
                 </div>
-                <a href="{{ route('dashboard.karyawan') }}" style="color: #6A1B1A; text-decoration: none;">
+                <a href="{{ route('dashboard.dashboard_karyawan') }}" style="color: #6A1B1A; text-decoration: none;">
                     <i class="fas fa-arrow-left" style="margin-right: 10px;"></i>
                 </a>
                 PRESENSI
@@ -220,15 +221,22 @@
                     </div>
                 </a>
 
+                <a href="{{ route('presensi.kegiatan') }}" style="text-decoration: none;">
                 <div class="card">
                     <div class="label">Presensi Kegiatan</div>
                     <img src="{{ asset('images/mail.png') }}" alt="mail" width="50">
+                    <div class="value">&nbsp;</div> <!-- Kosong tapi tetap ada agar tinggi seragam -->
                 </div>
+                </a>
 
-                <div class="card">
-                    <div class="label">Presensi Keluar</div>
-                    <img src="{{ asset('images/check.png') }}" alt="check" width="50">
-                </div>
+                <!-- PRESENSI KELUAR -->
+                <a href="{{ route('presensi.keluar') }}" style="text-decoration: none;">
+                    <div class="card">
+                        <div class="label">Presensi Keluar</div>
+                        <img src="{{ asset('images/check.png') }}" alt="check" width="50">
+                        <div class="value">&nbsp;</div>
+                    </div>
+                </a>
             </div>
         </div>
     </div>
