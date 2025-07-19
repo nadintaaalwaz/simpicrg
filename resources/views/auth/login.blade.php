@@ -83,14 +83,13 @@
         margin: 10px auto;
     }
 
-    /* Menggunakan CLASS agar style konsisten */
     .form-input {
       width: 100%; 
       padding: 15px;
       border: none;
       border-radius: 50px;
       display: block;
-      transition: background-color 0.3s ease; /* Transisi halus */
+      transition: background-color 0.3s ease;
     }
     
     input[type="email"].form-input {
@@ -102,9 +101,8 @@
         padding-right: 45px;
     }
     
-    /* Style BARU saat password terlihat */
     .form-input.password-visible {
-        background-color: #f0f8ff; /* Warna AliceBlue sebagai indikator */
+        background-color: #f0f8ff;
     }
 
     #togglePassword {
@@ -115,7 +113,6 @@
         cursor: pointer;
         color: #777;
     }
-
 
     label {
       display: block;
@@ -139,18 +136,22 @@
       margin-right: auto;
     }
 
+    /* === PERUBAHAN CSS DI SINI === */
     .register-link {
-      margin-top: 15px;
+      margin-top: 20px;
       text-align: center;
-      font-size: 16px;
+      font-size: 14px;
+      color: white; /* Atur warna teks di sekitarnya */
     }
 
     .register-link a {
-      background: white;
-      color: #600000;
-      padding: 5px 10px;
-      border-radius: 15px;
-      text-decoration: none;
+      color: white; /* Ubah warna link */
+      font-weight: bold;
+      text-decoration: underline; /* Tambahkan garis bawah */
+      /* Hapus gaya tombol */
+      background: none;
+      padding: 0;
+      border-radius: 0;
     }
 
     .mobile-navbar {
@@ -290,7 +291,6 @@
       const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
       password.setAttribute('type', type);
       
-      // Tambah/hapus class untuk mengubah background
       password.classList.toggle('password-visible', type === 'text');
       
       this.classList.toggle('fa-eye');

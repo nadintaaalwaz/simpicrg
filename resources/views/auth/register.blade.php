@@ -74,28 +74,26 @@
       font-weight: bold;
     }
     
-    /* === PERUBAHAN CSS UTAMA DI SINI === */
     .form-group {
       margin-bottom: 18px;
       display: flex;
-      flex-direction: row; /* Membuat item sejajar ke samping */
-      align-items: center; /* Membuat label dan input sejajar di tengah */
+      flex-direction: row;
+      align-items: center;
     }
 
     .form-group label {
       font-weight: bold;
-      margin-bottom: 0; /* Hapus margin bawah */
-      margin-right: 15px; /* Beri jarak ke input */
-      width: 150px; /* Beri lebar tetap agar lurus */
-      flex-shrink: 0; /* Mencegah label menyusut */
+      margin-bottom: 0;
+      margin-right: 15px;
+      width: 150px;
+      flex-shrink: 0;
     }
     
-    /* Membuat semua input, select, dan wrapper mengisi sisa ruang */
     .form-group input,
     .form-group select,
     .form-group .password-wrapper,
     .form-group .input-wrapper {
-        flex: 1; /* Shorthand untuk flex-grow: 1 */
+        flex: 1;
     }
 
     .form-group input,
@@ -127,7 +125,6 @@
         color: #777;
     }
 
-
     .file-note {
       font-size: 11px;
       color: #fff;
@@ -148,6 +145,19 @@
       cursor: pointer;
       font-weight: bold;
       font-size: 18px;
+    }
+    
+    /* CSS BARU UNTUK LINK LOGIN */
+    .login-link {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+    
+    .login-link a {
+        color: white;
+        font-weight: bold;
+        text-decoration: underline;
     }
 
     .mobile-navbar {
@@ -191,7 +201,7 @@
         background-repeat: no-repeat;
         background-position: right 1.2em center;
         background-size: 12px;
-        padding-right: 3em; /* ruang untuk panah */
+        padding-right: 3em;
         appearance: none;
         -webkit-appearance: none;
         -moz-appearance: none;
@@ -229,16 +239,15 @@
             margin-top: 0;
         }
         
-        /* Mengembalikan layout form di mobile */
         .form-group {
-            flex-direction: column; /* Label kembali ke atas */
+            flex-direction: column;
             align-items: stretch;
         }
         
         .form-group label {
-            width: auto; /* Hapus lebar tetap */
+            width: auto;
             margin-right: 0;
-            margin-bottom: 6px; /* Kembalikan margin bawah */
+            margin-bottom: 6px;
         }
 
         .register-box {
@@ -345,6 +354,10 @@
 
         <div class="submit-btn">
           <button type="submit">Registrasi</button>
+        </div>
+
+        <div class="login-link">
+            Anda sudah memiliki akun? <a href="{{ route('login') }}">Login</a>
         </div>
       </form>
     </div>
