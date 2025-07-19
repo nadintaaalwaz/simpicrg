@@ -26,3 +26,4 @@ Route::get('/presensi-kegiatan', function () {
 Route::get('/presensi-keluar', function () {
     return view('dashboard.presensi-keluar');
 })->name('presensi.keluar');
+

@@ -226,10 +226,10 @@
         <div class="sidebar" id="sidebar">
             <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
-                <li><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="{{ route('dashboard.dashboard_karyawan') }}"><i class="fas fa-home"></i> Dashboard</a></li>
                 <li><a href="{{ route('presensi.index') }}"><i class="fas fa-pen"></i> Presensi</a></li>
                 <li><a href="#"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
-                <li><a href="#"><i class="fas fa-history"></i> Riwayat</a></li>
+                <li><a href="{{ route('riwayat') }}"><i class="fas fa-history"></i> Riwayat</a></li>
                 <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
             </ul>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
