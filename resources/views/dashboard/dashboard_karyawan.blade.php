@@ -23,7 +23,6 @@
             min-height: 100vh;
         }
 
-        /* --- Sidebar Styles --- */
         .sidebar {
             width: 250px;
             background-color: #600000;
@@ -68,7 +67,7 @@
 
         .sidebar ul li i {
             margin-right: 10px;
-            width: 20px; /* Aligns text neatly */
+            width: 20px; 
             text-align: center;
         }
 
@@ -98,19 +97,17 @@
 
         .logout-form i {
              margin-right: 10px;
-             width: 20px; /* Aligns text neatly */
+             width: 20px;
              text-align: center;
         }
 
-        /* --- Main Content Area --- */
         .main-content {
-            margin-left: 250px; /* Matches sidebar width */
+            margin-left: 250px;
             flex: 1;
             padding: 30px;
             transition: margin-left 0.3s ease;
         }
 
-        /* Styling untuk Judul */
         .main-content h1 {
             margin-top: 0;
             margin-bottom: 5px;
@@ -120,12 +117,11 @@
 
         .main-content h3 {
             font-size: 18px;
-            font-weight: bold; /* Diubah kembali menjadi tebal */
-            color: #600000;   /* Warna disesuaikan dengan permintaan */
+            font-weight: bold; 
+            color: #600000;   
             margin-top: 0;
         }
 
-        /* Table styles */
         .table-container {
             margin-top: 30px;
             overflow-x: auto;
@@ -149,7 +145,6 @@
             color: white;
         }
         
-        /* Mobile Navbar & Overlay */
         .mobile-navbar {
             display: none;
             background-color: #600000;
@@ -185,24 +180,23 @@
             display: block;
         }
         
-        /* Responsive Media Query */
         @media (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
             }
 
             .sidebar {
-                left: -250px; /* Hide sidebar off-screen */
+                left: -250px;
             }
 
             .sidebar.active {
-                left: 0; /* Show sidebar */
+                left: 0; 
             }
 
             .main-content {
                 margin-left: 0;
                 padding: 20px;
-                padding-top: 80px; /* Push content below mobile navbar */
+                padding-top: 80px; 
             }
 
             .main-content h1 {

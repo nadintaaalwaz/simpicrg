@@ -192,8 +192,8 @@
             border-radius: 20px; 
             font-size: 14px;
             color: black;
-            -webkit-appearance: none; /* Untuk browser Chrome, Safari, Edge */
-            -moz-appearance: none;    /* Untuk browser Firefox */
+            -webkit-appearance: none; 
+            -moz-appearance: none;    
             appearance: none;
             background-image: none;
         }
@@ -218,7 +218,7 @@
             color: #600000;
             border: none;
             padding: 12px 25px;
-            border-radius: 20px; /* Disesuaikan agar seragam */
+            border-radius: 20px; 
             cursor: pointer;
             font-weight: bold;
             font-size: 16px;

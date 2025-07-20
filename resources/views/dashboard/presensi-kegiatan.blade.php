@@ -144,7 +144,6 @@
             display: block;
         }
 
-        /* === Gaya Spesifik untuk Konten Halaman Ini === */
         .header {
             display: flex;
             align-items: center;
@@ -185,19 +184,17 @@
             margin-bottom: 8px;
         }
 
-        /* === PERUBAHAN GAYA INPUT DI SINI === */
         .form-group input[type="text"],
         .form-group select,
         .form-group textarea {
             width: 100%;
             padding: 12px 15px;
             border: none;
-            border-radius: 20px; /* Dibuat lebih membulat */
+            border-radius: 20px; 
             font-size: 14px;
             color: black;
         }
         
-        /* Menghilangkan panah pada dropdown */
         .form-group select {
             -webkit-appearance: none;
             -moz-appearance: none;
@@ -229,7 +226,7 @@
             color: #600000;
             border: none;
             padding: 12px 25px;
-            border-radius: 20px; /* Disesuaikan agar seragam */
+            border-radius: 20px; 
             cursor: pointer;
             font-weight: bold;
             font-size: 16px;
