@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\DashboardKaryawan;
 use App\Http\Controllers\PresensiKaryawanController;
+use App\Http\Controllers\DashboardSuperAdminController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -45,3 +46,13 @@ Route::get('/presensi-keluar', function () {
 Route::get('/riwayat', function () {
     return view('dashboard.riwayat');
 })->name('riwayat');
+
+#Dashboard Super Admin
+Route::get('/dashboard/superadmin', function () {
+    return view('dashboard.superadmin-dashboard');
+})->name('dashboard.superadmin');
+
+#Pengajuan SuperAdmin
+Route::get('/pengajuan', function () {
+    return view('dashboard.superadmin-pengajuan');
+})->name('superadmin.pengajuan');
