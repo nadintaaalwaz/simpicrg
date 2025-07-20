@@ -13,7 +13,7 @@ Route::get('/', function () {
 
 #Login
 Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'loginSubmit']);
+Route::post('/login', [AuthController::class, 'login']);
 
 #Register
 Route::get('/register', [RegisterController::class, 'showForm'])->name('register');

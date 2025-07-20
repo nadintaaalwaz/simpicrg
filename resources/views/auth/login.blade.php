@@ -259,6 +259,7 @@
           <i class="fi fi-sr-user"></i>
         </div>
         <h2>Login</h2>
+        @csrf <!-- Token CSRF -->
 
         <label for="email">Email</label>
         <input type="email" name="email" placeholder="Email" required class="form-input" />

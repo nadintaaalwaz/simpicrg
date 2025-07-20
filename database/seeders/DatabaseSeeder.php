@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
         // Panggil DivisionSeeder untuk mengisi tabel divisions
         $this->call([
             DivisionSeeder::class,
+            UserSeeder::class,
         ]);
 
         // Hapus atau komentari bagian ini untuk tidak membuat pengguna
