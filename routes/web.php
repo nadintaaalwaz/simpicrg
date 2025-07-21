@@ -47,6 +47,17 @@ Route::get('/riwayat', function () {
     return view('dashboard.riwayat');
 })->name('riwayat');
 
+#Profil
+Route::get('/profile', function () {
+    return view('dashboard.profile');
+})->name('profile');
+
+#Halaman Form Pengajuan
+Route::get('/pengajuan-karyawan', function () {
+    return view('dashboard.pengajuan-karyawan');
+})->name('pengajuan-karyawan');
+
+
 #Dashboard Super Admin
 Route::get('/dashboard/superadmin', function () {
     return view('dashboard.superadmin-dashboard');
@@ -61,3 +72,4 @@ Route::get('/pengajuan', function () {
 Route::get('/monitoring', function () {
     return view('dashboard.superadmin-monitoring');
 })->name('superadmin.monitoring');
+
