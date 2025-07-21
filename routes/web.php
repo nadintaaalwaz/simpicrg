@@ -56,3 +56,8 @@ Route::get('/dashboard/superadmin', function () {
 Route::get('/pengajuan', function () {
     return view('dashboard.superadmin-pengajuan');
 })->name('superadmin.pengajuan');
+
+#monitoring superadmin
+Route::get('/monitoring', function () {
+    return view('dashboard.superadmin-monitoring');
+})->name('superadmin.monitoring');
