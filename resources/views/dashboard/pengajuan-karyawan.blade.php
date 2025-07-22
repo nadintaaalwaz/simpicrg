@@ -290,7 +290,10 @@
         <!-- Main Content -->
         <div class="main-content">
             <div class="header">
-                <i class="fas fa-arrow-left"></i> FORM PENGAJUAN
+                <a href="{{ route('dashboard.dashboard_karyawan') }}" style="color: #600000; text-decoration: none;">
+                    <i class="fas fa-arrow-left"></i>
+                </a> 
+                FORM PENGAJUAN
             </div>
 
             <div class="form-wrapper">
