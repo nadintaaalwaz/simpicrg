@@ -1,46 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Monitoring Kehadiran</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- Bootstrap & Font Awesome & Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Presensi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            display: flex;
-            min-height: 100vh;
             margin: 0;
             font-family: 'Segoe UI', sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
         }
 
         .sidebar {
-            width: 240px;
+            width: 250px;
             background-color: #600000;
             color: white;
             padding: 20px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1001;
+            transition: left 0.3s ease;
         }
 
-        .sidebar .logo img {
-            max-width: 100%;
-            height: auto;
-            margin-bottom: 30px;
+        .sidebar img {
+            width: 90%;
+            margin-bottom: 20px;
         }
 
         .sidebar ul {
             list-style: none;
             padding: 0;
-        }
-
-        .sidebar ul li {
-            margin-bottom: 20px;
+            width: 100%;
         }
 
         .sidebar ul li a {
@@ -48,130 +53,239 @@
             text-decoration: none;
             display: flex;
             align-items: center;
+            padding: 12px 20px;
+            border-radius: 10px;
+            transition: background 0.3s;
+            font-size: 16px;
         }
 
-        .sidebar ul li a i {
+        .sidebar ul li a:hover {
+            background-color: #8b2c2a;
+        }
+
+        .sidebar ul li i {
             margin-right: 10px;
+            width: 20px;
+            text-align: center;
         }
 
         .logout-form {
             margin-top: auto;
+            width: 100%;
         }
 
-        .logout-form a {
+        .logout-form button {
+            background: none;
+            border: none;
             color: white;
-            text-decoration: none;
+            font-size: 16px;
+            padding: 12px 20px;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
             display: flex;
             align-items: center;
-            margin-top: 20px;
+            border-radius: 10px;
+            transition: background 0.3s;
         }
 
-        .logout-form a i {
+        .logout-form button:hover {
+            background-color: #8b2c2a;
+        }
+
+        .logout-form i {
             margin-right: 10px;
+            width: 20px;
+            text-align: center;
         }
 
         .main-content {
-            flex-grow: 1;
-            background-color: #f8f9fa;
+            margin-left: 250px;
+            flex: 1;
             padding: 30px;
+            transition: margin-left 0.3s ease;
         }
 
-        .header-bar {
+        .mobile-navbar {
+            display: none;
+            background-color: #600000;
+            padding: 10px 20px;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 60px;
+        }
+
+        .hamburger {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1000;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .header {
             display: flex;
             align-items: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #600000;
+        }
+
+        .header i {
+            margin-right: 10px;
+        }
+
+        .search-filter {
+            display: flex;
+            flex-direction: column;
             gap: 10px;
             margin-bottom: 20px;
         }
 
-        .table-responsive {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        .search-filter input[type="text"] {
+            padding: 10px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #600000;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            background-color: #fff;
+            border-bottom: 1px solid #ccc;
         }
 
         @media (max-width: 768px) {
+            .mobile-navbar {
+                display: flex;
+            }
+
             .sidebar {
-                width: 100%;
-                flex-direction: row;
-                justify-content: space-between;
+                left: -250px;
+            }
+
+            .sidebar.active {
+                left: 0;
             }
 
             .main-content {
-                padding: 15px;
+                margin-left: 0;
+                padding: 20px;
+                padding-top: 80px;
             }
         }
     </style>
 </head>
 <body>
+    <div class="mobile-navbar">
+        <div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
+    </div>
 
-    <!-- Sidebar -->
-    <div class="sidebar" id="sidebar">
-        <div>
-            <div class="logo">
-                <img src="{{ asset('/logo.png') }}" alt="Logo">
-            </div>
+    <div class="overlay" onclick="toggleSidebar()"></div>
+
+    <div class="container">
+        <div class="sidebar" id="sidebar">
+            <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
                 <li><a href="{{ route('dashboard.superadmin') }}"><i class="fas fa-home"></i> Dashboard</a></li>
                 <li><a href="{{ route('superadmin.pengajuan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
                 <li><a href="{{ route('superadmin.monitoring') }}"><i class="fas fa-chart-line"></i> Monitoring</a></li>
                 <li><a href="#"><i class="fas fa-users-cog"></i> User Management</a></li>
             </ul>
+            <form action="{{ route('logout') }}" method="POST" class="logout-form">
+                @csrf
+                <button type="submit"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </form>
         </div>
-        <form action="{{ route('logout') }}" method="POST" class="logout-form">
-            @csrf
-            <a href="#" onclick="this.closest('form').submit()">
-                <i class="fas fa-sign-out-alt"></i> Logout
+
+        <div class="main-content">
+            <!-- Tambahan: Tambahkan ini di dalam bagian .header -->
+        <div class="header">
+            <a href="{{ route('dashboard.superadmin') }}" style="margin-right: 10px; color: #600000; text-decoration: none;">
+                <i class="fas fa-arrow-left"></i> Monitoring Presensi
             </a>
-        </form>
-    </div>
-
-    <!-- Main Content -->
-    <div class="main-content">
-        <!-- Header Judul -->
-        <div class="header-bar">
-            <a href="{{ route('dashboard.superadmin') }}" class="text-decoration-none text-dark">
-                <i class="bi bi-arrow-left"></i>
-            </a>
-            <h5 class="mb-0">Monitoring Kehadiran</h5>
         </div>
 
-        <!-- Search dan Filter -->
-        <div class="d-flex align-items-center mb-3 flex-wrap flex-md-nowrap gap-2">
-            <input type="text" class="form-control flex-grow-1" placeholder="Search...">
-            
-            <select class="form-select" style="width: 180px; min-width: 120px;">
-                <option selected>Filter</option>
-                <option value="nama">Nama</option>
-                <option value="tanggal">Tanggal</option>
-            </select>
-        </div>
+            <div class="search-filter">
+                <input type="text" placeholder="Cari berdasarkan nama, divisi, atau tanggal...">
+            </div>
 
-        <!-- Tabel Dummy -->
-        <div class="table-responsive">
-            <table class="table table-bordered table-hover align-middle">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Nama</th>
-                        <th>Tanggal</th>
-                        <th>Jam Masuk</th>
-                        <th>Jam Keluar</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Rina Aulia</td>
-                        <td>2025-07-17</td>
-                        <td>08:00</td>
-                        <td>17:00</td>
-                        <td>Hadir</td>
-                    </tr>
-                    <!-- Tambahkan data dinamis di sini -->
-                </tbody>
-            </table>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Tanggal</th>
+                            <th>Jam Masuk</th>
+                            <th>Jam Keluar</th>
+                            <th>Status</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Andi</td>
+                            <td>2025-07-22</td>
+                            <td>07:32</td>
+                            <td>16:31</td>
+                            <td>Tepat Waktu</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Sari</td>
+                            <td>2025-07-22</td>
+                            <td>07:45</td>
+                            <td>16:34</td>
+                            <td>Terlambat</td>
+                            <td>Kemacetan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.querySelector('.overlay').classList.toggle('active');
+        }
+    </script>
 </body>
 </html>

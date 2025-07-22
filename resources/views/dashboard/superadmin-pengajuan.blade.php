@@ -45,7 +45,7 @@
             width: 90%;
             margin-bottom: 20px;
         }
-        
+
         .sidebar .logo img {
             max-width: 100%;
             height: auto;
@@ -103,19 +103,18 @@
         }
 
         .logout-form i {
-             margin-right: 10px;
-             width: 20px;
-             text-align: center;
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
         }
 
-        /* === PERUBAHAN PADDING DI SINI === */
         .main-content {
             margin-left: 250px;
             flex: 1;
-            padding: 15px; /* Padding dikurangi lagi agar lebih ke kiri */
+            padding: 15px;
             transition: margin-left 0.3s ease;
         }
-        
+
         .mobile-navbar {
             display: none;
             background-color: #600000;
@@ -159,7 +158,7 @@
             font-weight: bold;
             color: #600000;
         }
-        
+
         .header i {
             margin-right: 15px;
         }
@@ -173,7 +172,7 @@
             padding: 20px;
             border-radius: 8px;
         }
-        
+
         table thead {
             background-color: #600000;
             color: white;
@@ -182,7 +181,7 @@
         table td {
             vertical-align: middle;
         }
-        
+
         @media (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
@@ -195,7 +194,7 @@
             }
             .main-content {
                 margin-left: 0;
-                padding: 10px; /* Padding disesuaikan lagi untuk mobile */
+                padding: 10px;
                 padding-top: 80px;
             }
         }
@@ -216,8 +215,8 @@
             <ul>
                 <li><a href="{{ route('dashboard.superadmin') }}"><i class="fas fa-home"></i> Dashboard</a></li>
                 <li><a href="{{ route('superadmin.pengajuan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
-                <li><a href="#"><i class="fas fa-chart-line"></i> Monitoring</a></li>
-                <li><a href="#"><i class="fas fa-users-cog"></i> User Management</a></li>
+                <li><a href="{{ route('superadmin.monitoring') }}"><i class="fas fa-chart-line"></i> Monitoring</a></li>
+                <li><a href="{{ route('superadmin.pengajuan') }}"><i class="fas fa-users-cog"></i> User Management</a></li>
             </ul>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
@@ -228,14 +227,13 @@
         <div class="main-content">
             <div class="header">
                 <a href="{{ route('dashboard.superadmin') }}" class="text-decoration-none" style="color: #600000;">
-                    <i class="fas fa-arrow-left"></i> 
+                    <i class="fas fa-arrow-left"></i>
                 </a>
                 PENGAJUAN CUTI / IZIN / SAKIT
             </div>
 
-            <div class="filter-search d-flex justify-content-between">
-                <input type="text" class="form-control" placeholder="Search...">
-                <button class="btn btn-dark">Filter ▼</button>
+            <div class="filter-search mb-3">
+                <input type="text" class="form-control w-100" placeholder="Cari pengajuan...">
             </div>
 
             <div class="table-container">
@@ -262,7 +260,7 @@
             </div>
         </div>
     </div>
-    
+
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');

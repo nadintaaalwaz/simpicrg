@@ -1,15 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form Pengajuan</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body {
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
             margin: 0;
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f9f9f9;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            overflow-x: hidden;
         }
 
         .container {
@@ -19,67 +25,122 @@
 
         .sidebar {
             width: 250px;
-            background-color: #6A1B1A;
+            background-color: #600000;
             color: white;
+            padding: 20px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .sidebar-inner {
-            padding: 20px 0;
-            display: flex;
-            flex-direction: column;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1001;
+            transition: left 0.3s ease;
         }
 
         .sidebar img {
-            display: block;
-            margin: 0 auto 20px;
-            width: 100px;
+            width: 90%;
+            margin-bottom: 20px;
         }
 
         .sidebar ul {
             list-style: none;
             padding: 0;
-        }
-
-        .sidebar ul li {
-            padding: 12px 20px;
-        }
-
-        .sidebar ul li:hover {
-            background-color: #8b2c2a;
-            cursor: pointer;
+            width: 100%;
         }
 
         .sidebar ul li a {
-            text-decoration: none;
             color: white;
-            display: block;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            border-radius: 10px;
+            transition: background 0.3s;
+            font-size: 16px;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #8b2c2a;
         }
 
         .sidebar ul li i {
             margin-right: 10px;
+            width: 20px;
+            text-align: center;
         }
 
-        .sidebar form.logout-form {
-            padding: 0 20px 20px 20px;
+        .logout-form {
+            margin-top: auto;
+            width: 100%;
         }
 
-        .sidebar form.logout-form button {
+        .logout-form button {
             background: none;
             border: none;
             color: white;
             font-size: 16px;
+            padding: 12px 20px;
             cursor: pointer;
-            padding: 12px 0;
-            text-align: left;
             width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            border-radius: 10px;
+            transition: background 0.3s;
         }
 
-        .content {
+        .logout-form button:hover {
+            background-color: #8b2c2a;
+        }
+
+        .logout-form i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 250px;
             flex: 1;
-            padding: 30px 40px;
+            padding: 30px;
+            transition: margin-left 0.3s ease;
+        }
+
+        .mobile-navbar {
+            display: none;
+            background-color: #600000;
+            padding: 10px 20px;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 60px;
+        }
+
+        .hamburger {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1000;
+        }
+
+        .overlay.active {
+            display: block;
         }
 
         .header {
@@ -87,7 +148,7 @@
             align-items: center;
             font-size: 20px;
             font-weight: bold;
-            color: #6A1B1A;
+            color: #600000;
             margin-bottom: 20px;
         }
 
@@ -158,7 +219,7 @@
         }
 
         table {
-            width: 80%;
+            width: 100%;
             max-width: 800px;
             border-collapse: collapse;
             margin-top: 20px;
@@ -174,16 +235,25 @@
         }
 
         @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
+            .mobile-navbar {
+                display: flex;
             }
 
             .sidebar {
-                width: 100%;
+                left: -250px;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+                padding-top: 80px;
             }
 
             .form-box {
-                width: 100%;
                 padding: 20px;
             }
 
@@ -194,18 +264,23 @@
     </style>
 </head>
 <body>
+    <div class="mobile-navbar">
+        <div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
+    </div>
+
+    <div class="overlay" onclick="toggleSidebar()"></div>
+
     <div class="container">
         <!-- Sidebar -->
-        <div class="sidebar">
-            <div class="sidebar-inner">
-                <img src="{{ asset('/logo.png') }}" alt="Logo">
-                <ul>
-                    <li><a href="#"><i class="fas fa-pen"></i> Presensi</a></li>
-                    <li><a href="#"><i class="fas fa-history"></i> Riwayat</a></li>
-                    <li><a href="#"><i class="fas fa-file-alt"></i> Pengajuan Izin, Cuti, Sakit</a></li>
-                    <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
-                </ul>
-            </div>
+        <div class="sidebar" id="sidebar">
+            <img src="{{ asset('/logo.png') }}" alt="Logo">
+            <ul>
+                <li><a href="{{ route('dashboard.dashboard_karyawan') }}"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="{{ route('presensi.index') }}"><i class="fas fa-pen"></i> Presensi</a></li>
+                <li><a href="{{ route('pengajuan-karyawan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
+                <li><a href="{{ route('riwayat') }}"><i class="fas fa-history"></i> Riwayat</a></li>
+                <li><a href="{{ route('profile') }}"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
                 <button type="submit"><i class="fas fa-sign-out-alt"></i> Logout</button>
@@ -213,7 +288,7 @@
         </div>
 
         <!-- Main Content -->
-        <div class="content">
+        <div class="main-content">
             <div class="header">
                 <i class="fas fa-arrow-left"></i> FORM PENGAJUAN
             </div>
@@ -231,7 +306,7 @@
                             <option value="Sakit">Sakit</option>
                         </select>
                         <input type="date" placeholder="Tanggal Mulai">
-                        <label class="note">File input (JPEG/PNG/PDF), wajib hanya jika sakit, opsional jika lain</label>
+                        <label class="note"><span class="text-yellow-400 text-base font-bold">File input (JPEG/PNG/PDF), wajib hanya jika sakit, opsional jika lain</span></label>
                         <input type="file">
                         <button type="submit">Ajukan</button>
                     </form>
@@ -267,5 +342,12 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.querySelector('.overlay').classList.toggle('active');
+        }
+    </script>
 </body>
 </html>
