@@ -22,7 +22,7 @@
         }
 
         .sidebar {
-            width: 250px;
+            width: 250px; /* INI YANG MENENTUKAN UKURAN SIDEBAR */
             background-color: #600000;
             color: white;
             padding: 20px;
@@ -53,10 +53,10 @@
             text-decoration: none;
             display: flex;
             align-items: center;
-            padding: 12px 20px;
+            padding: 12px 20px;           /* INI yang mengatur jarak dari kiri-kanan dan atas-bawah */
             border-radius: 10px;
             transition: background 0.3s;
-            font-size: 16px;
+            font-size: 16px;              /* Ukuran teksnya */
         }
 
         .sidebar ul li a:hover {
@@ -64,8 +64,8 @@
         }
 
         .sidebar ul li i {
-            margin-right: 10px;
-            width: 20px;
+            margin-right: 10px;           /* INI yang mengatur jarak antara ikon dan tulisan */
+            width: 20px;                  /* Lebar tetap ikon */
             text-align: center;
         }
 
@@ -164,8 +164,11 @@
             text-align: center;
         }
 
-        .profile-card .icon {
-            font-size: 40px;
+        .profile-photo {
+            width: 90px;
+            height: 120px;
+            object-fit: cover;
+            border: 3px solid white;
             margin-bottom: 10px;
         }
 
@@ -177,23 +180,26 @@
             display: flex;
             flex-direction: column;
             gap: 15px;
+            align-items: center;
         }
 
         .profile-card input {
+            width: 80%;
             padding: 10px;
-            border-radius: 8px;
+            border-radius: 20px; /* ✅ Sudut lebih melengkung */
             border: none;
             font-size: 16px;
             outline: none;
         }
 
         .profile-card button {
+            width: 80%;
             padding: 10px;
             background-color: white;
             color: #6A1B1A;
             font-weight: bold;
             border: none;
-            border-radius: 8px;
+            border-radius: 20px; /* Ubah dari 8px ke 20px untuk lengkungan lebih halus */
             cursor: pointer;
         }
 
@@ -256,9 +262,7 @@
             </div>
 
             <div class="profile-card">
-                <div class="icon">
-                    <i class="fas fa-user-circle"></i>
-                </div>
+                <img src="{{ asset('/coba.jpg') }}" alt="Foto Profil" class="profile-photo">
                 <h2>Nama Pengguna</h2>
                 <form>
                     <input type="text" placeholder="Nama Lengkap">
