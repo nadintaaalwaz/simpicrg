@@ -3,21 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pengajuan Cuti / Izin / Sakit</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Pengajuan</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
         }
 
-        html, body {
+        body {
             margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', sans-serif;
             background-color: #f2f2f2;
-            overflow-x: hidden;
         }
 
         .container {
@@ -41,14 +37,9 @@
             transition: left 0.3s ease;
         }
 
-        .sidebar .logo {
+        .sidebar img {
             width: 90%;
             margin-bottom: 20px;
-        }
-
-        .sidebar .logo img {
-            max-width: 100%;
-            height: auto;
         }
 
         .sidebar ul {
@@ -111,7 +102,7 @@
         .main-content {
             margin-left: 250px;
             flex: 1;
-            padding: 15px;
+            padding: 30px;
             transition: margin-left 0.3s ease;
         }
 
@@ -160,41 +151,62 @@
         }
 
         .header i {
-            margin-right: 15px;
-        }
-
-        .filter-search {
-            margin-bottom: 20px;
+            margin-right: 10px;
         }
 
         .table-container {
-            background-color: white;
-            padding: 20px;
-            border-radius: 8px;
+            overflow-x: auto;
         }
 
-        table thead {
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .search-filter {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-filter input[type="text"] {
+            padding: 10px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        th {
             background-color: #600000;
             color: white;
+            padding: 12px;
+            text-align: left;
         }
 
-        table td {
-            vertical-align: middle;
+        td {
+            padding: 12px;
+            background-color: #fff;
+            border-bottom: 1px solid #ccc;
         }
 
         @media (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
             }
+
             .sidebar {
                 left: -250px;
             }
+
             .sidebar.active {
                 left: 0;
             }
+
             .main-content {
                 margin-left: 0;
-                padding: 10px;
+                padding: 20px;
                 padding-top: 80px;
             }
         }
@@ -209,14 +221,12 @@
 
     <div class="container">
         <div class="sidebar" id="sidebar">
-            <div class="logo">
-                <img src="{{ asset('/logo.png') }}" alt="Logo">
-            </div>
+            <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
                 <li><a href="{{ route('dashboard.superadmin') }}"><i class="fas fa-home"></i> Dashboard</a></li>
                 <li><a href="{{ route('superadmin.pengajuan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
                 <li><a href="{{ route('superadmin.monitoring') }}"><i class="fas fa-chart-line"></i> Monitoring</a></li>
-                <li><a href="{{ route('superadmin.pengajuan') }}"><i class="fas fa-users-cog"></i> User Management</a></li>
+                <li><a href="{{ route('superadmin.user.management') }}"><i class="fas fa-users-cog"></i> User Management</a></li>
             </ul>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
@@ -226,33 +236,40 @@
 
         <div class="main-content">
             <div class="header">
-                <a href="{{ route('dashboard.superadmin') }}" class="text-decoration-none" style="color: #600000;">
-                    <i class="fas fa-arrow-left"></i>
+                <a href="{{ route('dashboard.superadmin') }}" style="margin-right: 10px; color: #600000; text-decoration: none;">
+                    <i class="fas fa-arrow-left"></i> Pengajuan
                 </a>
-                PENGAJUAN CUTI / IZIN / SAKIT
             </div>
 
-            <div class="filter-search mb-3">
-                <input type="text" class="form-control w-100" placeholder="Cari pengajuan...">
+            <!-- Search Bar Full Width -->
+             <div class="search-filter">
+                <input type="text" placeholder="Cari berdasarkan nama dan tanggal...">
             </div>
 
             <div class="table-container">
-                <table class="table table-bordered">
+                <table>
                     <thead>
                         <tr>
                             <th>Nama</th>
-                            <th>Divisi</th>
-                            <th>Keterangan</th>
                             <th>Tanggal</th>
+                            <th>Jenis Pengajuan</th>
+                            <th>Keterangan</th>
                             <th>Status</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Dewi Lestari</td>
-                            <td>HRD</td>
-                            <td>Sakit</td>
-                            <td>2025-07-19</td>
+                            <td>Rina</td>
+                            <td>2025-07-20</td>
+                            <td>Cuti</td>
+                            <td>Acara keluarga</td>
+                            <td>Disetujui</td>
+                        </tr>
+                        <tr>
+                            <td>Budi</td>
+                            <td>2025-07-18</td>
+                            <td>Izin</td>
+                            <td>Ke dokter</td>
                             <td>Menunggu</td>
                         </tr>
                     </tbody>

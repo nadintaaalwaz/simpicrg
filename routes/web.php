@@ -73,3 +73,16 @@ Route::get('/monitoring', function () {
     return view('dashboard.superadmin-monitoring');
 })->name('superadmin.monitoring');
 
+#Manajemen User Super Admin
+Route::get('/manajemen-user', function () {
+    return view('dashboard.superadmin-user-management');
+})->name('superadmin.user.management');
+
+Route::get('/user-management/tambah', function () {
+    return view('dashboard.superadmin-tambah-admin');
+})->name('superadmin.tambah.admin');
+
+# Form Tambah Admin
+Route::get('/tambah-admin', function () {
+    return view('dashboard.superadmin-tambah-admin');
+})->name('superadmin.tambah.admin');
