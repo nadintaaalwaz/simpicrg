@@ -253,6 +253,14 @@
 
     <div class="main-content">
       <h3>SELAMAT DATANG DI WEBSITE SIMPI-CRG</h3>
+      @if ($errors->any())
+        <div style="color:red; text-align:center; margin-bottom:10px;">
+            @foreach ($errors->all() as $error)
+                <div>{{ $error }}</div>
+            @endforeach
+        </div>
+      @endif
+
       <form action="{{ url('/login') }}" method="POST" class="login-box">
         @csrf
         <div class="icon-user">

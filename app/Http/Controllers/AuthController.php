@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
+use App\Models\User;
 
 class AuthController extends Controller
 {
@@ -19,6 +20,14 @@ class AuthController extends Controller
             'email' => 'required|email',
             'password' => 'required'
         ]);
+
+        // Cek apakah email terdaftar
+        $user = User::where('email', $request->input('email'))->first();
+        if (!$user) {
+            return back()->withErrors([
+                'email' => 'Akun tidak ditemukan. Silakan registrasi terlebih dahulu.'
+            ])->withInput();
+        }
 
         $credentials = $request->only('email', 'password');
 
@@ -35,11 +44,11 @@ class AuthController extends Controller
                 return redirect('/dashboard-karyawan');
             } else {
                 Auth::logout(); // jika role tidak dikenali
-                return back()->withErrors(['email' => 'Role tidak dikenali.']);
+                return back()->withErrors(['email' => 'Role tidak dikenali.'])->withInput();
             }
         }
 
-        // Gagal login
+        // Email terdaftar tapi password salah
         throw ValidationException::withMessages([
             'email' => 'Login gagal. Email atau password salah.',
         ]);
