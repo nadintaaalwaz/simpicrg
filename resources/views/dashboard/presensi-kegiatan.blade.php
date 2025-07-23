@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Presensi Kegiatan</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tambahkan ini di dalam <head> -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
     <style>
         * {
             box-sizing: border-box;
@@ -250,6 +253,56 @@
         }
     </style>
 </head>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    window.onload = function () {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showMap, showError);
+        } else {
+            document.getElementById("map-container").innerHTML = "<p>Geolocation tidak didukung oleh browser Anda.</p>";
+        }
+    }
+
+    function showMap(position) {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        // Kosongkan isi map-container dan ganti dengan elemen div peta
+        document.getElementById("map-container").innerHTML = '<div id="leaflet-map" style="height: 300px; border-radius: 15px;"></div>';
+
+        const map = L.map('leaflet-map').setView([lat, lon], 16);
+
+        // Tambahkan tile layer dari OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        // Tambahkan marker lokasi pengguna
+        L.marker([lat, lon]).addTo(map)
+            .bindPopup('Lokasi Anda di sini')
+            .openPopup();
+    }
+
+    function showError(error) {
+        let message = "";
+        switch(error.code) {
+            case error.PERMISSION_DENIED:
+                message = "Izin lokasi ditolak oleh pengguna.";
+                break;
+            case error.POSITION_UNAVAILABLE:
+                message = "Informasi lokasi tidak tersedia.";
+                break;
+            case error.TIMEOUT:
+                message = "Permintaan lokasi melebihi waktu tunggu.";
+                break;
+            case error.UNKNOWN_ERROR:
+                message = "Terjadi kesalahan lokasi yang tidak diketahui.";
+                break;
+        }
+        document.getElementById("map-container").innerHTML = `<p>${message}</p>`;
+    }
+</script>
+
 <body>
     <div class="mobile-navbar">
         <div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
@@ -312,9 +365,13 @@
                         <div class="note">Hanya Dapat Upload Foto Format JPG, JPEG, PNG.</div>
                     </div>
                     <div class="form-group">
-                        <label for="lokasi">Lokasi Saya</label>
-                        <textarea id="lokasi" name="lokasi" rows="3"></textarea>
+                        <label for="map">Lokasi Saya</label>
+                        <div id="map-container" style="border-radius: 20px; overflow: hidden;">
+                            <img id="map" src="" alt="Peta Lokasi Anda" style="width: 100%; height: auto; border-radius: 10px;">
+                        </div>
+                        <small class="note">Peta lokasi Anda akan tampil otomatis saat halaman dimuat.</small>
                     </div>
+
                     <div class="submit-container">
                         <button type="submit">Submit</button>
                     </div>
