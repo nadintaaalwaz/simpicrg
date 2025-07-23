@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class DashboardKaryawan extends Controller
+class DashboardKaryawanController extends Controller
 {
     public function index()
     {

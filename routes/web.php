@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\DashboardKaryawan;
+use App\Http\Controllers\DashboardKaryawanController;
 use App\Http\Controllers\PresensiKaryawanController;
 use App\Http\Controllers\DashboardSuperAdminController;
 
@@ -20,7 +20,7 @@ Route::get('/register', [RegisterController::class, 'showForm'])->name('register
 Route::post('/register', [RegisterController::class, 'store']);
 
 #Dashboard Karyawan
-Route::get('/dashboard-karyawan', [DashboardKaryawan::class, 'index'])->name('dashboard.dashboard_karyawan');
+Route::get('/dashboard-karyawan', [DashboardKaryawanController::class, 'index'])->name('dashboard.dashboard_karyawan');
 
 #Presensi Karyawan 
 Route::get('/dashboard/presensi', [PresensiKaryawanController::class, 'index'])->name('presensi.index');
