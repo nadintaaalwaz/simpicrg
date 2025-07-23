@@ -59,7 +59,7 @@ Route::get('/pengajuan-karyawan', function () {
 
 
 #Dashboard Super Admin
-Route::get('/dashboard/superadmin', function () {
+Route::get('/dashboard-superadmin', function () {
     return view('dashboard.superadmin-dashboard');
 })->name('dashboard.superadmin');
 
