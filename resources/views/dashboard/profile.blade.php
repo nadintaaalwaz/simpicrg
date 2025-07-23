@@ -12,7 +12,7 @@
 
         body {
             margin: 0;
-            font-family: 'Segoe UI', sans-serif;
+            font-family: 'Arial', sans-serif;
             background-color: #f2f2f2;
         }
 
