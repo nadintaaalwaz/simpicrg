@@ -55,9 +55,6 @@ Route::get('/riwayat', function () {
 })->name('riwayat');
 
 #Profil
-Route::get('/profile', function () {
-    return view('dashboard.profile');
-})->name('profile');
 
 #Halaman Form Pengajuan
 Route::get('/pengajuan-karyawan', function () {
@@ -93,3 +90,7 @@ Route::get('/user-management/tambah', function () {
 Route::get('/tambah-admin', function () {
     return view('dashboard.superadmin-tambah-admin');
 })->name('superadmin.tambah.admin');
+
+Route::get('/profile', [DashboardKaryawanController::class, 'profile'])->name('profile');
+
+Route::put('/profile/update', [DashboardKaryawanController::class, 'updateProfile'])->name('profile.update');

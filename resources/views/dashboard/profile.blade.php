@@ -136,6 +136,15 @@
             display: none;
             z-index: 1000;
         }
+        
+        #togglePassword {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #777;
+        }
 
         .overlay.active {
             display: block;
@@ -165,11 +174,12 @@
         }
 
         .profile-photo {
-            width: 90px;
+            width: 120px;
             height: 120px;
             object-fit: cover;
             border: 3px solid white;
             margin-bottom: 10px;
+            border-radius: 50%; /* bikin bulat */
         }
 
         .profile-card h2 {
@@ -261,21 +271,63 @@
                 PROFILE
             </div>
 
+            <!-- Di dalam <div class="profile-card"> -->
             <div class="profile-card">
-                <img src="{{ asset('/coba.jpg') }}" alt="Foto Profil" class="profile-photo">
-                <h2>Nama Pengguna</h2>
-                <form>
-                    <input type="text" placeholder="Nama Lengkap">
-                    <input type="email" placeholder="Email">
-                    <input type="text" placeholder="Jenis Kelamin">
-                    <input type="text" placeholder="Divisi">
-                    <input type="password" placeholder="Password">
+                <div style="position: relative; display: inline-block;">
+                    <img src="{{ asset('storage/' . $user->foto_profile) }}" alt="Foto Profil" class="profile-photo">
+
+                    <label for="fotoInput" style="
+                        position: absolute;
+                        bottom: 8px;
+                        right: 8px;
+                        background-color: #ffffff;
+                        border-radius: 50%;
+                        padding: 6px;
+                        cursor: pointer;
+                        box-shadow: 0 0 3px rgba(0,0,0,0.2);
+                    ">
+                        <i class="fas fa-pen" style="color: #600000; font-size: 12px;"></i>
+                    </label>
+                </div>
+                <input type="file" name="foto_profile" id="fotoInput" accept="image/*" style="display: none;">
+                <h2>{{ $user->nama }}</h2>
+                <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    @method('PUT')
+
+                    @if (session('success'))
+                        <div style="background-color: #d4edda; color: #155724; padding: 10px; border-radius: 8px; width: 80%;">
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    <input type="text" name="nama" placeholder="Nama Lengkap" value="{{ $user->nama }}">
+                    <input type="email" name="email" placeholder="Email" value="{{ $user->email }}">
+                    <input type="text" name="jenis_kelamin" placeholder="Jenis Kelamin" value="{{ $user->jenis_kelamin }}" readonly>
+                    <input type="text" name="divisi" placeholder="Divisi" value="{{ $user->division->name ?? '-' }}" readonly>
+
+                    <div style="position: relative; width: 80%;">
+                        <input type="password" name="password" placeholder="Kosongkan jika tidak ingin mengganti" id="passwordField" style="width: 100%;">
+                        <i class="fas fa-eye" id="togglePassword" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer;"></i>
+                    </div>
+
+                    <input type="file" name="foto_profile" id="fotoInput" accept="image/*" style="display: none;">
+
                     <button type="submit">Update</button>
                 </form>
             </div>
         </div>
     </div>
+    <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordField = document.getElementById('passwordField');
 
+    togglePassword.addEventListener('click', function () {
+        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordField.setAttribute('type', type);
+        this.classList.toggle('fa-eye-slash');
+    });
+    </script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
