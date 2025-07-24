@@ -16,7 +16,7 @@
         html, body {
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', sans-serif;
             background-color: #f2f2f2;
             overflow-x: hidden;
         }
@@ -46,7 +46,7 @@
 
         .sidebar .logo {
             width: 90%;
-            margin-bottom: 20px;
+            margin-bottom: 28px;
         }
         
         .sidebar .logo img {

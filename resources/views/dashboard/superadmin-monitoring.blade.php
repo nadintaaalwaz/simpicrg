@@ -154,19 +154,31 @@
             margin-right: 10px;
         }
 
-        .search-filter {
+        .tab-buttons {
             display: flex;
-            flex-direction: column;
             gap: 10px;
             margin-bottom: 20px;
         }
 
-        .search-filter input[type="text"] {
-            padding: 10px;
-            width: 100%;
+        .tab-buttons button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #600000;
+            color: white;
             border-radius: 8px;
-            border: 1px solid #ccc;
-            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .tab-buttons button.active {
+            background-color: #8b2c2a;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
         }
 
         .table-container {
@@ -235,22 +247,32 @@
         </div>
 
         <div class="main-content">
-            <!-- Tambahan: Tambahkan ini di dalam bagian .header -->
-        <div class="header">
-            <a href="{{ route('dashboard.superadmin') }}" style="margin-right: 10px; color: #600000; text-decoration: none;">
-                <i class="fas fa-arrow-left"></i> Monitoring Presensi
-            </a>
-        </div>
-
-            <div class="search-filter">
-                <input type="text" placeholder="Cari berdasarkan nama, divisi, atau tanggal...">
+            <div class="header">
+                <a href="{{ route('dashboard.superadmin') }}" style="margin-right: 10px; color: #600000; text-decoration: none;">
+                    <i class="fas fa-arrow-left"></i> Monitoring Presensi
+                </a>
             </div>
 
+            <div class="tab-buttons">
+                <button class="active" onclick="showTab('harian')">Presensi Harian</button>
+                <button onclick="showTab('kegiatan')">Presensi Kegiatan</button>
+            </div>
+
+            <!-- Tambahkan pada file dashboard-monitoring.blade.php: -->
+<!-- Fokus perubahan hanya pada bagian bawah tombol tab -->
+
+<!-- Tambahkan di bawah .tab-buttons dan di atas setiap tabel -->
+<!-- Presensi Harian -->
+        <div id="harian" class="tab-content active">
+            <div class="search-filter" style="margin-bottom: 20px;">
+                <input type="text" placeholder="Cari nama, divisi, atau tanggal..." style="padding: 10px; width: 100%; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+            </div>
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
                             <th>Nama</th>
+                            <th>Divisi</th>
                             <th>Tanggal</th>
                             <th>Jam Masuk</th>
                             <th>Jam Keluar</th>
@@ -261,6 +283,7 @@
                     <tbody>
                         <tr>
                             <td>Andi</td>
+                            <td>IT</td>
                             <td>2025-07-22</td>
                             <td>07:32</td>
                             <td>16:31</td>
@@ -269,6 +292,7 @@
                         </tr>
                         <tr>
                             <td>Sari</td>
+                            <td>HRD</td>
                             <td>2025-07-22</td>
                             <td>07:45</td>
                             <td>16:34</td>
@@ -279,12 +303,56 @@
                 </table>
             </div>
         </div>
-    </div>
+
+        <!-- Presensi Kegiatan -->
+        <div id="kegiatan" class="tab-content">
+            <div class="search-filter" style="margin-bottom: 20px;">
+                <input type="text" placeholder="Cari nama, divisi, tanggal, kegiatan..." style="padding: 10px; width: 100%; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Divisi</th>
+                            <th>Tanggal</th>
+                            <th>Waktu Kegiatan</th>
+                            <th>Kegiatan</th>
+                            <th>Foto</th>
+                            <th>Gmaps</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Budi</td>
+                            <td>2025-07-22</td>
+                            <td>Marketing</td>
+                            <td>10:00 - 12:00</td>
+                            <td>Presentasi Produk</td>
+                            <td><img src="{{ asset('/coba.jpg') }}" alt="foto" width="100"></td>
+                            <td><a href="https://maps.google.com" target="_blank">Lihat</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
 
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
             document.querySelector('.overlay').classList.toggle('active');
+        }
+
+        function showTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-buttons button');
+
+            contents.forEach(c => c.classList.remove('active'));
+            buttons.forEach(b => b.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
         }
     </script>
 </body>

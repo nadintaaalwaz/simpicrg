@@ -160,6 +160,8 @@
             border: none;
             border-radius: 20px;
             font-size: 14px;
+            font-weight: bold; /* ✅ tambah ketebalan teks */
+            font-family: Arial, sans-serif; /* ✅ samakan font seperti di dashboard */
             cursor: pointer;
             text-decoration: none;
         }
