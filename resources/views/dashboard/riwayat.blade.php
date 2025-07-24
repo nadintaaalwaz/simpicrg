@@ -95,12 +95,6 @@
             background-color: #8b2c2a;
         }
 
-        .logout-form i {
-             margin-right: 10px;
-             width: 20px;
-             text-align: center;
-        }
-
         .main-content {
             margin-left: 250px;
             flex: 1;
@@ -188,7 +182,22 @@
             cursor: pointer;
             font-weight: bold;
         }
-        
+
+        .tab-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #f3f1f1; /* Default font color */
+            background-color: #600000; /* Default background color */
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .tab-buttons button.active {
+            background-color: #8b2c2a; /* Active background color */
+            color: #f3f1f1; /* Active font color */
+        }
+
         .table-container p {
             margin-bottom: 20px;
             color: #555;
@@ -261,25 +270,61 @@
             </div>
 
             <div class="table-container">
-                <div class="table-actions">
-                    <input type="text" placeholder="Search...">
-                    <button>Export</button>
+                <div class="tab-buttons" style="margin-bottom: 20px;">
+                    <button class="active" onclick="showTab('harian')" id="btn-harian">Presensi Harian</button>
+                    <button onclick="showTab('kegiatan')" id="btn-kegiatan">Presensi Kegiatan</button>
                 </div>
-                <p>Menampilkan Seluruh Riwayat Absensi yang Anda Lakukan</p>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Presensi Masuk</th>
-                            <th>Presensi Kegiatan</th>
-                            <th>Presensi Pulang</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td colspan="3">Tidak ada data</td>
-                        </tr>
-                    </tbody>
-                </table>
+
+                <!-- Table Harian -->
+                <div id="harian" class="tab-content">
+                    <div class="table-actions">
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <p>Menampilkan Seluruh Riwayat Presensi Harian</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Divisi</th>
+                                <th>Tanggal</th>
+                                <th>Jam Masuk</th>
+                                <th>Jam Keluar</th>
+                                <th>Foto Masuk</th>
+                                <th>Foto Keluar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="7">Tidak ada data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Table Kegiatan -->
+                <div id="kegiatan" class="tab-content" style="display: none;">
+                    <div class="table-actions">
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <p>Menampilkan Seluruh Riwayat Presensi Kegiatan</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Divisi</th>
+                                <th>Tanggal</th>
+                                <th>Waktu Kegiatan</th>
+                                <th>Deskripsi Kegiatan</th>
+                                <th>Foto</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="6">Tidak ada data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
@@ -288,6 +333,37 @@
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
             document.querySelector('.overlay').classList.toggle('active');
+        }
+
+        function showTab(tab) {
+            // Tab content
+            const harian = document.getElementById('harian');
+            const kegiatan = document.getElementById('kegiatan');
+
+            // Tab buttons
+            const btnHarian = document.getElementById('btn-harian');
+            const btnKegiatan = document.getElementById('btn-kegiatan');
+
+            // Logic switch
+            if (tab === 'harian') {
+                harian.style.display = 'block';
+                kegiatan.style.display = 'none';
+                btnHarian.classList.add('active');
+                btnKegiatan.classList.remove('active');
+                btnHarian.style.backgroundColor = '#8b2c2a'; // Active color
+                btnHarian.style.color = '#f3f1f1'; // Font color
+                btnKegiatan.style.backgroundColor = '#600000'; // Inactive color
+                btnKegiatan.style.color = '#f3f1f1'; // Font color
+            } else {
+                harian.style.display = 'none';
+                kegiatan.style.display = 'block';
+                btnHarian.classList.remove('active');
+                btnKegiatan.classList.add('active');
+                btnHarian.style.backgroundColor = '#600000'; // Inactive color
+                btnHarian.style.color = '#f3f1f1'; // Font color
+                btnKegiatan.style.backgroundColor = '#8b2c2a'; // Active color
+                btnKegiatan.style.color = '#f3f1f1'; // Font color
+            }
         }
     </script>
 </body>
