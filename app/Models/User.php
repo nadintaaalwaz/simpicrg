@@ -11,14 +11,20 @@ use Illuminate\Notifications\Notifiable;
 use App\Models\Division;
 
 /**
- * @property string $role
- * @property int $divisi_id
+ * @property int $id_user
  * @property string $nama
  * @property string $email
+ * @property string $jenis_kelamin
+ * @property string $password
+ * @property string $foto_profile
+ * @property int|null $divisi_id
+ * @property string $role
  */
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
+
+    protected $primaryKey = 'id_user';
 
     protected $fillable = [
         'nama',

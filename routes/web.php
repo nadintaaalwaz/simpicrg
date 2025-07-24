@@ -6,6 +6,8 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\DashboardKaryawanController;
 use App\Http\Controllers\PresensiKaryawanController;
 use App\Http\Controllers\DashboardSuperAdminController;
+use App\Http\Controllers\PresensiHarianController;
+use App\Http\Controllers\PresensiKegiatanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -32,15 +34,20 @@ Route::get('/dashboard/presensi/masuk', function () {
     return view('dashboard.presensi-masuk');
 })->name('presensi.masuk');
 
+// Proses simpan presensi masuk
+Route::post('/dashboard/presensi/masuk/store', [PresensiHarianController::class, 'storeMasuk'])->name('presensi.storeMasuk');
+
 #Presensi Kegiatan
 Route::get('/presensi-kegiatan', function () {
     return view('dashboard.presensi-kegiatan');
 })->name('presensi.kegiatan');
 
-#Presensi Keluar
-Route::get('/presensi-keluar', function () {
-    return view('dashboard.presensi-keluar');
-})->name('presensi.keluar');
+// Simpan data presensi kegiatan
+Route::post('/presensi-kegiatan', [PresensiKegiatanController::class, 'store'])->name('presensi.kegiatan.store');
+
+# Presensi Keluar
+Route::get('/presensi-keluar', [PresensiHarianController::class, 'formKeluar'])->name('presensi.keluar');
+Route::post('/presensi-keluar', [PresensiHarianController::class, 'storeKeluar'])->name('presensi.keluar.store');
 
 #Form Riwayat
 Route::get('/riwayat', function () {

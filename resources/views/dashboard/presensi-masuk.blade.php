@@ -275,24 +275,23 @@
 
             <div class="form-container">
                 <h3>Form Presensi Masuk</h3>
-                <form action="#" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('presensi.storeMasuk') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <div class="form-group">
-                        <label for="nama">Nama Lengkap</label>
-                        <input type="text" id="nama" name="nama">
-                    </div>
-                    <div class="form-group">
-                        <label for="divisi">Divisi</label>
-                        <input type="text" id="divisi" name="divisi">
-                    </div>
-                    <div class="form-group">
-                        <label for="jenis_kelamin">Jenis Kelamin</label>
-                        <select id="jenis_kelamin" name="jenis_kelamin">
-                            <option value="">Pilih</option>
-                            <option value="L">Laki-laki</option>
-                            <option value="P">Perempuan</option>
-                        </select>
-                    </div>
+                    @if ($errors->any())
+                        <div style="color: yellow; margin-bottom: 15px;">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    @if (session('success'))
+                        <div style="color: lightgreen; margin-bottom: 15px;">
+                            {{ session('success') }}
+                        </div>
+                    @endif
                     <div class="form-group">
                         <label for="foto">Upload Foto</label>
                         <input type="file" id="foto" name="foto">

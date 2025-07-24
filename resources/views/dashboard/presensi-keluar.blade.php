@@ -277,38 +277,20 @@
 
             <div class="form-container">
                 <h3>Form Presensi Keluar</h3>
-                <form action="#" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <div class="form-group">
-                        <label for="nama">Nama Lengkap</label>
-                        <input type="text" id="nama" name="nama">
-                    </div>
-                    <div class="form-group">
-                        <label for="divisi">Divisi</label>
-                        <select id="divisi" name="divisi">
-                            <option value="">Pilih</option>
-                            <option value="Produksi">Produksi</option>
-                            <option value="Gudang">Gudang</option>
-                            <option value="HRD">HRD</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="jenis_kelamin">Jenis Kelamin</label>
-                        <select id="jenis_kelamin" name="jenis_kelamin">
-                            <option value="">Pilih</option>
-                            <option value="L">Laki-laki</option>
-                            <option value="P">Perempuan</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="foto">Upload Foto</label>
-                        <input type="file" id="foto" name="foto">
-                        <div class="note">Hanya Dapat Upload Foto Format JPG, JPEG, PNG.</div>
-                    </div>
-                    <div class="submit-container">
-                        <button type="submit">Submit</button>
-                    </div>
-                </form>
+                <form action="{{ route('presensi.keluar.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+
+                <div class="form-group">
+                    <label for="foto">Upload Foto Presensi Keluar</label>
+                    <input type="file" id="foto" name="foto" required>
+                    <div class="note">Hanya Dapat Upload Foto Format JPG, JPEG, PNG.</div>
+                </div>
+
+                <div class="submit-container">
+                    <button type="submit">Presensi Keluar</button>
+                </div>
+            </form>
+
             </div>
         </div>
     </div>

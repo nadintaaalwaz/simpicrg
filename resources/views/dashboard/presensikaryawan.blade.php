@@ -268,6 +268,20 @@
         </div>
 
         <div class="main-content">
+            {{-- Notifikasi Error dan Success --}}
+            @if ($errors->any())
+                <div style="margin: 20px; padding: 15px; background-color: #f8d7da; color: #721c24; border-radius: 5px; border: 1px solid #f5c6cb;">
+                    @foreach ($errors->all() as $error)
+                        <div>{{ $error }}</div>
+                    @endforeach
+                </div>
+            @endif
+
+            @if (session('success'))
+                <div style="margin: 20px; padding: 15px; background-color: #d4edda; color: #155724; border-radius: 5px; border: 1px solid #c3e6cb;">
+                    {{ session('success') }}
+                </div>
+            @endif
             <div class="header">
                 <a href="{{ route('dashboard.dashboard_karyawan') }}" style="color: #600000; text-decoration: none;">
                     <i class="fas fa-arrow-left"></i>

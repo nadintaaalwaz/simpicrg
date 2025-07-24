@@ -248,10 +248,23 @@
                     <tbody>
                         <tr>
                             <td>{{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}</td>
-                            <td>08:00</td>
-                            <td>17:00</td>
+                            <td>
+                                @if(isset($presensi) && $presensi->jam_masuk)
+                                    {{ $presensi->jam_masuk }}
+                                @else
+                                    <span style="color: red;">Belum Presensi Masuk</span>
+                                @endif
+                            </td>
+                            <td>
+                                @if(isset($presensi) && $presensi->jam_keluar)
+                                    {{ $presensi->jam_keluar }}
+                                @else
+                                    <span style="color: red;">Belum Presensi Keluar</span>
+                                @endif
+                            </td>
                         </tr>
                     </tbody>
+
                 </table>
             </div>
         </div>

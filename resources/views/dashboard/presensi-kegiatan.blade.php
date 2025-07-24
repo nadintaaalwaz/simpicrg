@@ -267,21 +267,24 @@
         const lat = position.coords.latitude;
         const lon = position.coords.longitude;
 
-        // Kosongkan isi map-container dan ganti dengan elemen div peta
+        // Simpan ke hidden input
+        document.getElementById("latitude").value = lat;
+        document.getElementById("longitude").value = lon;
+
+        // Kosongkan isi map-container dan ganti dengan div untuk Leaflet
         document.getElementById("map-container").innerHTML = '<div id="leaflet-map" style="height: 300px; border-radius: 15px;"></div>';
 
         const map = L.map('leaflet-map').setView([lat, lon], 16);
 
-        // Tambahkan tile layer dari OpenStreetMap
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            attribution: '&copy; OpenStreetMap'
         }).addTo(map);
 
-        // Tambahkan marker lokasi pengguna
         L.marker([lat, lon]).addTo(map)
             .bindPopup('Lokasi Anda di sini')
             .openPopup();
     }
+
 
     function showError(error) {
         let message = "";
@@ -336,29 +339,26 @@
 
             <div class="form-container">
                 <h3>Form Presensi Kegiatan</h3>
-                <form action="#" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('presensi.kegiatan.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="form-group">
                         <label for="nama">Nama Lengkap</label>
-                        <input type="text" id="nama" name="nama">
+                        <input type="text" id="nama" name="nama" value="{{ Auth::user()->nama }}" readonly>
                     </div>
                     <div class="form-group">
                         <label for="divisi">Divisi</label>
-                        <select id="divisi" name="divisi">
-                            <option value="">Pilih</option>
-                            <option value="Produksi">Produksi</option>
-                            <option value="Gudang">Gudang</option>
-                            <option value="HRD">HRD</option>
-                        </select>
+                        <input type="text" name="divisi" value="{{ Auth::user()->division->name }}" readonly>
                     </div>
                     <div class="form-group">
                         <label for="jenis_kelamin">Jenis Kelamin</label>
-                        <select id="jenis_kelamin" name="jenis_kelamin">
-                            <option value="">Pilih</option>
-                            <option value="L">Laki-laki</option>
-                            <option value="P">Perempuan</option>
-                        </select>
+                        <input type="text" name="jenis_kelamin" value="{{ Auth::user()->jenis_kelamin }}" readonly>
+
                     </div>
+                    <div class="form-group">
+                        <label for="deskripsi_kegiatan">Deskripsi Kegiatan</label>
+                        <textarea id="deskripsi_kegiatan" name="deskripsi_kegiatan" rows="4" placeholder="Tuliskan deskripsi kegiatan Anda di sini..."></textarea>
+                    </div>
+
                     <div class="form-group">
                         <label for="foto">Upload Foto</label>
                         <input type="file" id="foto" name="foto">
@@ -371,6 +371,9 @@
                         </div>
                         <small class="note">Peta lokasi Anda akan tampil otomatis saat halaman dimuat.</small>
                     </div>
+
+                    <input type="hidden" id="latitude" name="latitude">
+                    <input type="hidden" id="longitude" name="longitude">
 
                     <div class="submit-container">
                         <button type="submit">Submit</button>
