@@ -288,8 +288,8 @@
                     </div>
                 </div>
 
-                <!-- Daftar Pengajuan Statis dengan Search -->
-                <div style="flex: 1; min-width: 300px; background-color: #fff; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 10px;">
+                <!-- Daftar Pengajuan dengan Scroll -->
+                <div style="flex: 1; min-width: 300px; background-color: #fff; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 10px; max-height: 540px; display: flex; flex-direction: column;">
                     <h3>Daftar Pengajuan</h3>
 
                     <!-- SEARCH FILTER -->
@@ -298,8 +298,8 @@
                             style="width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px;">
                     </div>
 
-                    <!-- LIST PENGAJUAN -->
-                    <div class="pengajuan-list">
+                    <!-- LIST PENGAJUAN SCROLLABLE -->
+                    <div id="pengajuanScroll" class="pengajuan-list" style="overflow-y: auto; flex: 1;">
                         <div class="pengajuan-item" style="border: 1px solid #ccc; border-radius: 8px; padding: 10px; margin-bottom: 15px;">
                             <p><strong>Pengajuan</strong> Sabtu, 10 Juli 2021
                                 <span style="background-color:#34c38f; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px;">IZIN</span>
@@ -319,9 +319,9 @@
                             <p>Selesai: <span style="color: red;">03 Juni 2021</span></p>
                             <p style="font-size: 12px;"><span style="color: gray;">Belum Disetujui HRD</span></p>
                         </div>
-                    </div>
 
-                    <a href="#" style="display: inline-block; margin-top: 10px; color: #600000; font-weight: bold;">Lihat Semua</a>
+                        <!-- Tambah data dummy lainnya jika ingin menguji scroll -->
+                    </div>
                 </div>
             </div>
             <!-- END TAMBAHAN -->
@@ -330,12 +330,19 @@
             <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
             <script>
                 const ctx = document.getElementById('absensiChart').getContext('2d');
+                
                 const absensiChart = new Chart(ctx, {
                     type: 'doughnut',
                     data: {
                         labels: ['Hadir', 'Belum Absen', 'Cuti', 'Izin', 'Sakit'],
                         datasets: [{
-                            data: [10, 5, 2, 1, 1],
+                            data: [
+                                {{ $chartData->hadir ?? 0 }},
+                                {{ $chartData->belum ?? 0 }},
+                                {{ $chartData->cuti ?? 0 }},
+                                {{ $chartData->izin ?? 0 }},
+                                {{ $chartData->sakit ?? 0 }}
+                            ],
                             backgroundColor: ['#34c38f', '#f46a6a', '#f1b44c', '#50a5f1', '#6f42c1'],
                             borderWidth: 1
                         }]
@@ -350,7 +357,7 @@
                     }
                 });
 
-                // FILTER FUNCTION UNTUK SEARCH (BERDASARKAN KATA KUNCI)
+                // FILTER FUNCTION UNTUK SEARCH
                 document.getElementById("searchInput").addEventListener("keyup", function() {
                     const filter = this.value.toLowerCase();
                     const items = document.querySelectorAll(".pengajuan-item");
