@@ -267,9 +267,88 @@
 
                 </table>
             </div>
+            
+            <!-- TAMBAHAN GRAFIK & DAFTAR PENGAJUAN (UI SAJA) -->
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 40px;">
+                <!-- Grafik Absensi Bulat -->
+                <div style="flex: 1; min-width: 300px; background-color: #fff; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 10px;">
+                    <h3>Rekap Absensi</h3>
+                    <label for="periode">Pilih Periode:</label>
+                    <select id="periode" name="periode" style="margin-left: 10px;">
+                        <option value="minggu">Per Minggu</option>
+                        <option value="bulan">Per Bulan</option>
+                        <option value="tahun">Per Tahun</option>
+                    </select>
+                    <!-- Perbesar ukuran canvas sedikit -->
+                    <div style="width: 300px; height: 300px; margin-top: 20px; margin-left: auto; margin-right: auto;">
+                        <canvas id="absensiChart" style="width: 100%; height: 100%;"></canvas>
+                    </div>
+                </div>
+
+                <!-- Daftar Pengajuan Statis -->
+                <div style="flex: 1; min-width: 300px; background-color: #fff; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 10px;">
+                    <h3>Daftar Pengajuan</h3>
+
+                    <div style="border: 1px solid #ccc; border-radius: 8px; padding: 10px; margin-bottom: 15px;">
+                        <p><strong>Pengajuan</strong> Sabtu, 10 Juli 2021
+                            <span style="background-color:#34c38f; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px;">IZIN</span>
+                        </p>
+                        <p>Nama: Kurnia Adi</p>
+                        <p>Mulai: <span style="color: green;">12 Juli 2021</span></p>
+                        <p>Selesai: <span style="color: red;">12 Juli 2021</span></p>
+                        <p style="font-size: 12px;"><span style="color: green;">Disetujui Kepala Departemen</span></p>
+                    </div>
+
+                    <div style="border: 1px solid #ccc; border-radius: 8px; padding: 10px; margin-bottom: 15px;">
+                        <p><strong>Pengajuan</strong> Kamis, 27 Mei 2021
+                            <span style="background-color:#f46a6a; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px;">SAKIT</span>
+                        </p>
+                        <p>Nama: Example Staff</p>
+                        <p>Mulai: <span style="color: green;">03 Juni 2021</span></p>
+                        <p>Selesai: <span style="color: red;">03 Juni 2021</span></p>
+                        <p style="font-size: 12px;"><span style="color: gray;">Belum Disetujui HRD</span></p>
+                    </div>
+
+                    <a href="#" style="display: inline-block; margin-top: 10px; color: #600000; font-weight: bold;">Lihat Semua</a>
+                </div>
+            </div>
+            <!-- END TAMBAHAN -->
+
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script>
+                function toggleSidebar() {
+                    document.getElementById('sidebar').classList.toggle('active');
+                    document.querySelector('.overlay').classList.toggle('active');
+                }
+
+                // CHART BULAT
+                const ctx = document.getElementById('absensiChart').getContext('2d');
+                const absensiChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Hadir', 'Belum Absen', 'Cuti', 'Izin', 'Sakit'],
+                        datasets: [{
+                            data: [10, 5, 2, 1, 1], // Dummy data
+                            backgroundColor: ['#34c38f', '#f46a6a', '#f1b44c', '#50a5f1', '#6f42c1'],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '65%', // membuat lubang tengah lebih besar agar proporsional
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            </script>
+</body>
+</html>
         </div>
     </div>
-
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
