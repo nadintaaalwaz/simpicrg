@@ -155,6 +155,8 @@
             padding: 20px;
             border-radius: 12px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-height: 400px; /* Set a max height for scrolling */
+            overflow-y: auto; /* Enable vertical scrolling */
         }
         
         .table-actions {
@@ -169,8 +171,9 @@
             padding: 10px;
             border: 1px solid #ccc;
             border-radius: 8px;
-            width: 250px;
+            width: 100%; /* Full width */
             font-size: 14px;
+            margin-top: 5px; /* Add some margin for better spacing */
         }
 
         .table-actions button {
@@ -278,7 +281,8 @@
                 <!-- Table Harian -->
                 <div id="harian" class="tab-content">
                     <div class="table-actions">
-                        <input type="text" placeholder="Search...">
+                        <label for="searchHarian">Cari berdasarkan tahun-bulan-tanggal:</label>
+                        <input type="text" id="searchHarian" placeholder="Search..." onkeyup="filterTable('harian', this.value)">
                     </div>
                     <p>Menampilkan Seluruh Riwayat Presensi Harian</p>
                     <table>
@@ -294,9 +298,31 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @forelse ($presensiHarian as $harian)
                             <tr>
-                                <td colspan="7">Tidak ada data</td>
+                                <td>{{ $harian->user->nama }}</td>
+                                <td>{{ $harian->user->division->name ?? '-' }}</td>
+                                <td>{{ $harian->tanggal }}</td>
+                                <td>{{ $harian->jam_masuk }}</td>
+                                <td>{{ $harian->jam_keluar ?? '-' }}</td>
+                                <td>
+                                    @if ($harian->foto_masuk)
+                                        <img src="{{ asset('storage/' . $harian->foto_masuk) }}" alt="Foto Masuk" width="50">
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+                                <td>
+                                    @if ($harian->foto_keluar)
+                                        <img src="{{ asset('storage/' . $harian->foto_keluar) }}" alt="Foto Keluar" width="50">
+                                    @else
+                                        -
+                                    @endif
+                                </td>
                             </tr>
+                            @empty
+                            <tr><td colspan="7">Tidak ada data</td></tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
@@ -304,7 +330,8 @@
                 <!-- Table Kegiatan -->
                 <div id="kegiatan" class="tab-content" style="display: none;">
                     <div class="table-actions">
-                        <input type="text" placeholder="Search...">
+                        <label for="searchKegiatan">Cari berdasarkan tahun-bulan-tanggal:</label>
+                        <input type="text" id="searchKegiatan" placeholder="Search..." onkeyup="filterTable('kegiatan', this.value)">
                     </div>
                     <p>Menampilkan Seluruh Riwayat Presensi Kegiatan</p>
                     <table>
@@ -319,9 +346,24 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @forelse ($presensiKegiatan as $kegiatan)
                             <tr>
-                                <td colspan="6">Tidak ada data</td>
+                                <td>{{ $kegiatan->user->nama }}</td>
+                                <td>{{ $kegiatan->user->division->name ?? '-' }}</td>
+                                <td>{{ $kegiatan->tanggal }}</td>
+                                <td>{{ $kegiatan->created_at->format('H:i') }}</td>
+                                <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
+                                <td>
+                                    @if ($kegiatan->foto)
+                                        <img src="{{ asset('storage/' . $kegiatan->foto) }}" alt="Foto Kegiatan" width="50">
+                                    @else
+                                        -
+                                    @endif
+                                </td>
                             </tr>
+                            @empty
+                            <tr><td colspan="6">Tidak ada data</td></tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
@@ -364,6 +406,20 @@
                 btnKegiatan.style.backgroundColor = '#8b2c2a'; // Active color
                 btnKegiatan.style.color = '#f3f1f1'; // Font color
             }
+        }
+
+        function filterTable(tab, searchValue) {
+            const table = document.querySelector(`#${tab} table tbody`);
+            const rows = table.querySelectorAll('tr');
+
+            rows.forEach(row => {
+                const dateCell = row.cells[2]; // Assuming the date is in the third column
+                if (dateCell) {
+                    const dateText = dateCell.textContent || dateCell.innerText;
+                    // Check if the search value is included in the date text
+                    row.style.display = dateText.includes(searchValue) ? '' : 'none';
+                }
+            });
         }
     </script>
 </body>
