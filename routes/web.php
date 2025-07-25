@@ -8,6 +8,7 @@ use App\Http\Controllers\PresensiKaryawanController;
 use App\Http\Controllers\DashboardSuperAdminController;
 use App\Http\Controllers\PresensiHarianController;
 use App\Http\Controllers\PresensiKegiatanController;
+use App\Http\Controllers\RiwayatController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -50,9 +51,7 @@ Route::get('/presensi-keluar', [PresensiHarianController::class, 'formKeluar'])-
 Route::post('/presensi-keluar', [PresensiHarianController::class, 'storeKeluar'])->name('presensi.keluar.store');
 
 #Form Riwayat
-Route::get('/riwayat', function () {
-    return view('dashboard.riwayat');
-})->name('riwayat');
+Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat');
 
 #Profil
 
