@@ -167,6 +167,13 @@
             padding: 30px; /* Padding untuk konten di bawah topbar */
         }
 
+        .custom-chart-size {
+            width: 300px !important;
+            height: 300px !important;
+            max-width: 100%;
+            margin: auto;
+        }
+
         .summary-box {
             background-color: white;
             border-radius: 8px;
@@ -321,6 +328,81 @@
                         </table>
                     </div>
                 </div>
+                <!-- Grafik Absensi & Daftar Pengajuan -->
+<div class="row mt-4">
+    <!-- Grafik Bulat Absensi -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">Rekap Absensi Hari Ini</h6>
+                <select class="form-select w-auto" style="width: auto;" id="filterPeriode" onchange="updateChartData()">
+                    <option value="minggu">Minggu Ini</option>
+                    <option value="bulan">Bulan Ini</option>
+                    <option value="tahun">Tahun Ini</option>
+                </select>
+            </div>
+            <div class="card-body d-flex flex-column align-items-center">
+                <canvas id="absensiChart" class="custom-chart-size"></canvas>
+                <div class="mt-3 w-100">
+                    <ul class="list-group list-group-flush text-start">
+                        <li class="list-group-item d-flex justify-content-between"><span>Hadir</span><span>0 Pegawai</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Belum Absen</span><span>112 Pegawai</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Cuti</span><span>0 Pegawai</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Izin</span><span>0 Pegawai</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Sakit</span><span>0 Pegawai</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+                    <!-- Daftar Pengajuan Izin/Cuti/Sakit -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100" style="min-height: 480px;"> <!-- ✅ Tambah h-100 dan min-height -->
+                            <div class="card-header bg-light">
+                                <h6 class="mb-2">Daftar Pengajuan</h6>
+                                <div class="row">
+                                    <div class="col-md-4 mb-2">
+                                        <input type="text" class="form-control" placeholder="Cari Nama...">
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <select class="form-control">
+                                            <option value="">Semua Jenis</option>
+                                            <option value="izin">Izin</option>
+                                            <option value="cuti">Cuti</option>
+                                            <option value="sakit">Sakit</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <input type="date" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body d-flex flex-column align-items-center overflow-auto" style="max-height: 360px;">
+                                <div class="mb-3 p-3 border rounded shadow-sm w-100">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <strong>SABTU, 10 JULI 2021</strong>
+                                        <span class="badge bg-success">IZIN</span>
+                                    </div>
+                                    <small class="text-muted">Kurnia Adi</small><br>
+                                    <small class="text-secondary">Mulai: 12 Juli 2021 | Selesai: 12 Juli 2021</small>
+                                    <div class="mt-2">
+                                        <span class="badge bg-info text-dark">Disetujui Kepala Departemen</span>
+                                        <span class="badge bg-secondary">Belum Disetujui HRD</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 p-3 border rounded shadow-sm w-100">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <strong>KAMIS, 27 MEI 2021</strong>
+                                        <span class="badge bg-danger">SAKIT</span>
+                                    </div>
+                                    <small class="text-muted">Example Staff</small><br>
+                                    <small class="text-secondary">Mulai: 03 Juni 2021 | Selesai: 03 Juni 2021</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -333,4 +415,55 @@
         }
     </script>
 </body>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('absensiChart').getContext('2d');
+        const absensiChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Hadir', 'Belum Absen', 'Cuti', 'Izin', 'Sakit'],
+                datasets: [{
+                    label: 'Jumlah',
+                    data: [0, 112, 0, 0, 0],
+                    backgroundColor: [
+                        '#4caf50',
+                        '#f44336',
+                        '#2196f3',
+                        '#ff9800',
+                        '#9c27b0'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.label}: ${context.raw} Pegawai`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        function updateChartData() {
+            const periode = document.getElementById('filterPeriode').value;
+            if (periode === 'minggu') {
+                absensiChart.data.datasets[0].data = [5, 105, 1, 1, 0];
+            } else if (periode === 'bulan') {
+                absensiChart.data.datasets[0].data = [40, 60, 5, 5, 2];
+            } else {
+                absensiChart.data.datasets[0].data = [400, 50, 10, 15, 5];
+            }
+            absensiChart.update();
+        }
+    </script>
 </html>
