@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Tambahkan ini di dalam <head> -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
 
     <style>
         * {
@@ -234,6 +236,71 @@
             font-weight: bold;
             font-size: 16px;
         }
+
+        .camera-button {
+            background-color: #ffffff;
+            color: #600000;
+            border: 2px solid #600000;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .camera-button:hover {
+            background-color: #600000;
+            color: #ffffff;
+        }
+
+        .modern-capture {
+            background-color: #600000;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .modern-capture:hover {
+            background-color: #8b2c2a;
+            transform: scale(1.05);
+        }
+
+        
+        .camera-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .camera-button-modern {
+            background-color: white;
+            color: #7c0a02; /* Merah khas tema */
+            border: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: 0.2s ease;
+        }
+
+        .camera-button-modern:hover {
+            background-color: #f0f0f0;
+        }
+
+        .camera-button-modern i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
         
         @media (max-width: 768px) {
             .mobile-navbar {
@@ -361,8 +428,22 @@
 
                     <div class="form-group">
                         <label for="foto">Upload Foto</label>
-                        <input type="file" id="foto" name="foto">
-                        <div class="note">Hanya Dapat Upload Foto Format JPG, JPEG, PNG.</div>
+                        <div class="camera-buttons">
+                            <button type="button" class="camera-button-modern" onclick="openCamera()">
+                                <i class="fas fa-camera"></i> Buka Kamera
+                            </button>
+                            <button type="button" class="camera-button-modern" onclick="switchCamera()">
+                                <i class="fas fa-sync-alt"></i> Ganti Kamera
+                            </button>
+                        </div>
+                        <video id="video" width="100%" autoplay style="margin-top:10px; border-radius:10px; display:none;"></video>
+                        <canvas id="canvas" style="display:none;"></canvas>
+                        <img id="preview" style="margin-top:15px; max-width:100%; display:none; border-radius:10px;" />
+                        <div id="editContainer" style="display: none; text-align: center; margin-top: 20px;">
+                            <img id="editableImage" style="max-width: 100%; max-height: 400px;" />
+                        </div>
+                        <!-- Input file disembunyikan -->
+                        <input type="file" id="foto" name="foto" accept="image/*" style="display:none;">
                     </div>
                     <div class="form-group">
                         <label for="map">Lokasi Saya</label>
@@ -389,5 +470,96 @@
             document.querySelector('.overlay').classList.toggle('active');
         }
     </script>
+    <script>
+        let video = document.getElementById('video');
+        let canvas = document.getElementById('canvas');
+        let preview = document.getElementById('preview');
+        let fileInput = document.getElementById('foto');
+        let currentStream;
+        let usingBackCamera = true; // default: belakang
+
+        function stopCurrentStream() {
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+            }
+        }
+
+        function openCamera(facing = "environment") {
+            stopCurrentStream();
+            navigator.mediaDevices.getUserMedia({
+                video: { facingMode: { ideal: facing } }
+            })
+            .then(stream => {
+                currentStream = stream;
+                video.style.display = 'block';
+                video.srcObject = stream;
+
+                if (!document.getElementById('captureBtn')) {
+                    const captureBtn = document.createElement('button');
+                    captureBtn.innerHTML = '<i class="fas fa-camera"></i> Ambil Foto';
+                    captureBtn.type = 'button';
+                    captureBtn.id = 'captureBtn';
+                    captureBtn.className = 'camera-button modern-capture'; // Tambahkan class CSS
+                    captureBtn.style.display = 'block';
+                    captureBtn.style.margin = '20px auto 0';
+                    video.parentNode.appendChild(captureBtn);
+
+                    captureBtn.addEventListener('click', capturePhoto);
+                }
+            })
+            .catch(err => {
+                alert("Gagal membuka kamera: " + err);
+            });
+        }
+
+        function capturePhoto() {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+
+            // Tambahkan timestamp
+            const now = new Date();
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const timestamp = `${days[now.getDay()]}, ${now.toLocaleDateString('id-ID')} ${now.toLocaleTimeString('id-ID')} WIB`;
+
+            ctx.font = "18px Arial";
+            ctx.fillStyle = "white";
+            ctx.strokeStyle = "black";
+            ctx.lineWidth = 3;
+            const textWidth = ctx.measureText(timestamp).width;
+            const x = canvas.width - textWidth - 20;
+            const y = canvas.height - 20;
+            ctx.strokeText(timestamp, x, y);
+            ctx.fillText(timestamp, x, y);
+
+            // Stop kamera
+            stopCurrentStream();
+            video.style.display = 'none';
+            canvas.style.display = 'none';
+
+            const imageDataURL = canvas.toDataURL('image/jpeg');
+            preview.src = imageDataURL;
+            preview.style.display = 'block';
+
+            fetch(imageDataURL)
+                .then(res => res.blob())
+                .then(blob => {
+                    const file = new File([blob], `foto_${Date.now()}.jpg`, { type: 'image/jpeg' });
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.items.add(file);
+                    fileInput.files = dataTransfer.files;
+
+                    alert("Foto berhasil diambil!");
+                });
+        }
+
+        function switchCamera() {
+            usingBackCamera = !usingBackCamera;
+            openCamera(usingBackCamera ? "environment" : "user");
+        }
+    </script>
+    <!-- CropperJS JS -->
+    <script src="https://unpkg.com/cropperjs/dist/cropper.min.js"></script>
 </body>
 </html>

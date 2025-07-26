@@ -351,7 +351,7 @@
                                 <td>{{ $kegiatan->user->nama }}</td>
                                 <td>{{ $kegiatan->user->division->name ?? '-' }}</td>
                                 <td>{{ $kegiatan->tanggal }}</td>
-                                <td>{{ $kegiatan->created_at->format('H:i') }}</td>
+                                <td>{{ $kegiatan->waktu_kegiatan }}</td>
                                 <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
                                 <td>
                                     @if ($kegiatan->foto)

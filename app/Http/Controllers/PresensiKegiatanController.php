@@ -47,6 +47,8 @@ class PresensiKegiatanController extends Controller
             'foto' => $fotoPath,
             'latitude' => $request->latitude,
             'longitude' => $request->longitude,
+            'jam_wib' => Carbon::now('Asia/Jakarta')->format('l, d-m-Y H:i:s') . ' WIB',
+            'waktu_kegiatan' => Carbon::now('Asia/Jakarta')->format('H:i'),
         ]);
 
         return redirect()->route('dashboard.dashboard_karyawan')->with('success', 'Presensi kegiatan berhasil dikirim.');

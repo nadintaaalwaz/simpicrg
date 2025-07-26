@@ -18,6 +18,7 @@ class PresensiKegiatan extends Model
         'foto',
         'latitude',
         'longitude',
+        'waktu_kegiatan',
     ];
 
     public function user()
