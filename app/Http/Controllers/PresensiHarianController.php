@@ -15,12 +15,12 @@ class PresensiHarianController extends Controller
         $user = Auth::user();
         $tanggalHariIni = Carbon::now()->toDateString();
 
-        // ❌ Cek Hari Libur
+        // Cek Hari Libur
         if (HariLibur::where('tanggal', $tanggalHariIni)->exists()) {
             return back()->withErrors(['msg' => 'Hari ini adalah hari libur.']);
         }
 
-        // ❌ Cek Apakah Sudah Presensi Masuk
+        // Cek Apakah Sudah Presensi Masuk
         $sudahPresensi = PresensiHarian::where('id_user', $user->id_user)
             ->where('tanggal', $tanggalHariIni)
             ->exists();
@@ -29,19 +29,42 @@ class PresensiHarianController extends Controller
             return back()->withErrors(['msg' => 'Anda sudah melakukan presensi masuk hari ini.']);
         }
 
-        // ✅ Validasi foto
+        // ✅ Validasi foto base64
         $request->validate([
-            'foto' => 'required|image|mimes:jpg,jpeg,png|max:2048',
+            'foto_masuk' => 'required|string'
         ]);
 
-        $foto = $request->file('foto');
-        $fotoPath = $foto->store('foto_masuk', 'public');
+        // ✅ Proses base64 jadi file .png
+        $base64Image = $request->input('foto_masuk');
 
-        // ✅ Tentukan status kehadiran
+        if (preg_match('/^data:image\/(\w+);base64,/', $base64Image, $type)) {
+            $base64Image = substr($base64Image, strpos($base64Image, ',') + 1);
+            $type = strtolower($type[1]); // jpg, png, etc.
+
+            if (!in_array($type, ['jpg', 'jpeg', 'png'])) {
+                return back()->withErrors(['msg' => 'Format gambar tidak didukung.']);
+            }
+
+            $base64Image = base64_decode($base64Image);
+            if ($base64Image === false) {
+                return back()->withErrors(['msg' => 'Gagal decode gambar.']);
+            }
+        } else {
+            return back()->withErrors(['msg' => 'Format foto tidak valid.']);
+        }
+
+        // Simpan file ke storage
+        $filename = 'foto_masuk_' . uniqid() . '.' . $type;
+        $path = storage_path('app/public/foto_masuk/' . $filename);
+        file_put_contents($path, $base64Image);
+        $fotoPath = 'foto_masuk/' . $filename;
+
+        // Tentukan status kehadiran
         $jamSekarang = Carbon::now('Asia/Jakarta');
-        $batasTelat = Carbon::createFromTime(8, 0, 0); // jam 08:00
+        $batasTelat = Carbon::createFromTime(7, 30, 0, 'Asia/Jakarta');
         $status = $jamSekarang->gt($batasTelat) ? 'Terlambat' : 'Hadir';
 
+        // Simpan presensi
         PresensiHarian::create([
             'id_user' => $user->id_user,
             'tanggal' => $tanggalHariIni,
@@ -63,34 +86,54 @@ class PresensiHarianController extends Controller
         $user = Auth::user();
         $tanggalHariIni = Carbon::now()->toDateString();
 
-        // ✅ Validasi apakah user sudah presensi masuk
+        // Cek apakah user sudah presensi masuk
         $presensi = PresensiHarian::where('id_user', $user->id_user)
             ->where('tanggal', $tanggalHariIni)
             ->first();
 
-        // ✅ Baris ini untuk cegah error jika data tidak ditemukan
         if (!$presensi) {
             return back()->withErrors(['msg' => 'Anda belum melakukan presensi masuk hari ini.']);
         }
 
-        // ✅ Cegah presensi keluar ganda
         if ($presensi->jam_keluar !== null) {
             return back()->withErrors(['msg' => 'Anda sudah melakukan presensi keluar hari ini.']);
         }
 
-        // ✅ Validasi & simpan foto keluar
+        // ✅ Validasi input base64
         $request->validate([
-            'foto' => 'required|image|mimes:jpg,jpeg,png|max:2048',
+            'foto_keluar' => 'required|string'
         ]);
 
-        $foto = $request->file('foto');
-        $fotoPath = $foto->store('foto_keluar', 'public');
+        $base64Image = $request->input('foto_keluar');
 
-        // ✅ Simpan jam keluar
+        if (preg_match('/^data:image\/(\w+);base64,/', $base64Image, $type)) {
+            $base64Image = substr($base64Image, strpos($base64Image, ',') + 1);
+            $type = strtolower($type[1]);
+
+            if (!in_array($type, ['jpg', 'jpeg', 'png'])) {
+                return back()->withErrors(['msg' => 'Format gambar tidak didukung.']);
+            }
+
+            $base64Image = base64_decode($base64Image);
+            if ($base64Image === false) {
+                return back()->withErrors(['msg' => 'Gagal decode gambar.']);
+            }
+        } else {
+            return back()->withErrors(['msg' => 'Format foto tidak valid.']);
+        }
+
+        // Simpan file foto
+        $filename = 'foto_keluar_' . uniqid() . '.' . $type;
+        $path = storage_path('app/public/foto_keluar/' . $filename);
+        file_put_contents($path, $base64Image);
+        $fotoPath = 'foto_keluar/' . $filename;
+
+        // Simpan presensi keluar
         $presensi->jam_keluar = Carbon::now('Asia/Jakarta');
         $presensi->foto_keluar = $fotoPath;
         $presensi->save();
 
         return redirect()->route('dashboard.dashboard_karyawan')->with('success', 'Presensi keluar berhasil');
     }
+
 }

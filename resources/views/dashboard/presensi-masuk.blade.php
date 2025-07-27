@@ -275,28 +275,41 @@
 
             <div class="form-container">
                 <h3>Form Presensi Masuk</h3>
-                <form action="{{ route('presensi.storeMasuk') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    @if ($errors->any())
-                        <div style="color: yellow; margin-bottom: 15px;">
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-
-                    @if (session('success'))
-                        <div style="color: lightgreen; margin-bottom: 15px;">
-                            {{ session('success') }}
-                        </div>
-                    @endif
-                    <div class="form-group">
-                        <label for="foto">Upload Foto</label>
-                        <input type="file" id="foto" name="foto">
-                        <div class="note">Hanya dapat upload foto format JPG, JPEG, PNG.</div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label>Ambil Foto Presensi</label>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <button type="button" onclick="startCamera()" style="padding: 10px 20px; background-color: white; color: #600000; font-weight: bold; border-radius: 20px;">
+                            <i class="fas fa-camera"></i> Buka Kamera
+                        </button>
+                        <button type="button" onclick="switchCamera()" style="padding: 10px 20px; background-color: white; color: #600000; font-weight: bold; border-radius: 20px;">
+                            <i class="fas fa-sync-alt"></i> Ganti Kamera
+                        </button>
                     </div>
+                    <p style="margin-top: 10px; font-size: 13px;">Pastikan kamera aktif dan arahkan wajah dengan jelas.</p>
+                </div>
+
+                <!-- Video & Canvas -->
+                <div style="margin-top: 15px;">
+                    <video id="video" autoplay playsinline style="max-width: 100%; border-radius: 10px;"></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                </div>
+                <!-- Tombol Ambil Foto berbentuk lingkaran dengan icon kamera -->
+                <div style="display: flex; justify-content: center; margin-top: 10px;">
+                    <button id="btnAmbilFoto" onclick="capturePhoto()"
+                        style="width: 60px; height: 60px; border-radius: 50%; background-color: white; border: 2px solid #600000; display: none; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+                        <i class="fas fa-camera" style="color: #600000; font-size: 22px;"></i>
+                    </button>
+                </div>
+                <!-- Preview Foto -->
+                <div style="margin-top: 15px;">
+                    <img id="photoPreview" src="" alt="Preview Foto" style="max-width: 100%; border-radius: 10px; display: none;" />
+                </div>
+
+                <!-- Form Submit -->
+                <form action="{{ route('presensi.storeMasuk') }}" method="POST" enctype="multipart/form-data" onsubmit="return preparePhoto()">
+                    @csrf
+                    <input type="hidden" id="foto_masuk" name="foto_masuk">
                     <div class="submit-container">
                         <button type="submit">Submit</button>
                     </div>
@@ -304,7 +317,98 @@
             </div>
         </div>
     </div>
-    
+    <script>
+        let video = document.getElementById('video');
+        let canvas = document.getElementById('canvas');
+        let photoPreview = document.getElementById('photoPreview');
+        let currentStream;
+        let useFrontCamera = true;
+        let isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+        async function startCamera() {
+            const btnAmbilFoto = document.getElementById('btnAmbilFoto');
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+            }
+
+            try {
+                const constraints = {
+                    video: {
+                        facingMode: useFrontCamera ? 'user' : 'environment'
+                    }
+                };
+
+                currentStream = await navigator.mediaDevices.getUserMedia(constraints);
+                video.srcObject = currentStream;
+
+                btnAmbilFoto.style.display = 'inline-block'; // tampilkan tombol ambil foto saat kamera aktif
+
+            } catch (err) {
+                console.error(err);
+                alert('Gagal mengakses kamera: ' + err.message);
+            }
+        }
+
+        function switchCamera() {
+            if (!isMobile) {
+                alert("Fitur ganti kamera hanya tersedia di perangkat HP.");
+                return;
+            }
+            useFrontCamera = !useFrontCamera;
+            startCamera();
+        }
+
+        function capturePhoto() {
+            const btnAmbilFoto = document.getElementById('btnAmbilFoto');
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            let context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0);
+
+            // Tambahkan timestamp lengkap format: Hari, Tanggal, Jam:Menit:Detik WIB
+            const date = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const tanggal = date.toLocaleDateString('id-ID', options);
+            const waktu = date.toLocaleTimeString('id-ID', { hour12: false });
+            const timeString = `${tanggal}, ${waktu} WIB`;
+
+            context.font = '20px Arial';
+            context.fillStyle = 'white';
+            context.strokeStyle = 'black';
+            context.lineWidth = 2;
+
+            const textWidth = context.measureText(timeString).width;
+            const x = canvas.width - textWidth - 20;
+            const y = canvas.height - 20;
+
+            // Tambahkan outline agar teks terlihat jelas di background apapun
+            context.strokeText(timeString, x, y);
+            context.fillText(timeString, x, y);
+
+            const dataURL = canvas.toDataURL('image/jpeg');
+            photoPreview.src = dataURL;
+            photoPreview.style.display = 'block';
+            document.getElementById('foto_masuk').value = dataURL;
+
+            // Matikan kamera & tombol ambil
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+            }
+            btnAmbilFoto.style.display = 'none';
+
+            alert('Foto berhasil diambil');
+        }
+
+        function preparePhoto() {
+            if (!document.getElementById('foto_masuk').value) {
+                alert('Harap ambil foto terlebih dahulu.');
+                return false;
+            }
+            return true;
+        }
+    </script>
+
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');

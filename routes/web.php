@@ -48,7 +48,7 @@ Route::post('/presensi-kegiatan', [PresensiKegiatanController::class, 'store'])-
 
 # Presensi Keluar
 Route::get('/presensi-keluar', [PresensiHarianController::class, 'formKeluar'])->name('presensi.keluar');
-Route::post('/presensi-keluar', [PresensiHarianController::class, 'storeKeluar'])->name('presensi.keluar.store');
+Route::post('/presensi-keluar', [PresensiHarianController::class, 'storeKeluar'])->name('presensi.storeKeluar');
 
 #Form Riwayat
 Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat');
