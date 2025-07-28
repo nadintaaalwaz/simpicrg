@@ -22,7 +22,7 @@
         }
 
         .sidebar {
-            width: 250px; /* INI YANG MENENTUKAN UKURAN SIDEBAR */
+            width: 250px;
             background-color: #600000;
             color: white;
             padding: 20px;
@@ -53,19 +53,19 @@
             text-decoration: none;
             display: flex;
             align-items: center;
-            padding: 12px 20px;           /* INI yang mengatur jarak dari kiri-kanan dan atas-bawah */
+            padding: 12px 20px;
             border-radius: 10px;
             transition: background 0.3s;
-            font-size: 16px;              /* Ukuran teksnya */
+            font-size: 16px;
         }
 
-        .sidebar ul li a:hover {
+        .sidebar ul li a:hover, .sidebar ul li a.active {
             background-color: #8b2c2a;
         }
 
         .sidebar ul li i {
-            margin-right: 10px;           /* INI yang mengatur jarak antara ikon dan tulisan */
-            width: 20px;                  /* Lebar tetap ikon */
+            margin-right: 10px;
+            width: 20px;
             text-align: center;
         }
 
@@ -137,15 +137,6 @@
             z-index: 1000;
         }
         
-        #togglePassword {
-            position: absolute;
-            top: 50%;
-            right: 20px;
-            transform: translateY(-50%);
-            cursor: pointer;
-            color: #777;
-        }
-
         .overlay.active {
             display: block;
         }
@@ -179,7 +170,7 @@
             object-fit: cover;
             border: 3px solid white;
             margin-bottom: 10px;
-            border-radius: 50%; /* bikin bulat */
+            border-radius: 50%;
         }
 
         .profile-card h2 {
@@ -193,10 +184,12 @@
             align-items: center;
         }
 
-        .profile-card input {
+        .profile-card input[type="text"],
+        .profile-card input[type="email"],
+        .profile-card input[type="password"] {
             width: 80%;
             padding: 10px;
-            border-radius: 20px; /* ✅ Sudut lebih melengkung */
+            border-radius: 20px;
             border: none;
             font-size: 16px;
             outline: none;
@@ -209,34 +202,16 @@
             color: #6A1B1A;
             font-weight: bold;
             border: none;
-            border-radius: 20px; /* Ubah dari 8px ke 20px untuk lengkungan lebih halus */
+            border-radius: 20px;
             cursor: pointer;
         }
 
         @media (max-width: 768px) {
-            .mobile-navbar {
-                display: flex;
-            }
-
-            .sidebar {
-                left: -250px;
-            }
-
-            .sidebar.active {
-                left: 0;
-            }
-
-            .main-content {
-                margin-left: 0;
-                padding: 20px;
-                padding-top: 80px;
-            }
-
-            .profile-card {
-                width: 100%;
-                padding: 20px;
-                margin-top: 20px;
-            }
+            .mobile-navbar { display: flex; }
+            .sidebar { left: -250px; }
+            .sidebar.active { left: 0; }
+            .main-content { margin-left: 0; padding: 20px; padding-top: 80px; }
+            .profile-card { width: 100%; padding: 20px; margin-top: 20px; }
         }
     </style>
 </head>
@@ -255,7 +230,7 @@
                 <li><a href="{{ route('presensi.index') }}"><i class="fas fa-pen"></i> Presensi</a></li>
                 <li><a href="{{ route('pengajuan-karyawan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
                 <li><a href="{{ route('riwayat') }}"><i class="fas fa-history"></i> Riwayat</a></li>
-                <li><a href="{{ route('profile') }}"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="{{ route('profile') }}" class="active"><i class="fas fa-user"></i> Profile</a></li>
             </ul>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
@@ -271,29 +246,22 @@
                 PROFILE
             </div>
 
-            <!-- Di dalam <div class="profile-card"> -->
             <div class="profile-card">
-                <div style="position: relative; display: inline-block;">
-                    <img src="{{ asset('storage/' . $user->foto_profile) }}" alt="Foto Profil" class="profile-photo">
-
-                    <label for="fotoInput" style="
-                        position: absolute;
-                        bottom: 8px;
-                        right: 8px;
-                        background-color: #ffffff;
-                        border-radius: 50%;
-                        padding: 6px;
-                        cursor: pointer;
-                        box-shadow: 0 0 3px rgba(0,0,0,0.2);
-                    ">
-                        <i class="fas fa-pen" style="color: #600000; font-size: 12px;"></i>
-                    </label>
-                </div>
-                <input type="file" name="foto_profile" id="fotoInput" accept="image/*" style="display: none;">
-                <h2>{{ $user->nama }}</h2>
+                <!-- PERBAIKAN 1: Tambahkan enctype="multipart/form-data" ke form -->
                 <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
+
+                    <div style="position: relative; display: inline-block;">
+                        <img src="{{ asset('storage/' . $user->foto_profile) }}" alt="Foto Profil" class="profile-photo" id="photoPreview">
+                        <label for="fotoInput" style="position: absolute; bottom: 8px; right: 8px; background-color: #ffffff; border-radius: 50%; padding: 6px; cursor: pointer; box-shadow: 0 0 3px rgba(0,0,0,0.2);">
+                            <i class="fas fa-pen" style="color: #600000; font-size: 12px;"></i>
+                        </label>
+                    </div>
+                    <!-- PERBAIKAN 2: Input file sekarang ada di dalam form dan akan di-submit -->
+                    <input type="file" name="foto_profile" id="fotoInput" accept="image/*" style="display: none;">
+                    
+                    <h2>{{ $user->nama }}</h2>
 
                     @if (session('success'))
                         <div style="background-color: #d4edda; color: #155724; padding: 10px; border-radius: 8px; width: 80%;">
@@ -301,17 +269,15 @@
                         </div>
                     @endif
 
-                    <input type="text" name="nama" placeholder="Nama Lengkap" value="{{ $user->nama }}">
-                    <input type="email" name="email" placeholder="Email" value="{{ $user->email }}">
+                    <input type="text" name="nama" placeholder="Nama Lengkap" value="{{ old('nama', $user->nama) }}">
+                    <input type="email" name="email" placeholder="Email" value="{{ old('email', $user->email) }}">
                     <input type="text" name="jenis_kelamin" placeholder="Jenis Kelamin" value="{{ $user->jenis_kelamin }}" readonly>
                     <input type="text" name="divisi" placeholder="Divisi" value="{{ $user->division->name ?? '-' }}" readonly>
 
                     <div style="position: relative; width: 80%;">
                         <input type="password" name="password" placeholder="Kosongkan jika tidak ingin mengganti" id="passwordField" style="width: 100%;">
-                        <i class="fas fa-eye" id="togglePassword" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer;"></i>
+                        <i class="fas fa-eye" id="togglePassword" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer; color: #777;"></i>
                     </div>
-
-                    <input type="file" name="foto_profile" id="fotoInput" accept="image/*" style="display: none;">
 
                     <button type="submit">Update</button>
                 </form>
@@ -319,16 +285,30 @@
         </div>
     </div>
     <script>
-    const togglePassword = document.getElementById('togglePassword');
-    const passwordField = document.getElementById('passwordField');
+        // Script untuk toggle password visibility
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordField = document.getElementById('passwordField');
+        togglePassword.addEventListener('click', function () {
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            this.classList.toggle('fa-eye-slash');
+        });
 
-    togglePassword.addEventListener('click', function () {
-        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
-        passwordField.setAttribute('type', type);
-        this.classList.toggle('fa-eye-slash');
-    });
-    </script>
-    <script>
+        // Script untuk preview gambar
+        const fotoInput = document.getElementById('fotoInput');
+        const photoPreview = document.getElementById('photoPreview');
+        fotoInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    photoPreview.setAttribute('src', e.target.result);
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Script untuk sidebar
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
             document.querySelector('.overlay').classList.toggle('active');

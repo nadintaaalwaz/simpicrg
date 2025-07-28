@@ -254,7 +254,7 @@
                 <a href="{{ route('dashboard.superadmin') }}" style="margin-right: 10px; color: #600000; text-decoration: none;">
                     <i class="fas fa-arrow-left"></i> User Management
                 </a>
-            </div>
+            </div> 
             
             @if(session('success'))
                 <div class="alert alert-success">{{ session('success') }}</div>

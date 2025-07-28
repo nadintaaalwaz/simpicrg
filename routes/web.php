@@ -88,7 +88,6 @@ Route::delete('/superadmin/user-management/{user}', [UserManagementController::c
 
 //Form Tambah Admin (Gunakan yang mengarah ke controller)
 Route::get('/tambah-admin', [UserManagementController::class, 'create'])->name('superadmin.tambah.admin');
-
 // Route untuk menyimpan admin baru juga diperlukan
 Route::post('/tambah-admin', [UserManagementController::class, 'store'])->name('superadmin.admin.store');
 
