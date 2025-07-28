@@ -339,40 +339,41 @@
                 <!-- Tabel Presensi Kegiatan -->
                 <div id="kegiatan" class="tab-content" style="display: none;">
                     <p>Menampilkan Seluruh Riwayat Presensi Kegiatan</p>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Nama</th>
-                                <th>Divisi</th>
-                                <th>Tanggal</th>
-                                <th>Waktu Kegiatan</th>
-                                <th>Deskripsi Kegiatan</th>
-                                <th>Foto</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse ($presensiKegiatan as $kegiatan)
-                            <tr>
-                                <td>{{ $kegiatan->user->nama }}</td>
-                                <td>{{ $kegiatan->user->division->name ?? '-' }}</td>
-                                <td>{{ $kegiatan->tanggal }}</td>
-                                <td>{{ $kegiatan->waktu_kegiatan }}</td>
-                                <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
-                                <td>
-                                    @if ($kegiatan->foto)
-                                        <img src="{{ asset('storage/' . $kegiatan->foto) }}" alt="Foto Kegiatan" width="50">
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-                            </tr>
-                            @empty
-                            <tr><td colspan="6">Tidak ada data</td></tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Divisi</th>
+                                    <th>Tanggal</th>
+                                    <th>Waktu Kegiatan</th>
+                                    <th>Deskripsi Kegiatan</th>
+                                    <th>Foto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($presensiKegiatan as $kegiatan)
+                                <tr>
+                                    <td>{{ $kegiatan->user->nama }}</td>
+                                    <td>{{ $kegiatan->user->division->name ?? '-' }}</td>
+                                    <td>{{ $kegiatan->tanggal }}</td>
+                                    <td>{{ $kegiatan->waktu_kegiatan }}</td>
+                                    <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
+                                    <td>
+                                        @if ($kegiatan->foto)
+                                            <img src="{{ asset('storage/' . $kegiatan->foto) }}" alt="Foto Kegiatan" width="50">
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                </tr>
+                                @empty
+                                <tr><td colspan="6">Tidak ada data</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </div>
         </div>
     </div>
     
