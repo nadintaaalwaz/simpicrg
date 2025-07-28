@@ -39,7 +39,7 @@ class AuthController extends Controller
             if ($user->role === 'superadmin') {
                 return redirect('/dashboard-superadmin');
             } elseif ($user->role === 'admin') {
-                return redirect('/dashboard-admin');
+                return redirect('/dashboard-superadmin');
             } elseif ($user->role === 'karyawan') {
                 return redirect('/dashboard-karyawan');
             } else {
