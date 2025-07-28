@@ -272,18 +272,25 @@
                 RIWAYAT PRESENSI
             </div>
 
-            <div class="table-container">
-                <div class="tab-buttons" style="margin-bottom: 20px;">
-                    <button class="active" onclick="showTab('harian')" id="btn-harian">Presensi Harian</button>
-                    <button onclick="showTab('kegiatan')" id="btn-kegiatan">Presensi Kegiatan</button>
-                </div>
+            <!-- DIPINDAHKAN: Tombol Tab -->
+            <div class="tab-buttons">
+                <button class="active" onclick="showTab('harian')" id="btn-harian">Presensi Harian</button>
+                <button onclick="showTab('kegiatan')" id="btn-kegiatan">Presensi Kegiatan</button>
+            </div>
 
-                <!-- Table Harian -->
+            <!-- DIPINDAHKAN: Search box -->
+            <div id="search-harian" class="table-actions" style="display: block;">
+                <label for="searchHarian">Cari berdasarkan tahun-bulan-tanggal:</label>
+                <input type="text" id="searchHarian" placeholder="Search..." onkeyup="filterTable('harian', this.value)">
+            </div>
+            <div id="search-kegiatan" class="table-actions" style="display: none;">
+                <label for="searchKegiatan">Cari berdasarkan tahun-bulan-tanggal:</label>
+                <input type="text" id="searchKegiatan" placeholder="Search..." onkeyup="filterTable('kegiatan', this.value)">
+            </div>
+
+            <div class="table-container">
+                <!-- Tabel Presensi Harian -->
                 <div id="harian" class="tab-content">
-                    <div class="table-actions">
-                        <label for="searchHarian">Cari berdasarkan tahun-bulan-tanggal:</label>
-                        <input type="text" id="searchHarian" placeholder="Search..." onkeyup="filterTable('harian', this.value)">
-                    </div>
                     <p>Menampilkan Seluruh Riwayat Presensi Harian</p>
                     <table>
                         <thead>
@@ -327,12 +334,8 @@
                     </table>
                 </div>
 
-                <!-- Table Kegiatan -->
+                <!-- Tabel Presensi Kegiatan -->
                 <div id="kegiatan" class="tab-content" style="display: none;">
-                    <div class="table-actions">
-                        <label for="searchKegiatan">Cari berdasarkan tahun-bulan-tanggal:</label>
-                        <input type="text" id="searchKegiatan" placeholder="Search..." onkeyup="filterTable('kegiatan', this.value)">
-                    </div>
                     <p>Menampilkan Seluruh Riwayat Presensi Kegiatan</p>
                     <table>
                         <thead>
