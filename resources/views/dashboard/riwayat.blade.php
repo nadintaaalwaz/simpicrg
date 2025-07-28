@@ -195,7 +195,9 @@
             background-color: #600000; /* Default background color */
             transition: background-color 0.3s, color 0.3s;
         }
-
+        .tab-buttons {
+            margin-bottom: 10px; /* Tambahkan jarak bawah */
+        }
         .tab-buttons button.active {
             background-color: #8b2c2a; /* Active background color */
             color: #f3f1f1; /* Active font color */
