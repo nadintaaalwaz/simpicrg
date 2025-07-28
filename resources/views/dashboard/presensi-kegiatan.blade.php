@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Presensi Kegiatan</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Tambahkan ini di dalam <head> -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-
     <style>
         * {
             box-sizing: border-box;
@@ -237,23 +233,6 @@
             font-size: 16px;
         }
 
-        .camera-button {
-            background-color: #ffffff;
-            color: #600000;
-            border: 2px solid #600000;
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .camera-button:hover {
-            background-color: #600000;
-            color: #ffffff;
-        }
-
         .modern-capture {
             background-color: #600000;
             color: white;
@@ -271,7 +250,6 @@
             background-color: #8b2c2a;
             transform: scale(1.05);
         }
-
         
         .camera-buttons {
             display: flex;
@@ -281,7 +259,7 @@
 
         .camera-button-modern {
             background-color: white;
-            color: #7c0a02; /* Merah khas tema */
+            color: #7c0a02;
             border: none;
             padding: 10px 16px;
             border-radius: 999px;
@@ -320,59 +298,6 @@
         }
     </style>
 </head>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-    window.onload = function () {
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(showMap, showError);
-        } else {
-            document.getElementById("map-container").innerHTML = "<p>Geolocation tidak didukung oleh browser Anda.</p>";
-        }
-    }
-
-    function showMap(position) {
-        const lat = position.coords.latitude;
-        const lon = position.coords.longitude;
-
-        // Simpan ke hidden input
-        document.getElementById("latitude").value = lat;
-        document.getElementById("longitude").value = lon;
-
-        // Kosongkan isi map-container dan ganti dengan div untuk Leaflet
-        document.getElementById("map-container").innerHTML = '<div id="leaflet-map" style="height: 300px; border-radius: 15px;"></div>';
-
-        const map = L.map('leaflet-map').setView([lat, lon], 16);
-
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap'
-        }).addTo(map);
-
-        L.marker([lat, lon]).addTo(map)
-            .bindPopup('Lokasi Anda di sini')
-            .openPopup();
-    }
-
-
-    function showError(error) {
-        let message = "";
-        switch(error.code) {
-            case error.PERMISSION_DENIED:
-                message = "Izin lokasi ditolak oleh pengguna.";
-                break;
-            case error.POSITION_UNAVAILABLE:
-                message = "Informasi lokasi tidak tersedia.";
-                break;
-            case error.TIMEOUT:
-                message = "Permintaan lokasi melebihi waktu tunggu.";
-                break;
-            case error.UNKNOWN_ERROR:
-                message = "Terjadi kesalahan lokasi yang tidak diketahui.";
-                break;
-        }
-        document.getElementById("map-container").innerHTML = `<p>${message}</p>`;
-    }
-</script>
-
 <body>
     <div class="mobile-navbar">
         <div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
@@ -386,9 +311,9 @@
             <ul>
                 <li><a href="{{ route('dashboard.dashboard_karyawan') }}"><i class="fas fa-home"></i> Dashboard</a></li>
                 <li><a href="{{ route('presensi.index') }}"><i class="fas fa-pen"></i> Presensi</a></li>
-                <li><a href="{{ route('pengajuan-karyawan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
                 <li><a href="{{ route('riwayat') }}"><i class="fas fa-history"></i> Riwayat</a></li>
-                <li><a href="{{ route('profile') }}"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
             </ul>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
@@ -419,7 +344,6 @@
                     <div class="form-group">
                         <label for="jenis_kelamin">Jenis Kelamin</label>
                         <input type="text" name="jenis_kelamin" value="{{ Auth::user()->jenis_kelamin }}" readonly>
-
                     </div>
                     <div class="form-group">
                         <label for="deskripsi_kegiatan">Deskripsi Kegiatan</label>
@@ -439,16 +363,12 @@
                         <video id="video" width="100%" autoplay style="margin-top:10px; border-radius:10px; display:none;"></video>
                         <canvas id="canvas" style="display:none;"></canvas>
                         <img id="preview" style="margin-top:15px; max-width:100%; display:none; border-radius:10px;" />
-                        <div id="editContainer" style="display: none; text-align: center; margin-top: 20px;">
-                            <img id="editableImage" style="max-width: 100%; max-height: 400px;" />
-                        </div>
-                        <!-- Input file disembunyikan -->
                         <input type="file" id="foto" name="foto" accept="image/*" style="display:none;">
                     </div>
                     <div class="form-group">
                         <label for="map">Lokasi Saya</label>
-                        <div id="map-container" style="border-radius: 20px; overflow: hidden;">
-                            <img id="map" src="" alt="Peta Lokasi Anda" style="width: 100%; height: auto; border-radius: 10px;">
+                        <div id="map-container" style="border-radius: 20px; overflow: hidden; height: 300px;">
+                            <!-- Konten peta akan dimuat oleh JavaScript -->
                         </div>
                         <small class="note">Peta lokasi Anda akan tampil otomatis saat halaman dimuat.</small>
                     </div>
@@ -464,19 +384,68 @@
         </div>
     </div>
     
+    <!-- Tambahkan Leaflet JS sebelum script Anda -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
             document.querySelector('.overlay').classList.toggle('active');
         }
-    </script>
-    <script>
+
+        // --- SCRIPT LOKASI ---
+        window.onload = function () {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showMap, showError);
+            } else {
+                document.getElementById("map-container").innerHTML = "<p>Geolocation tidak didukung oleh browser Anda.</p>";
+            }
+        }
+
+        function showMap(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            document.getElementById("latitude").value = lat;
+            document.getElementById("longitude").value = lon;
+            
+            const mapContainer = document.getElementById("map-container");
+            mapContainer.style.height = '300px'; // Pastikan container punya tinggi
+            
+            const map = L.map(mapContainer).setView([lat, lon], 16);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap'
+            }).addTo(map);
+
+            L.marker([lat, lon]).addTo(map)
+                .bindPopup('Lokasi Anda di sini')
+                .openPopup();
+        }
+
+        function showError(error) {
+            let message = "";
+            switch(error.code) {
+                case error.PERMISSION_DENIED: message = "Izin lokasi ditolak. Aktifkan izin lokasi di browser Anda."; break;
+                case error.POSITION_UNAVAILABLE: message = "Informasi lokasi tidak tersedia."; break;
+                case error.TIMEOUT: message = "Permintaan lokasi melebihi waktu tunggu."; break;
+                case error.UNKNOWN_ERROR: message = "Terjadi kesalahan yang tidak diketahui."; break;
+            }
+            document.getElementById("map-container").innerHTML = `<p style="padding: 20px; text-align: center;">${message}</p>`;
+        }
+
+        // --- SCRIPT KAMERA ---
         let video = document.getElementById('video');
         let canvas = document.getElementById('canvas');
         let preview = document.getElementById('preview');
         let fileInput = document.getElementById('foto');
         let currentStream;
-        let usingBackCamera = true; // default: belakang
+        let usingBackCamera = true;
+
+        // FUNGSI BARU: Untuk mendeteksi perangkat mobile
+        function isMobile() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
 
         function stopCurrentStream() {
             if (currentStream) {
@@ -499,16 +468,17 @@
                     captureBtn.innerHTML = '<i class="fas fa-camera"></i> Ambil Foto';
                     captureBtn.type = 'button';
                     captureBtn.id = 'captureBtn';
-                    captureBtn.className = 'camera-button modern-capture'; // Tambahkan class CSS
+                    captureBtn.className = 'camera-button modern-capture';
                     captureBtn.style.display = 'block';
                     captureBtn.style.margin = '20px auto 0';
-                    video.parentNode.appendChild(captureBtn);
+                    video.parentNode.insertBefore(captureBtn, video.nextSibling);
 
                     captureBtn.addEventListener('click', capturePhoto);
                 }
             })
             .catch(err => {
-                alert("Gagal membuka kamera: " + err);
+                console.error("Error membuka kamera:", err);
+                alert("Gagal membuka kamera. Pastikan Anda memberikan izin.");
             });
         }
 
@@ -518,25 +488,23 @@
             const ctx = canvas.getContext('2d');
             ctx.drawImage(video, 0, 0);
 
-            // Tambahkan timestamp
             const now = new Date();
             const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
             const timestamp = `${days[now.getDay()]}, ${now.toLocaleDateString('id-ID')} ${now.toLocaleTimeString('id-ID')} WIB`;
 
-            ctx.font = "18px Arial";
+            ctx.font = "bold 18px Arial";
             ctx.fillStyle = "white";
             ctx.strokeStyle = "black";
-            ctx.lineWidth = 3;
+            ctx.lineWidth = 4;
             const textWidth = ctx.measureText(timestamp).width;
             const x = canvas.width - textWidth - 20;
             const y = canvas.height - 20;
             ctx.strokeText(timestamp, x, y);
             ctx.fillText(timestamp, x, y);
 
-            // Stop kamera
             stopCurrentStream();
             video.style.display = 'none';
-            canvas.style.display = 'none';
+            document.getElementById('captureBtn')?.remove(); // Hapus tombol setelah foto diambil
 
             const imageDataURL = canvas.toDataURL('image/jpeg');
             preview.src = imageDataURL;
@@ -549,17 +517,19 @@
                     const dataTransfer = new DataTransfer();
                     dataTransfer.items.add(file);
                     fileInput.files = dataTransfer.files;
-
-                    alert("Foto berhasil diambil!");
                 });
         }
 
+        // FUNGSI DIPERBAIKI: Untuk ganti kamera
         function switchCamera() {
-            usingBackCamera = !usingBackCamera;
-            openCamera(usingBackCamera ? "environment" : "user");
+            if (isMobile()) {
+                usingBackCamera = !usingBackCamera;
+                openCamera(usingBackCamera ? "environment" : "user");
+            } else {
+                // Notifikasi untuk pengguna desktop
+                alert("Fitur ganti kamera hanya tersedia di perangkat mobile.");
+            }
         }
     </script>
-    <!-- CropperJS JS -->
-    <script src="https://unpkg.com/cropperjs/dist/cropper.min.js"></script>
 </body>
 </html>
