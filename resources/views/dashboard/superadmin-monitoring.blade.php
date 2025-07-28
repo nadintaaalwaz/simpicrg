@@ -265,10 +265,10 @@
 <!-- Presensi Harian -->
         <div id="harian" class="tab-content active">
             <div class="search-filter" style="margin-bottom: 20px;">
-                <input type="text" placeholder="Cari nama, divisi, atau tanggal..." style="padding: 10px; width: 100%; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+                <input type="text" id="searchHarian" placeholder="Cari nama, divisi, atau tanggal..." style="padding: 10px; width: 100%; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
             </div>
             <div class="table-container">
-                <table>
+                <table id="tabelHarian">
                     <thead>
                         <tr>
                             <th>Nama</th>
@@ -281,25 +281,24 @@
                         </tr>
                     </thead>
                     <tbody>
+                    @forelse ($presensiHarian as $harian)
                         <tr>
-                            <td>Andi</td>
-                            <td>IT</td>
-                            <td>2025-07-22</td>
-                            <td>07:32</td>
-                            <td>16:31</td>
-                            <td>Tepat Waktu</td>
-                            <td>-</td>
+                            {{-- Pastikan relasi user ada sebelum mengakses propertinya --}}
+                            <td>{{ $harian->user->nama ?? 'User tidak ditemukan' }}</td>
+                            {{-- Akses nama divisi melalui relasi user lalu division --}}
+                            <td>{{ $harian->user->division->name ?? 'N/A' }}</td>
+                            <td>{{ \Carbon\Carbon::parse($harian->tanggal)->format('d-m-Y') }}</td>
+                            <td>{{ \Carbon\Carbon::parse($harian->jam_masuk)->format('H:i') }}</td>
+                            <td>{{ $harian->jam_keluar ? \Carbon\Carbon::parse($harian->jam_keluar)->format('H:i') : '-' }}</td>
+                            <td>{{ $harian->status_kehadiran }}</td>
+                            <td>{{ $harian->keterangan ?? '-' }}</td>
                         </tr>
+                    @empty
                         <tr>
-                            <td>Sari</td>
-                            <td>HRD</td>
-                            <td>2025-07-22</td>
-                            <td>07:45</td>
-                            <td>16:34</td>
-                            <td>Terlambat</td>
-                            <td>Kemacetan</td>
+                            <td colspan="7" style="text-align: center;">Tidak ada data presensi harian.</td>
                         </tr>
-                    </tbody>
+                    @endforelse
+                </tbody>
                 </table>
             </div>
         </div>
@@ -307,10 +306,10 @@
         <!-- Presensi Kegiatan -->
         <div id="kegiatan" class="tab-content">
             <div class="search-filter" style="margin-bottom: 20px;">
-                <input type="text" placeholder="Cari nama, divisi, tanggal, kegiatan..." style="padding: 10px; width: 100%; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+                <input type="text" id="searchKegiatan" placeholder="Cari nama, divisi, tanggal, kegiatan..." style="padding: 10px; width: 100%; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
             </div>
             <div class="table-container">
-                <table>
+                <table id="tabelKegiatan">
                     <thead>
                         <tr>
                             <th>Nama</th>
@@ -323,20 +322,37 @@
                         </tr>
                     </thead>
                     <tbody>
+                    @forelse ($presensiKegiatan as $kegiatan)
                         <tr>
-                            <td>Budi</td>
-                            <td>2025-07-22</td>
-                            <td>Marketing</td>
-                            <td>10:00 - 12:00</td>
-                            <td>Presentasi Produk</td>
-                            <td><img src="{{ asset('/coba.jpg') }}" alt="foto" width="100"></td>
-                            <td><a href="https://maps.google.com" target="_blank">Lihat</a></td>
+                            <td>{{ $kegiatan->user->nama ?? 'User tidak ditemukan' }}</td>
+                            <td>{{ $kegiatan->user->division->name ?? 'N/A' }}</td>
+                            <td>{{ \Carbon\Carbon::parse($kegiatan->tanggal)->format('d-m-Y') }}</td>
+                            <td>{{ $kegiatan->waktu_kegiatan }}</td>
+                            <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
+                            <td>
+                                @if ($kegiatan->foto)
+                                    <img src="{{ asset('storage/' . $kegiatan->foto) }}" alt="Foto Kegiatan" width="100">
+                                @else
+                                    -
+                                @endif
+                            </td>
+                            <td>
+                                @if ($kegiatan->latitude && $kegiatan->longitude)
+                                    <a href="https://www.google.com/maps?q={{ $kegiatan->latitude }},{{ $kegiatan->longitude }}" target="_blank">Lihat Lokasi</a>
+                                @else
+                                    -
+                                @endif
+                            </td>
                         </tr>
-                    </tbody>
+                    @empty
+                        <tr>
+                            <td colspan="7" style="text-align: center;">Tidak ada data presensi kegiatan.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
                 </table>
             </div>
         </div>
-
 
     <script>
         function toggleSidebar() {
@@ -354,6 +370,39 @@
             document.getElementById(tabId).classList.add('active');
             event.target.classList.add('active');
         }
+        function setupSearch(inputId, tableId) {
+            const searchInput = document.getElementById(inputId);
+            const table = document.getElementById(tableId);
+            const rows = table.getElementsByTagName("tr");
+
+            searchInput.addEventListener("keyup", function() {
+                const filter = searchInput.value.toLowerCase();
+                // Loop melalui semua baris tabel (mulai dari 1 untuk lewati header)
+                for (let i = 1; i < rows.length; i++) {
+                    const cells = rows[i].getElementsByTagName("td");
+                    let found = false;
+                    for (let j = 0; j < cells.length; j++) {
+                        if (cells[j]) {
+                            if (cells[j].innerHTML.toLowerCase().indexOf(filter) > -1) {
+                                found = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (found) {
+                        rows[i].style.display = "";
+                    } else {
+                        rows[i].style.display = "none";
+                    }
+                }
+            });
+        }
+
+        // Inisialisasi fungsi pencarian untuk kedua tabel
+        document.addEventListener('DOMContentLoaded', function() {
+            setupSearch('searchHarian', 'tabelHarian');
+            setupSearch('searchKegiatan', 'tabelKegiatan');
+        });
     </script>
 </body>
 </html>

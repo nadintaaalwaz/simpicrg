@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardSuperAdminController;
 use App\Http\Controllers\PresensiHarianController;
 use App\Http\Controllers\PresensiKegiatanController;
 use App\Http\Controllers\RiwayatController;
+use App\Http\Controllers\MonitoringController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -72,9 +73,7 @@ Route::get('/pengajuan', function () {
 })->name('superadmin.pengajuan');
 
 #monitoring superadmin
-Route::get('/monitoring', function () {
-    return view('dashboard.superadmin-monitoring');
-})->name('superadmin.monitoring');
+Route::get('/superadmin/monitoring', [MonitoringController::class, 'index'])->name('superadmin.monitoring');
 
 #Manajemen User Super Admin
 Route::get('/manajemen-user', function () {
