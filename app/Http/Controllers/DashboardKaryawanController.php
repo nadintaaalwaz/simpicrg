@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\PresensiHarian;
+// use App\Models\Pengajuan; // Dimatikan sementara
 
 class DashboardKaryawanController extends Controller
 {
@@ -24,22 +25,19 @@ class DashboardKaryawanController extends Controller
         $validated = $request->validate([
             'nama' => 'required|string|max:100',
             'email' => 'required|email|max:100|unique:users,email,' . $user->id_user . ',id_user',
-            'password' => 'nullable|string|min:6',
+            'password' => 'nullable|string|min:6|confirmed',
             'foto_profile' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         $user->nama = $validated['nama'];
         $user->email = $validated['email'];
 
-        // ✅ Update password hanya jika ada input
         if (!empty($validated['password'])) {
             $user->password = bcrypt($validated['password']);
         }
 
-        // ✅ Update foto jika diupload
         if ($request->hasFile('foto_profile')) {
-            $foto = $request->file('foto_profile');
-            $path = $foto->store('foto_profile', 'public');
+            $path = $request->file('foto_profile')->store('foto_profile', 'public');
             $user->foto_profile = $path;
         }
 
@@ -51,98 +49,102 @@ class DashboardKaryawanController extends Controller
     public function riwayat(Request $request)
     {
         $user = Auth::user();
-        $periode = $request->get('periode', 'mingguan'); // default mingguan
+        $periode = $request->get('periode', 'mingguan');
 
-        // Ambil data presensi user
-        $query = PresensiHarian::select('tanggal', DB::raw('COUNT(*) as jumlah'))
-                    ->where('id_user', $user->id_user)
-                    ->groupBy('tanggal')
-                    ->orderBy('tanggal', 'asc');
+        $query = PresensiHarian::where('id_user', $user->id_user);
 
-        if ($periode === 'bulanan') {
-            $data = $query->whereMonth('tanggal', now()->month)
-                        ->whereYear('tanggal', now()->year)
-                        ->get();
-        } elseif ($periode === 'tahunan') {
-            $data = $query->whereYear('tanggal', now()->year)
-                        ->get();
-        } else { // mingguan
-            $data = $query->whereBetween('tanggal', [
-                            Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()
-                        ])
-                        ->get();
+        switch ($periode) {
+            case 'bulanan':
+                $query->whereMonth('tanggal', now()->month)->whereYear('tanggal', now()->year);
+                break;
+            case 'tahunan':
+                $query->whereYear('tanggal', now()->year);
+                break;
+            default: // mingguan
+                $query->whereBetween('tanggal', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
+                break;
         }
 
-        // Siapkan data untuk Chart.js
-        $labels = [];
-        $values = [];
+        $dataPresensi = $query->orderBy('tanggal', 'asc')->get();
+        
+        $labels = $dataPresensi->pluck('tanggal')->map(function ($date) {
+            return Carbon::parse($date)->translatedFormat('d M');
+        });
 
-        foreach ($data as $item) {
-            $labels[] = Carbon::parse($item->tanggal)->translatedFormat('d M');
-            $values[] = $item->jumlah;
-        }
+        $values = $dataPresensi->pluck('status_kehadiran')->map(function () {
+            return 1; // Setiap entri dihitung sebagai 1 presensi
+        });
 
         $chartData = [
             'labels' => $labels,
             'datasets' => [[
-                'label' => 'Jumlah Presensi',
+                'label' => 'Riwayat Presensi',
                 'data' => $values,
-                'backgroundColor' => 'rgba(75, 192, 192, 0.6)',
-                'borderColor' => 'rgba(75, 192, 192, 1)',
+                'backgroundColor' => 'rgba(96, 0, 0, 0.6)',
+                'borderColor' => 'rgba(96, 0, 0, 1)',
                 'borderWidth' => 1
             ]]
         ];
 
         return view('dashboard.riwayat', [
             'chartData' => json_encode($chartData),
-            'periode' => $periode
+            'periode' => $periode,
+            'riwayat' => $dataPresensi
         ]);
     }
 
     public function index(Request $request)
     {
         $user = Auth::user();
-        $userId = $user->id_user;
-        $today = now()->format('Y-m-d');
-        $periode = $request->get('periode', 'tahun');
+        $today = now()->toDateString();
+        
+        // Ambil data presensi hari ini
+        $presensi = PresensiHarian::where('id_user', $user->id_user)
+            ->whereDate('tanggal', $today)
+            ->first();
 
-        // Inisialisasi waktu berdasarkan filter
-        switch ($periode) {
-            case 'minggu':
-                $startDate = Carbon::now()->startOfWeek();
-                break;
-            case 'bulan':
-                $startDate = Carbon::now()->startOfMonth();
-                break;
-            default:
-                $startDate = Carbon::now()->startOfYear();
-                break;
-        }
-
-        $endDate = Carbon::now()->endOfDay();
+        // Data untuk Chart Rekap Absensi (Bulan Ini)
+        $startDate = Carbon::now()->startOfMonth();
+        $endDate = Carbon::now()->endOfMonth();
 
         // Ambil data dari presensi_harian
-        $presensiData = PresensiHarian::where('id_user', $userId)
+        $presensiData = PresensiHarian::where('id_user', $user->id_user)
             ->whereBetween('tanggal', [$startDate, $endDate])
             ->select('status_kehadiran', DB::raw('count(*) as total'))
             ->groupBy('status_kehadiran')
             ->pluck('total', 'status_kehadiran');
+        
+        // === PERUBAHAN DI SINI ===
+        // Query untuk pengajuan dimatikan sementara
+        /* $pengajuanData = Pengajuan::where('id_user', $user->id_user)
+            ->where('status', 'Disetujui')
+            ->whereBetween('tanggal_mulai', [$startDate, $endDate])
+            ->select('jenis_pengajuan', DB::raw('count(*) as total'))
+            ->groupBy('jenis_pengajuan')
+            ->pluck('total', 'jenis_pengajuan');
+        */
+
+        // Gabungkan 'Hadir' dan 'Terlambat'
+        $hadirCount = ($presensiData['Hadir'] ?? 0) + ($presensiData['Terlambat'] ?? 0);
 
         // Siapkan data chart (0 jika tidak ada)
+        // Data pengajuan diatur ke 0 untuk sementara
         $chartData = (object)[
-            'hadir' => $presensiData['Hadir'] ?? 0,
-            'belum' => $presensiData->has(null) ? $presensiData[null] : 0,
-            'cuti' => $presensiData['Cuti'] ?? 0,
-            'izin' => $presensiData['Izin'] ?? 0,
-            'sakit' => $presensiData['Sakit'] ?? 0,
+            'hadir' => $hadirCount,
+            'izin'  => 0,
+            'sakit' => 0,
+            'cuti'  => 0,
+            'belum' => 0,
         ];
 
-        $presensi = PresensiHarian::where('id_user', $userId)
-            ->whereDate('tanggal', $today)
-            ->first();
+        // Ambil 5 pengajuan terakhir (dibuat array kosong sementara)
+        $pengajuanTerakhir = [];
 
-        $nama = $user->nama;
-
-        return view('dashboard.dashboard_karyawan', compact('presensi', 'chartData', 'periode', 'user', 'nama'));
+        return view('dashboard.dashboard_karyawan', [
+            'nama' => $user->nama,
+            'presensi' => $presensi,
+            'chartData' => $chartData,
+            'pengajuanTerakhir' => $pengajuanTerakhir,
+        ]);
     }
 }

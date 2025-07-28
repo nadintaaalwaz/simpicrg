@@ -4,9 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\PresensiHarian;
 use App\Models\HariLibur;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage; // <-- DITAMBAHKAN
+use Illuminate\Support\Carbon;
 
 class PresensiHarianController extends Controller
 {
@@ -29,42 +30,42 @@ class PresensiHarianController extends Controller
             return back()->withErrors(['msg' => 'Anda sudah melakukan presensi masuk hari ini.']);
         }
 
-        // ✅ Validasi foto base64
         $request->validate([
             'foto_masuk' => 'required|string'
         ]);
 
-        // ✅ Proses base64 jadi file .png
         $base64Image = $request->input('foto_masuk');
 
         if (preg_match('/^data:image\/(\w+);base64,/', $base64Image, $type)) {
             $base64Image = substr($base64Image, strpos($base64Image, ',') + 1);
-            $type = strtolower($type[1]); // jpg, png, etc.
+            $type = strtolower($type[1]);
 
             if (!in_array($type, ['jpg', 'jpeg', 'png'])) {
                 return back()->withErrors(['msg' => 'Format gambar tidak didukung.']);
             }
 
-            $base64Image = base64_decode($base64Image);
-            if ($base64Image === false) {
+            $imageData = base64_decode($base64Image);
+            if ($imageData === false) {
                 return back()->withErrors(['msg' => 'Gagal decode gambar.']);
             }
         } else {
             return back()->withErrors(['msg' => 'Format foto tidak valid.']);
         }
 
-        // Simpan file ke storage
+        // === PERBAIKAN DI SINI ===
+        // Simpan file ke storage menggunakan fasad Storage
         $filename = 'foto_masuk_' . uniqid() . '.' . $type;
-        $path = storage_path('app/public/foto_masuk/' . $filename);
-        file_put_contents($path, $base64Image);
-        $fotoPath = 'foto_masuk/' . $filename;
+        $fotoPath = 'foto_masuk/' . $filename; // Path relatif untuk disimpan di database
+        
+        // Perintah ini akan otomatis membuat folder 'foto_masuk' jika belum ada
+        Storage::disk('public')->put($fotoPath, $imageData);
+        // =========================
 
         // Tentukan status kehadiran
         $jamSekarang = Carbon::now('Asia/Jakarta');
         $batasTelat = Carbon::createFromTime(7, 30, 0, 'Asia/Jakarta');
         $status = $jamSekarang->gt($batasTelat) ? 'Terlambat' : 'Hadir';
 
-        // Simpan presensi
         PresensiHarian::create([
             'id_user' => $user->id_user,
             'tanggal' => $tanggalHariIni,
@@ -86,7 +87,6 @@ class PresensiHarianController extends Controller
         $user = Auth::user();
         $tanggalHariIni = Carbon::now()->toDateString();
 
-        // Cek apakah user sudah presensi masuk
         $presensi = PresensiHarian::where('id_user', $user->id_user)
             ->where('tanggal', $tanggalHariIni)
             ->first();
@@ -99,7 +99,6 @@ class PresensiHarianController extends Controller
             return back()->withErrors(['msg' => 'Anda sudah melakukan presensi keluar hari ini.']);
         }
 
-        // ✅ Validasi input base64
         $request->validate([
             'foto_keluar' => 'required|string'
         ]);
@@ -114,19 +113,22 @@ class PresensiHarianController extends Controller
                 return back()->withErrors(['msg' => 'Format gambar tidak didukung.']);
             }
 
-            $base64Image = base64_decode($base64Image);
-            if ($base64Image === false) {
+            $imageData = base64_decode($base64Image);
+            if ($imageData === false) {
                 return back()->withErrors(['msg' => 'Gagal decode gambar.']);
             }
         } else {
             return back()->withErrors(['msg' => 'Format foto tidak valid.']);
         }
 
-        // Simpan file foto
+        // === PERBAIKAN DI SINI ===
+        // Simpan file foto menggunakan fasad Storage
         $filename = 'foto_keluar_' . uniqid() . '.' . $type;
-        $path = storage_path('app/public/foto_keluar/' . $filename);
-        file_put_contents($path, $base64Image);
-        $fotoPath = 'foto_keluar/' . $filename;
+        $fotoPath = 'foto_keluar/' . $filename; // Path relatif untuk disimpan di database
+        
+        // Perintah ini akan otomatis membuat folder 'foto_keluar' jika belum ada
+        Storage::disk('public')->put($fotoPath, $imageData);
+        // =========================
 
         // Simpan presensi keluar
         $presensi->jam_keluar = Carbon::now('Asia/Jakarta');
@@ -135,5 +137,4 @@ class PresensiHarianController extends Controller
 
         return redirect()->route('dashboard.dashboard_karyawan')->with('success', 'Presensi keluar berhasil');
     }
-
 }
