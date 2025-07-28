@@ -191,6 +191,12 @@
             border-bottom: 1px solid #ccc;
         }
 
+        select {
+            padding: 5px;
+            font-size: 14px;
+            border-radius: 6px;
+        }
+
         @media (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
@@ -242,7 +248,7 @@
             </div>
 
             <!-- Search Bar Full Width -->
-             <div class="search-filter">
+            <div class="search-filter">
                 <input type="text" placeholder="Cari berdasarkan nama dan tanggal...">
             </div>
 
@@ -263,14 +269,26 @@
                             <td>2025-07-20</td>
                             <td>Cuti</td>
                             <td>Acara keluarga</td>
-                            <td>Disetujui</td>
+                            <td>
+                                <select onchange="handleStatusChange(this)">
+                                    <option value="Menunggu" {{ 'Disetujui' == 'Menunggu' ? 'selected' : '' }}>Menunggu</option>
+                                    <option value="Disetujui" {{ 'Disetujui' == 'Disetujui' ? 'selected' : '' }}>Disetujui</option>
+                                    <option value="Ditolak" {{ 'Disetujui' == 'Ditolak' ? 'selected' : '' }}>Ditolak</option>
+                                </select>
+                            </td>
                         </tr>
                         <tr>
                             <td>Budi</td>
                             <td>2025-07-18</td>
                             <td>Izin</td>
                             <td>Ke dokter</td>
-                            <td>Menunggu</td>
+                            <td>
+                                <select onchange="handleStatusChange(this)">
+                                    <option value="Menunggu" {{ 'Menunggu' == 'Menunggu' ? 'selected' : '' }}>Menunggu</option>
+                                    <option value="Disetujui" {{ 'Menunggu' == 'Disetujui' ? 'selected' : '' }}>Disetujui</option>
+                                    <option value="Ditolak" {{ 'Menunggu' == 'Ditolak' ? 'selected' : '' }}>Ditolak</option>
+                                </select>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -282,6 +300,12 @@
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
             document.querySelector('.overlay').classList.toggle('active');
+        }
+
+        function handleStatusChange(select) {
+            const newValue = select.value;
+            alert('Status diperbarui menjadi: ' + newValue);
+            // Tambahkan AJAX/POST ke Laravel jika ingin menyimpan perubahan ke database.
         }
     </script>
 </body>

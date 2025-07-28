@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\PresensiHarian;
-// use App\Models\Pengajuan; // Dimatikan sementara
+use App\Models\HariLibur; // Pastikan model ini ada
 
 class DashboardKaryawanController extends Controller
 {
@@ -107,38 +107,39 @@ class DashboardKaryawanController extends Controller
         $startDate = Carbon::now()->startOfMonth();
         $endDate = Carbon::now()->endOfMonth();
 
-        // Ambil data dari presensi_harian
         $presensiData = PresensiHarian::where('id_user', $user->id_user)
             ->whereBetween('tanggal', [$startDate, $endDate])
             ->select('status_kehadiran', DB::raw('count(*) as total'))
             ->groupBy('status_kehadiran')
             ->pluck('total', 'status_kehadiran');
         
-        // === PERUBAHAN DI SINI ===
-        // Query untuk pengajuan dimatikan sementara
-        /* $pengajuanData = Pengajuan::where('id_user', $user->id_user)
-            ->where('status', 'Disetujui')
-            ->whereBetween('tanggal_mulai', [$startDate, $endDate])
-            ->select('jenis_pengajuan', DB::raw('count(*) as total'))
-            ->groupBy('jenis_pengajuan')
-            ->pluck('total', 'jenis_pengajuan');
-        */
-
         // Gabungkan 'Hadir' dan 'Terlambat'
         $hadirCount = ($presensiData['Hadir'] ?? 0) + ($presensiData['Terlambat'] ?? 0);
 
-        // Siapkan data chart (0 jika tidak ada)
-        // Data pengajuan diatur ke 0 untuk sementara
+        // === LOGIKA BARU UNTUK 'BELUM ABSEN' ===
+        $belumAbsenCount = 0;
+        $hariIni = Carbon::now();
+
+        // Cek jika hari ini BUKAN Sabtu atau Minggu DAN user belum presensi masuk
+        if (!$hariIni->isWeekend() && is_null($presensi)) {
+            // Cek juga jika hari ini bukan hari libur nasional
+            $isHariLibur = HariLibur::where('tanggal', $today)->exists();
+            if (!$isHariLibur) {
+                $belumAbsenCount = 1;
+            }
+        }
+        // =====================================
+
+        // Siapkan data chart
         $chartData = (object)[
             'hadir' => $hadirCount,
-            'izin'  => 0,
+            'izin'  => 0, // Data pengajuan akan ditambahkan nanti
             'sakit' => 0,
             'cuti'  => 0,
-            'belum' => 0,
+            'belum' => $belumAbsenCount, // Gunakan hasil perhitungan
         ];
 
-        // Ambil 5 pengajuan terakhir (dibuat array kosong sementara)
-        $pengajuanTerakhir = [];
+        $pengajuanTerakhir = []; // Data pengajuan akan ditambahkan nanti
 
         return view('dashboard.dashboard_karyawan', [
             'nama' => $user->nama,
