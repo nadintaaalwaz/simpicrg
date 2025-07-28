@@ -10,6 +10,7 @@ use App\Http\Controllers\PresensiHarianController;
 use App\Http\Controllers\PresensiKegiatanController;
 use App\Http\Controllers\RiwayatController;
 use App\Http\Controllers\MonitoringController;
+use App\Http\Controllers\UserManagementController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -55,6 +56,8 @@ Route::post('/presensi-keluar', [PresensiHarianController::class, 'storeKeluar']
 Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat');
 
 #Profil
+Route::get('/profile', [DashboardKaryawanController::class, 'profile'])->name('profile');
+Route::put('/profile/update', [DashboardKaryawanController::class, 'updateProfile'])->name('profile.update');
 
 #Halaman Form Pengajuan
 Route::get('/pengajuan-karyawan', function () {
@@ -76,19 +79,23 @@ Route::get('/pengajuan', function () {
 Route::get('/superadmin/monitoring', [MonitoringController::class, 'index'])->name('superadmin.monitoring');
 
 #Manajemen User Super Admin
-Route::get('/manajemen-user', function () {
-    return view('dashboard.superadmin-user-management');
-})->name('superadmin.user.management');
+Route::get('/superadmin/user-management', [UserManagementController::class, 'index'])
+     ->name('superadmin.user.management');
 
-Route::get('/user-management/tambah', function () {
-    return view('dashboard.superadmin-tambah-admin');
-})->name('superadmin.tambah.admin');
+// Route untuk menghapus user
+Route::delete('/superadmin/user-management/{user}', [UserManagementController::class, 'destroy'])
+     ->name('superadmin.user.destroy');
 
-# Form Tambah Admin
-Route::get('/tambah-admin', function () {
-    return view('dashboard.superadmin-tambah-admin');
-})->name('superadmin.tambah.admin');
+//Form Tambah Admin (Gunakan yang mengarah ke controller)
+Route::get('/tambah-admin', [UserManagementController::class, 'create'])->name('superadmin.tambah.admin');
 
-Route::get('/profile', [DashboardKaryawanController::class, 'profile'])->name('profile');
+// Route untuk menyimpan admin baru juga diperlukan
+Route::post('/tambah-admin', [UserManagementController::class, 'store'])->name('superadmin.admin.store');
 
-Route::put('/profile/update', [DashboardKaryawanController::class, 'updateProfile'])->name('profile.update');
+// Route untuk memproses update
+Route::put('/superadmin/user/{user}', [UserManagementController::class, 'update'])
+     ->name('superadmin.user.update');
+
+// Route untuk MENAMPILKAN HALAMAN EDIT
+Route::get('/superadmin/user/{user}/edit', [UserManagementController::class, 'edit'])
+     ->name('superadmin.user.edit');

@@ -59,7 +59,7 @@
             font-size: 16px;
         }
 
-        .sidebar ul li a:hover {
+        .sidebar ul li a:hover, .sidebar ul li a.active {
             background-color: #8b2c2a;
         }
 
@@ -165,7 +165,7 @@
 
         .table-container {
             overflow-x: auto;
-            margin-top: 20px; /* Tambahkan jarak ke bawah */
+            margin-top: 20px;
         }
 
         table {
@@ -184,16 +184,23 @@
             padding: 12px;
             background-color: #fff;
             border-bottom: 1px solid #ccc;
+            vertical-align: middle;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
         }
 
-        .btn-tambah {
-            background-color: #600000;
+        .btn-edit {
+            background-color: #007bff;
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
+            padding: 8px 14px;
+            border-radius: 6px;
             cursor: pointer;
             font-size: 14px;
+            text-decoration: none;
         }
 
         .btn-hapus {
@@ -205,25 +212,16 @@
             cursor: pointer;
             font-size: 14px;
         }
+        
+        .alert { padding: 15px; margin-bottom: 20px; border: 1px solid transparent; border-radius: .25rem; }
+        .alert-success { color: #155724; background-color: #d4edda; border-color: #c3e6cb; }
+        .alert-danger { color: #721c24; background-color: #f8d7da; border-color: #f5c6cb; }
 
         @media (max-width: 768px) {
-            .mobile-navbar {
-                display: flex;
-            }
-
-            .sidebar {
-                left: -250px;
-            }
-
-            .sidebar.active {
-                left: 0;
-            }
-
-            .main-content {
-                margin-left: 0;
-                padding: 20px;
-                padding-top: 80px;
-            }
+            .mobile-navbar { display: flex; }
+            .sidebar { left: -250px; }
+            .sidebar.active { left: 0; }
+            .main-content { margin-left: 0; padding: 20px; padding-top: 80px; }
         }
     </style>
 </head>
@@ -242,7 +240,7 @@
                 <li><a href="{{ route('dashboard.superadmin') }}"><i class="fas fa-home"></i> Dashboard</a></li>
                 <li><a href="{{ route('superadmin.pengajuan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
                 <li><a href="{{ route('superadmin.monitoring') }}"><i class="fas fa-chart-line"></i> Monitoring</a></li>
-                <li><a href="{{ route('superadmin.user.management') }}"><i class="fas fa-users-cog"></i> User Management</a></li>
+                <li><a href="{{ route('superadmin.user.management') }}" class="active"><i class="fas fa-users-cog"></i> User Management</a></li>
             </ul>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
@@ -254,21 +252,25 @@
         <div class="main-content">
             <div class="header">
                 <a href="{{ route('dashboard.superadmin') }}" style="margin-right: 10px; color: #600000; text-decoration: none;">
-                <i class="fas fa-arrow-left"></i> User Management
+                    <i class="fas fa-arrow-left"></i> User Management
                 </a>
             </div>
+            
+            @if(session('success'))
+                <div class="alert alert-success">{{ session('success') }}</div>
+            @endif
+            @if(session('error'))
+                <div class="alert alert-danger">{{ session('error') }}</div>
+            @endif
 
             <div class="search-filter">
-                <input type="text" placeholder="Search">
+                <input type="text" id="searchInput" placeholder="Cari berdasarkan nama atau email...">
             </div>
 
-            {{-- Tombol Tambah Admin --}}
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; margin-bottom: 10px;">
-            <div></div> {{-- Spacer kiri agar tombol tetap di kanan --}}
-            <a href="{{ route('superadmin.tambah.admin') }}"
-            style="background-color: #600000; color: white; padding: 10px 16px; border-radius: 8px; text-decoration: none;">
-            + Tambah Admin
-            </a>
+            <div style="display: flex; justify-content: flex-end; align-items: center; margin-top: 20px; margin-bottom: 10px;">
+                <a href="{{ route('superadmin.tambah.admin') }}" style="background-color: #600000; color: white; padding: 10px 16px; border-radius: 8px; text-decoration: none;">
+                    + Tambah Admin
+                </a>
             </div>
 
             <div class="table-container">
@@ -277,23 +279,35 @@
                         <tr>
                             <th>Nama Lengkap</th>
                             <th>Email</th>
-                            <th>Divisi</th>
+                            <th>Password</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>Admin 1</td>
-                            <td>admin1@example.com</td>
-                            <td>Keuangan</td>
-                            <td><button class="btn-hapus">Hapus</button></td>
-                        </tr>
-                        <tr>
-                            <td>Admin 2</td>
-                            <td>admin2@example.com</td>
-                            <td>HRD</td>
-                            <td><button class="btn-hapus">Hapus</button></td>
-                        </tr>
+                        {{-- Menggunakan perulangan untuk menampilkan data dinamis --}}
+                        @forelse ($users as $user)
+                            <tr>
+                                <td>{{ $user->nama }}</td>
+                                <td>{{ $user->email }}</td>
+                                <td>********</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        {{-- === INI BAGIAN YANG DIPERBAIKI === --}}
+                                        <a href="{{ route('superadmin.user.edit', $user->id_user) }}" class="btn-edit">Edit</a>
+                                        
+                                        <form action="{{ route('superadmin.user.destroy', $user->id_user) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus admin ini?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn-hapus">Hapus</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" style="text-align: center;">Tidak ada data admin.</td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
@@ -305,6 +319,24 @@
             document.getElementById('sidebar').classList.toggle('active');
             document.querySelector('.overlay').classList.toggle('active');
         }
+
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const filter = this.value.toLowerCase();
+            const table = document.querySelector('table');
+            const rows = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName('td');
+                let found = false;
+                for (let j = 0; j < cells.length - 1; j++) { // Loop semua sel kecuali kolom aksi
+                    if (cells[j].textContent.toLowerCase().includes(filter)) {
+                        found = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = found ? '' : 'none';
+            }
+        });
     </script>
 </body>
 </html>
