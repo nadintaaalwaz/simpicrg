@@ -116,7 +116,7 @@
         .form-wrapper {
             display: flex;
             justify-content: center;
-            margin-top: 80px;
+            margin-top: 40px;
         }
 
         .form-card {
@@ -135,16 +135,45 @@
         }
 
         .form-group label {
-            width: 120px;
+            width: 150px;
             font-size: 16px;
         }
+        
+        .form-group .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
 
-        .form-group input {
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
             flex: 1;
             padding: 12px;
             border-radius: 20px;
             border: none;
             font-size: 16px;
+        }
+        
+        .password-wrapper {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+            padding-right: 40px; 
+        }
+
+        .password-wrapper .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #777;
         }
 
         .form-actions {
@@ -160,8 +189,8 @@
             border: none;
             border-radius: 20px;
             font-size: 14px;
-            font-weight: bold; /* ✅ tambah ketebalan teks */
-            font-family: Arial, sans-serif; /* ✅ samakan font seperti di dashboard */
+            font-weight: bold;
+            font-family: Arial, sans-serif;
             cursor: pointer;
             text-decoration: none;
         }
@@ -174,6 +203,18 @@
         .btn-batal {
             background-color: white;
             color: #600000;
+        }
+        
+        .alert-danger {
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #721c24;
+            color: white;
+            border-radius: 10px;
+        }
+        .alert-danger ul {
+            margin: 0;
+            padding-left: 20px;
         }
 
         .mobile-navbar {
@@ -244,6 +285,7 @@
     <div class="overlay" onclick="toggleSidebar()"></div>
 
     <div class="container">
+        <!-- Sidebar tidak diubah -->
         <div class="sidebar" id="sidebar">
             <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
@@ -267,22 +309,58 @@
 
             <div class="form-wrapper">
                 <div class="form-card">
-                    <form action="#" method="POST">
+                    
+                    {{-- Menampilkan error validasi jika ada --}}
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    {{-- PERUBAHAN 1: Form action dan method diubah --}}
+                    <form action="{{ route('superadmin.admin.store') }}" method="POST">
                         @csrf
                         <div class="form-group">
                             <label for="nama">Nama</label>
-                            <input type="text" id="nama" name="nama" required>
+                            <input type="text" id="nama" name="nama" value="{{ old('nama') }}" required>
                         </div>
                         <div class="form-group">
                             <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required>
+                            <input type="email" id="email" name="email" value="{{ old('email') }}" required>
                         </div>
+                        
+                        {{-- PERUBAHAN 2: Menambahkan input jenis kelamin --}}
+                        <div class="form-group">
+                            <label>Jenis Kelamin</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="jenis_kelamin" value="Laki-laki" {{ old('jenis_kelamin') == 'Laki-laki' ? 'checked' : '' }} required> Laki-laki</label>
+                                <label><input type="radio" name="jenis_kelamin" value="Perempuan" {{ old('jenis_kelamin') == 'Perempuan' ? 'checked' : '' }} required> Perempuan</label>
+                            </div>
+                        </div>
+                        
                         <div class="form-group">
                             <label for="password">Password</label>
-                            <input type="password" id="password" name="password" required>
+                            <div class="password-wrapper">
+                                <input type="password" id="password" name="password" required>
+                                <i class="fas fa-eye-slash toggle-password"></i>
+                            </div>
                         </div>
+                        
+                        <div class="form-group">
+                            <label for="password_confirmation">Konfirmasi Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="password_confirmation" name="password_confirmation" required>
+                                <i class="fas fa-eye-slash toggle-password"></i>
+                            </div>
+                        </div>
+
                         <div class="form-actions">
                             <button type="submit" class="btn-simpan">Simpan</button>
+                            {{-- PERUBAHAN 3: Link batal diubah ke route yang benar --}}
                             <a href="{{ route('superadmin.user.management') }}" class="btn-batal">Batal</a>
                         </div>
                     </form>
@@ -296,6 +374,17 @@
             document.getElementById('sidebar').classList.toggle('active');
             document.querySelector('.overlay').classList.toggle('active');
         }
+
+        const togglePasswordIcons = document.querySelectorAll('.toggle-password');
+        togglePasswordIcons.forEach(icon => {
+            icon.addEventListener('click', function () {
+                const passwordInput = this.previousElementSibling;
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        });
     </script>
 </body>
 </html>
