@@ -233,6 +233,12 @@
         </div>
 
         <div class="main-content">
+            @if(session('success'))
+                <script>
+                    alert("{{ session('success') }}");
+                </script>
+            @endif
+            
             <h1>DASHBOARD KARYAWAN</h1>
             <h3>HALO SELAMAT DATANG ({{ strtoupper($nama) }}) DI WEBSITE SIMPI-CRG</h3>
             
