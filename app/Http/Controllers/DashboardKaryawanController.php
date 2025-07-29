@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\PresensiHarian;
@@ -25,18 +26,26 @@ class DashboardKaryawanController extends Controller
         $validated = $request->validate([
             'nama' => 'required|string|max:100',
             'email' => 'required|email|max:100|unique:users,email,' . $user->id_user . ',id_user',
-            'password' => 'nullable|string|min:6|confirmed',
+            'password' => 'nullable|string|min:6',
             'foto_profile' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         $user->nama = $validated['nama'];
         $user->email = $validated['email'];
 
+        // Hanya ubah password jika diisi
         if (!empty($validated['password'])) {
             $user->password = bcrypt($validated['password']);
         }
 
+        // Proses upload foto baru
         if ($request->hasFile('foto_profile')) {
+            // Hapus foto lama jika ada
+            if ($user->foto_profile && Storage::exists('public/' . $user->foto_profile)) {
+                Storage::delete('public/' . $user->foto_profile);
+            }
+
+            // Simpan foto baru
             $path = $request->file('foto_profile')->store('foto_profile', 'public');
             $user->foto_profile = $path;
         }
