@@ -135,24 +135,53 @@
         }
 
         .form-group label {
-            width: 150px; /* Lebarkan sedikit untuk "Konfirmasi" */
+            width: 150px;
             font-size: 16px;
         }
         
-        .form-group .radio-group {
-            display: flex;
-            gap: 20px;
-        }
-
+        /* === PERUBAHAN CSS DIMULAI DI SINI === */
         .form-group input[type="text"],
         .form-group input[type="email"],
-        .form-group input[type="password"] {
+        .form-group input[type="password"],
+        .form-group select { /* Menambahkan select ke styling */
             flex: 1;
             padding: 12px;
             border-radius: 20px;
             border: none;
             font-size: 16px;
+            color: #333; /* Warna teks di dalam input */
         }
+        
+        /* Style untuk dropdown agar panah hilang */
+        .form-group select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: none; /* Menghapus gambar panah default */
+            padding-left: 20px; /* Samakan padding dengan input lain */
+        }
+        
+        .password-wrapper {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+            padding-right: 40px; 
+        }
+
+        .password-wrapper .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #777;
+        }
+        /* === AKHIR PERUBAHAN CSS === */
         
         .form-group .form-text {
             flex: 1;
@@ -198,9 +227,73 @@
             margin-bottom: 15px;
             display: block;
         }
+
+        /* === CSS UNTUK RESPONSIVE SIDEBAR === */
+        .mobile-navbar {
+            display: none;
+            background-color: #600000;
+            padding: 10px 20px;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 60px;
+        }
+
+        .hamburger {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1000;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-navbar {
+                display: flex;
+            }
+            .sidebar {
+                left: -250px;
+            }
+            .sidebar.active {
+                left: 0;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+                padding-top: 80px;
+            }
+            .form-card {
+                padding: 30px;
+            }
+        }
+        /* ================================= */
     </style>
 </head>
 <body>
+    <!-- === HTML UNTUK RESPONSIVE SIDEBAR === -->
+    <div class="mobile-navbar">
+        <div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
+    </div>
+    <div class="overlay" onclick="toggleSidebar()"></div>
+    <!-- =================================== -->
+
     <div class="container">
         <div class="sidebar" id="sidebar">
             <img src="{{ asset('/logo.png') }}" alt="Logo">
@@ -240,20 +333,23 @@
                         </div>
                         @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         
-                        <!-- === BAGIAN YANG DIPERBAIKI === -->
+                        <!-- === PERUBAHAN HTML: RADIO MENJADI DROPDOWN === -->
                         <div class="form-group">
-                            <label>Jenis Kelamin</label>
-                            <div class="radio-group">
-                                <label><input type="radio" name="jenis_kelamin" value="Laki-laki" {{ old('jenis_kelamin', $user->jenis_kelamin) == 'Laki-laki' ? 'checked' : '' }} required> Laki-laki</label>
-                                <label><input type="radio" name="jenis_kelamin" value="Perempuan" {{ old('jenis_kelamin', $user->jenis_kelamin) == 'Perempuan' ? 'checked' : '' }} required> Perempuan</label>
-                            </div>
+                            <label for="jenis_kelamin">Jenis Kelamin</label>
+                            <select id="jenis_kelamin" name="jenis_kelamin" required>
+                                <option value="Laki-laki" {{ old('jenis_kelamin', $user->jenis_kelamin) == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                                <option value="Perempuan" {{ old('jenis_kelamin', $user->jenis_kelamin) == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
+                            </select>
                         </div>
                         @error('jenis_kelamin') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                        <!-- =============================== -->
+                        <!-- ============================================= -->
 
                         <div class="form-group">
                             <label for="password">Password Baru</label>
-                            <input type="password" id="password" name="password">
+                            <div class="password-wrapper">
+                                <input type="password" id="password" name="password">
+                                <i class="fas fa-eye-slash toggle-password"></i>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label></label>
@@ -263,7 +359,10 @@
                         
                         <div class="form-group">
                             <label for="password_confirmation">Konfirmasi Password</label>
-                            <input type="password" id="password_confirmation" name="password_confirmation">
+                            <div class="password-wrapper">
+                                <input type="password" id="password_confirmation" name="password_confirmation">
+                                <i class="fas fa-eye-slash toggle-password"></i>
+                            </div>
                         </div>
 
                         <div class="form-actions">
@@ -275,5 +374,25 @@
             </div>
         </div>
     </div>
+    
+    <!-- === JAVASCRIPT UNTUK RESPONSIVE SIDEBAR === -->
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.querySelector('.overlay').classList.toggle('active');
+        }
+
+        const togglePasswordIcons = document.querySelectorAll('.toggle-password');
+        togglePasswordIcons.forEach(icon => {
+            icon.addEventListener('click', function () {
+                const passwordInput = this.previousElementSibling;
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        });
+    </script>
+    <!-- ======================================= -->
 </body>
 </html>

@@ -61,7 +61,7 @@
             font-size: 16px;
         }
 
-        .sidebar ul li a:hover {
+        .sidebar ul li a:hover, .sidebar ul li a.active {
             background-color: #8b2c2a;
         }
 
@@ -257,7 +257,7 @@
                 <li><a href="{{ route('dashboard.dashboard_karyawan') }}"><i class="fas fa-home"></i> Dashboard</a></li>
                 <li><a href="{{ route('presensi.index') }}"><i class="fas fa-pen"></i> Presensi</a></li>
                 <li><a href="{{ route('pengajuan-karyawan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
-                <li><a href="{{ route('riwayat') }}"><i class="fas fa-history"></i> Riwayat</a></li>
+                <li><a href="{{ route('riwayat') }}" class="active"><i class="fas fa-history"></i> Riwayat</a></li>
                 <li><a href="{{ route('profile') }}"><i class="fas fa-user"></i> Profile</a></li>
             </ul>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
@@ -274,13 +274,11 @@
                 RIWAYAT PRESENSI
             </div>
 
-            <!-- DIPINDAHKAN: Tombol Tab -->
             <div class="tab-buttons">
                 <button class="active" onclick="showTab('harian')" id="btn-harian">Presensi Harian</button>
                 <button onclick="showTab('kegiatan')" id="btn-kegiatan">Presensi Kegiatan</button>
             </div>
 
-            <!-- DIPINDAHKAN: Search box -->
             <div id="search-harian" class="table-actions" style="display: block;">
                 <label for="searchHarian">Cari berdasarkan tahun-bulan-tanggal:</label>
                 <input type="text" id="searchHarian" placeholder="Search..." onkeyup="filterTable('harian', this.value)">
@@ -311,9 +309,11 @@
                             <tr>
                                 <td>{{ $harian->user->nama }}</td>
                                 <td>{{ $harian->user->division->name ?? '-' }}</td>
-                                <td>{{ $harian->tanggal }}</td>
-                                <td>{{ $harian->jam_masuk }}</td>
-                                <td>{{ $harian->jam_keluar ?? '-' }}</td>
+                                <td>{{ \Carbon\Carbon::parse($harian->tanggal)->format('d-m-Y') }}</td>
+                                {{-- PERUBAHAN DI SINI --}}
+                                <td>{{ \Carbon\Carbon::parse($harian->jam_masuk)->format('H:i') }}</td>
+                                <td>{{ $harian->jam_keluar ? \Carbon\Carbon::parse($harian->jam_keluar)->format('H:i') : '-' }}</td>
+                                {{-- AKHIR PERUBAHAN --}}
                                 <td>
                                     @if ($harian->foto_masuk)
                                         <img src="{{ asset('storage/' . $harian->foto_masuk) }}" alt="Foto Masuk" width="50">
@@ -356,7 +356,7 @@
                                 <tr>
                                     <td>{{ $kegiatan->user->nama }}</td>
                                     <td>{{ $kegiatan->user->division->name ?? '-' }}</td>
-                                    <td>{{ $kegiatan->tanggal }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($kegiatan->tanggal)->format('d-m-Y') }}</td>
                                     <td>{{ $kegiatan->waktu_kegiatan }}</td>
                                     <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
                                     <td>
@@ -374,6 +374,7 @@
                         </table>
                     </div>
                 </div>
+            </div>
         </div>
     </div>
     
@@ -384,33 +385,27 @@
         }
 
         function showTab(tab) {
-            // Tab content
             const harian = document.getElementById('harian');
             const kegiatan = document.getElementById('kegiatan');
-
-            // Tab buttons
+            const searchHarian = document.getElementById('search-harian');
+            const searchKegiatan = document.getElementById('search-kegiatan');
             const btnHarian = document.getElementById('btn-harian');
             const btnKegiatan = document.getElementById('btn-kegiatan');
 
-            // Logic switch
             if (tab === 'harian') {
                 harian.style.display = 'block';
                 kegiatan.style.display = 'none';
+                searchHarian.style.display = 'block';
+                searchKegiatan.style.display = 'none';
                 btnHarian.classList.add('active');
                 btnKegiatan.classList.remove('active');
-                btnHarian.style.backgroundColor = '#8b2c2a'; // Active color
-                btnHarian.style.color = '#f3f1f1'; // Font color
-                btnKegiatan.style.backgroundColor = '#600000'; // Inactive color
-                btnKegiatan.style.color = '#f3f1f1'; // Font color
             } else {
                 harian.style.display = 'none';
                 kegiatan.style.display = 'block';
+                searchHarian.style.display = 'none';
+                searchKegiatan.style.display = 'block';
                 btnHarian.classList.remove('active');
                 btnKegiatan.classList.add('active');
-                btnHarian.style.backgroundColor = '#600000'; // Inactive color
-                btnHarian.style.color = '#f3f1f1'; // Font color
-                btnKegiatan.style.backgroundColor = '#8b2c2a'; // Active color
-                btnKegiatan.style.color = '#f3f1f1'; // Font color
             }
         }
 
@@ -419,14 +414,18 @@
             const rows = table.querySelectorAll('tr');
 
             rows.forEach(row => {
-                const dateCell = row.cells[2]; // Assuming the date is in the third column
+                const dateCell = row.cells[2];
                 if (dateCell) {
                     const dateText = dateCell.textContent || dateCell.innerText;
-                    // Check if the search value is included in the date text
-                    row.style.display = dateText.includes(searchValue) ? '' : 'none';
+                    row.style.display = dateText.toLowerCase().includes(searchValue.toLowerCase()) ? '' : 'none';
                 }
             });
         }
+        
+        // Set initial active state for buttons on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            showTab('harian'); 
+        });
     </script>
 </body>
 </html>

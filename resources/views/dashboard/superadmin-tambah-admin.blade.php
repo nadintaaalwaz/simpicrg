@@ -59,7 +59,7 @@
             font-size: 16px;
         }
 
-        .sidebar ul li a:hover {
+        .sidebar ul li a:hover, .sidebar ul li a.active {
             background-color: #8b2c2a;
         }
 
@@ -139,20 +139,23 @@
             font-size: 16px;
         }
         
-        .form-group .radio-group {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-
         .form-group input[type="text"],
         .form-group input[type="email"],
-        .form-group input[type="password"] {
+        .form-group input[type="password"],
+        .form-group select {
             flex: 1;
-            padding: 12px;
+            padding: 12px 20px;
             border-radius: 20px;
             border: none;
             font-size: 16px;
+            color: #333;
+        }
+        
+        .form-group select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: none;
         }
         
         .password-wrapper {
@@ -175,6 +178,14 @@
             cursor: pointer;
             color: #777;
         }
+
+        /* === STYLE BARU UNTUK HELPER TEXT === */
+        .form-text {
+            font-size: 12px;
+            color: #f0f0f0;
+            width: 100%;
+        }
+        /* =================================== */
 
         .form-actions {
             display: flex;
@@ -256,21 +267,17 @@
             .mobile-navbar {
                 display: flex;
             }
-
             .sidebar {
                 left: -250px;
             }
-
             .sidebar.active {
                 left: 0;
             }
-
             .main-content {
                 margin-left: 0;
                 padding: 20px;
                 padding-top: 80px;
             }
-
             .form-card {
                 padding: 30px;
             }
@@ -281,18 +288,16 @@
     <div class="mobile-navbar">
         <div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
     </div>
-
     <div class="overlay" onclick="toggleSidebar()"></div>
 
     <div class="container">
-        <!-- Sidebar tidak diubah -->
         <div class="sidebar" id="sidebar">
             <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
                 <li><a href="{{ route('dashboard.superadmin') }}"><i class="fas fa-home"></i> Dashboard</a></li>
                 <li><a href="{{ route('superadmin.pengajuan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
                 <li><a href="{{ route('superadmin.monitoring') }}"><i class="fas fa-chart-line"></i> Monitoring</a></li>
-                <li><a href="{{ route('superadmin.user.management') }}"><i class="fas fa-users-cog"></i> User Management</a></li>
+                <li><a href="{{ route('superadmin.user.management') }}" class="active"><i class="fas fa-users-cog"></i> User Management</a></li>
             </ul>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
@@ -310,7 +315,6 @@
             <div class="form-wrapper">
                 <div class="form-card">
                     
-                    {{-- Menampilkan error validasi jika ada --}}
                     @if ($errors->any())
                         <div class="alert alert-danger">
                             <ul>
@@ -321,7 +325,6 @@
                         </div>
                     @endif
 
-                    {{-- PERUBAHAN 1: Form action dan method diubah --}}
                     <form action="{{ route('superadmin.admin.store') }}" method="POST">
                         @csrf
                         <div class="form-group">
@@ -333,13 +336,13 @@
                             <input type="email" id="email" name="email" value="{{ old('email') }}" required>
                         </div>
                         
-                        {{-- PERUBAHAN 2: Menambahkan input jenis kelamin --}}
                         <div class="form-group">
-                            <label>Jenis Kelamin</label>
-                            <div class="radio-group">
-                                <label><input type="radio" name="jenis_kelamin" value="Laki-laki" {{ old('jenis_kelamin') == 'Laki-laki' ? 'checked' : '' }} required> Laki-laki</label>
-                                <label><input type="radio" name="jenis_kelamin" value="Perempuan" {{ old('jenis_kelamin') == 'Perempuan' ? 'checked' : '' }} required> Perempuan</label>
-                            </div>
+                            <label for="jenis_kelamin">Jenis Kelamin</label>
+                            <select id="jenis_kelamin" name="jenis_kelamin" required>
+                                <option value="" disabled selected>Pilih Jenis Kelamin</option>
+                                <option value="Laki-laki" {{ old('jenis_kelamin') == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                                <option value="Perempuan" {{ old('jenis_kelamin') == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
+                            </select>
                         </div>
                         
                         <div class="form-group">
@@ -349,7 +352,6 @@
                                 <i class="fas fa-eye-slash toggle-password"></i>
                             </div>
                         </div>
-                        
                         <div class="form-group">
                             <label for="password_confirmation">Konfirmasi Password</label>
                             <div class="password-wrapper">
@@ -360,7 +362,6 @@
 
                         <div class="form-actions">
                             <button type="submit" class="btn-simpan">Simpan</button>
-                            {{-- PERUBAHAN 3: Link batal diubah ke route yang benar --}}
                             <a href="{{ route('superadmin.user.management') }}" class="btn-batal">Batal</a>
                         </div>
                     </form>
@@ -368,7 +369,7 @@
             </div>
         </div>
     </div>
-
+    
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
