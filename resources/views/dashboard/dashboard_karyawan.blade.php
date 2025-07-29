@@ -61,7 +61,7 @@
             font-size: 16px;
         }
 
-        .sidebar ul li a:hover, .sidebar ul li a.active {
+        .sidebar ul li a:hover {
             background-color: #8b2c2a;
         }
 
@@ -179,7 +179,23 @@
         .overlay.active {
             display: block;
         }
-        
+        .logo-mobile-inline {
+            display: none;
+            vertical-align: middle;
+            margin-left: 10px;
+            height: 40px;
+        }
+        .logo-kanan-atas {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            z-index: 10;
+        }
+
+        .logo-kanan-atas img {
+            height: 50px;
+        }
+                        
         @media (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
@@ -206,6 +222,27 @@
             .main-content h3 {
                 font-size: 16px;
             }
+            .logo-kanan-atas {
+                display: none !important; /* Sembunyikan logo kanan atas */
+            }
+
+            .logo-mobile-inline {
+                display: inline-block;
+                height: 30px;
+                margin-left: 10px;
+                vertical-align: middle;
+            }
+
+            .welcome-heading {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .welcome-heading span {
+                flex: 1;
+            }
         }
     </style>
 </head>
@@ -220,7 +257,7 @@
         <div class="sidebar" id="sidebar">
             <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
-                <li><a href="{{ route('dashboard.dashboard_karyawan') }}" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="{{ route('dashboard.dashboard_karyawan') }}"><i class="fas fa-home"></i> Dashboard</a></li>
                 <li><a href="{{ route('presensi.index') }}"><i class="fas fa-pen"></i> Presensi</a></li>
                 <li><a href="{{ route('pengajuan-karyawan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
                 <li><a href="{{ route('riwayat') }}"><i class="fas fa-history"></i> Riwayat</a></li>
@@ -231,7 +268,7 @@
                 <button type="submit"><i class="fas fa-sign-out-alt"></i> Logout</button>
             </form>
         </div>
-
+        
         <div class="main-content">
             @if(session('success'))
                 <script>
@@ -240,8 +277,14 @@
             @endif
 
             <h1>DASHBOARD KARYAWAN</h1>
-            <h3>HALO SELAMAT DATANG {{ strtoupper($nama) }} DI WEBSITE SIMPI-CRG</h3>
-            
+            <!-- Logo untuk desktop -->
+            <div class="logo-kanan-atas">
+                <img src="{{ asset('simpi.png') }}" alt="SIMPI Logo">
+            </div>
+            <h3 class="welcome-heading">
+                <span>HALO SELAMAT DATANG {{ strtoupper($nama) }} </span>
+                <img src="{{ asset('simpi.png') }}" alt="SIMPI Logo" class="logo-mobile-inline">
+            </h3>
             @if(session('success'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
                     {{ session('success') }}
@@ -270,26 +313,27 @@
                             <td>{{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}</td>
                             <td>
                                 @if(isset($presensi) && $presensi->jam_masuk)
-                                    {{-- PERUBAHAN DI SINI --}}
-                                    {{ \Carbon\Carbon::parse($presensi->jam_masuk)->format('H:i') }}
+                                    {{ $presensi->jam_masuk }}
                                 @else
                                     <span style="color: red;">Belum Presensi Masuk</span>
                                 @endif
                             </td>
                             <td>
                                 @if(isset($presensi) && $presensi->jam_keluar)
-                                    {{-- PERUBAHAN DI SINI --}}
-                                    {{ \Carbon\Carbon::parse($presensi->jam_keluar)->format('H:i') }}
+                                    {{ $presensi->jam_keluar }}
                                 @else
                                     <span style="color: red;">Belum Presensi Keluar</span>
                                 @endif
                             </td>
                         </tr>
                     </tbody>
+
                 </table>
             </div>
             
+            <!-- TAMBAHAN GRAFIK & DAFTAR PENGAJUAN (UI SAJA) -->
             <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 40px;">
+                <!-- Grafik Absensi Bulat -->
                 <div style="flex: 1; min-width: 300px; background-color: #fff; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 10px;">
                     <h3>Rekap Absensi</h3>
                     <label for="periode">Pilih Periode:</label>
@@ -299,6 +343,7 @@
                         <option value="tahun">Per Tahun</option>
                     </select>
 
+                    <!-- Chart dipusatkan -->
                     <div style="display: flex; justify-content: center; margin-top: 20px;">
                         <div style="width: 320px; height: 320px;">
                             <canvas id="absensiChart" width="320" height="320"></canvas>
@@ -306,14 +351,17 @@
                     </div>
                 </div>
 
+                <!-- Daftar Pengajuan dengan Scroll -->
                 <div style="flex: 1; min-width: 300px; background-color: #fff; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 10px; max-height: 540px; display: flex; flex-direction: column;">
                     <h3>Daftar Pengajuan</h3>
 
+                    <!-- SEARCH FILTER -->
                     <div style="margin-bottom: 15px;">
                         <input type="text" id="searchInput" placeholder="Cari berdasarkan jenis pengajuan atau tanggal..." 
-                               style="width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px;">
+                            style="width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px;">
                     </div>
 
+                    <!-- LIST PENGAJUAN SCROLLABLE -->
                     <div id="pengajuanScroll" class="pengajuan-list" style="overflow-y: auto; flex: 1;">
                         <div class="pengajuan-item" style="border: 1px solid #ccc; border-radius: 8px; padding: 10px; margin-bottom: 15px;">
                             <p><strong>Pengajuan</strong> Sabtu, 10 Juli 2021
@@ -334,10 +382,14 @@
                             <p>Selesai: <span style="color: red;">03 Juni 2021</span></p>
                             <p style="font-size: 12px;"><span style="color: gray;">Belum Disetujui HRD</span></p>
                         </div>
+
+                        <!-- Tambah data dummy lainnya jika ingin menguji scroll -->
                     </div>
                 </div>
             </div>
+            <!-- END TAMBAHAN -->
 
+            <!-- CHART JS -->
             <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
             <script>
                 const ctx = document.getElementById('absensiChart').getContext('2d');
@@ -368,6 +420,7 @@
                     }
                 });
 
+                // FILTER FUNCTION UNTUK SEARCH
                 document.getElementById("searchInput").addEventListener("keyup", function() {
                     const filter = this.value.toLowerCase();
                     const items = document.querySelectorAll(".pengajuan-item");
@@ -378,6 +431,8 @@
                     });
                 });
             </script>
+</body>
+</html>
         </div>
     </div>
     <script>
