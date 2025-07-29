@@ -517,6 +517,8 @@
                     const dataTransfer = new DataTransfer();
                     dataTransfer.items.add(file);
                     fileInput.files = dataTransfer.files;
+
+                    alert("Foto berhasil disimpan!");
                 });
         }
 
@@ -531,5 +533,10 @@
             }
         }
     </script>
+    @if(session('success'))
+        <script>
+            alert("{{ session('success') }}");
+        </script>
+    @endif
 </body>
 </html>
