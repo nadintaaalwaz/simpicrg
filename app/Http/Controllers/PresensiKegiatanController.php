@@ -9,16 +9,13 @@ use Illuminate\Support\Carbon;
 
 class PresensiKegiatanController extends Controller
 {
-    // Menampilkan halaman form presensi kegiatan
     public function index()
     {
         return view('dashboard.presensi-kegiatan');
     }
 
-    // Menyimpan data presensi kegiatan ke database
     public function store(Request $request)
     {
-        // ✅ Foto sekarang wajib diisi
         $request->validate([
             'deskripsi_kegiatan' => 'required',
             'foto' => 'required|image|mimes:jpg,jpeg,png|max:2048',
@@ -27,19 +24,8 @@ class PresensiKegiatanController extends Controller
         $tanggalHariIni = Carbon::now('Asia/Jakarta')->toDateString();
         $idUser = Auth::user()->id_user;
 
-        // ✅ Cek apakah sudah presensi kegiatan hari ini
-        $cekPresensiKegiatan = PresensiKegiatan::where('id_user', $idUser)
-            ->where('tanggal', $tanggalHariIni)
-            ->exists();
-
-        if ($cekPresensiKegiatan) {
-            return back()->withErrors(['msg' => 'Anda sudah melakukan presensi kegiatan hari ini.']);
-        }
-
-        // ✅ Upload foto
         $fotoPath = $request->file('foto')->store('presensi_kegiatan', 'public');
 
-        // ✅ Simpan data ke DB
         PresensiKegiatan::create([
             'id_user' => $idUser,
             'tanggal' => $tanggalHariIni,
