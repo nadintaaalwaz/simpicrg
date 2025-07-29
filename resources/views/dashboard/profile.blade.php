@@ -333,7 +333,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="passwordField">Password Baru</label>
+                        <label for="passwordField">Password</label>
                         <div class="password-wrapper">
                             <input type="password" name="password" placeholder="Kosongkan jika tidak ganti" id="passwordField">
                             <i class="fas fa-eye" id="togglePassword"></i>
