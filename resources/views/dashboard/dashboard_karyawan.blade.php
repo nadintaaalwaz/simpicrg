@@ -228,7 +228,7 @@
 
             .logo-mobile-inline {
                 display: inline-block;
-                height: 30px;
+                height: 50px;
                 margin-left: 10px;
                 vertical-align: middle;
             }
