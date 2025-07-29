@@ -39,6 +39,7 @@ Route::get('/dashboard/presensi/masuk', function () {
 
 // Proses simpan presensi masuk
 Route::post('/dashboard/presensi/masuk/store', [PresensiHarianController::class, 'storeMasuk'])->name('presensi.storeMasuk');
+Route::get('/presensi/cek-masuk', [PresensiHarianController::class, 'cekPresensiMasuk'])->name('presensi.cekMasuk');
 
 #Presensi Kegiatan
 Route::get('/presensi-kegiatan', function () {
@@ -51,6 +52,7 @@ Route::post('/presensi-kegiatan', [PresensiKegiatanController::class, 'store'])-
 # Presensi Keluar
 Route::get('/presensi-keluar', [PresensiHarianController::class, 'formKeluar'])->name('presensi.keluar');
 Route::post('/presensi-keluar', [PresensiHarianController::class, 'storeKeluar'])->name('presensi.storeKeluar');
+Route::get('/presensi/cek-keluar', [PresensiHarianController::class, 'cekPresensiKeluar'])->name('presensi.cekKeluar');
 
 #Form Riwayat
 Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat');

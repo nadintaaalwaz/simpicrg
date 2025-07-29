@@ -76,6 +76,21 @@ class PresensiHarianController extends Controller
 
         return redirect()->route('dashboard.dashboard_karyawan')->with('success', 'Presensi masuk berhasil');
     }
+    public function cekPresensiMasuk()
+    {
+        $user = Auth::user();
+        $tanggalHariIni = Carbon::now()->toDateString();
+
+        $sudahPresensi = PresensiHarian::where('id_user', $user->id_user)
+            ->where('tanggal', $tanggalHariIni)
+            ->exists();
+
+        if ($sudahPresensi) {
+            return redirect()->route('presensi.index')->with('success', 'Anda sudah melakukan presensi masuk hari ini');
+        } else {
+            return redirect()->route('presensi.index')->with('success', 'Anda belum melakukan presensi masuk hari ini');
+        }
+    }
 
     public function formKeluar()
     {
@@ -136,5 +151,25 @@ class PresensiHarianController extends Controller
         $presensi->save();
 
         return redirect()->route('dashboard.dashboard_karyawan')->with('success', 'Presensi keluar berhasil');
+    }
+    public function cekPresensiKeluar()
+    {
+        $user = Auth::user();
+        $tanggalHariIni = Carbon::now()->toDateString();
+
+        $presensi = PresensiHarian::where('id_user', $user->id_user)
+            ->where('tanggal', $tanggalHariIni)
+            ->first();
+
+        if ($presensi && $presensi->jam_keluar) {
+            // Sudah presensi keluar
+            return redirect()->route('presensi.index')->with('success', 'Anda sudah melakukan presensi keluar hari ini');
+        } elseif ($presensi && !$presensi->jam_keluar) {
+            // Belum presensi keluar
+            return redirect()->route('presensi.keluar')->with('success', 'Silakan lakukan presensi keluar sekarang');
+        } else {
+            // Belum presensi masuk
+            return redirect()->route('presensi.index')->with('error', 'Anda belum melakukan presensi masuk hari ini');
+        }
     }
 }
