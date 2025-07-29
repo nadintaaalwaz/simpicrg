@@ -158,7 +158,7 @@
             background-color: #6A1B1A;
             border-radius: 20px;
             padding: 30px;
-            max-width: 500px;
+            max-width: 600px; /* Sedikit lebih lebar untuk mengakomodasi label */
             color: white;
             margin: 0 auto;
             text-align: center;
@@ -174,7 +174,7 @@
         }
 
         .profile-card h2 {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .profile-card form {
@@ -183,17 +183,55 @@
             gap: 15px;
             align-items: center;
         }
+        
+        /* === PERUBAHAN CSS DIMULAI DI SINI === */
+        .form-group {
+            display: flex;
+            align-items: center;
+            width: 90%; /* Lebar baris form */
+            gap: 15px; /* Jarak antara label dan input */
+        }
 
-        .profile-card input[type="text"],
-        .profile-card input[type="email"],
-        .profile-card input[type="password"] {
-            width: 80%;
+        .form-group label {
+            width: 120px; /* Lebar tetap untuk semua label */
+            text-align: left; /* Teks rata kiri */
+            flex-shrink: 0; /* Mencegah label mengecil */
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            flex: 1; /* Input mengambil sisa ruang */
             padding: 10px;
             border-radius: 20px;
             border: none;
             font-size: 16px;
             outline: none;
         }
+
+        .password-wrapper {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+        
+        .password-wrapper input {
+            width: 100%;
+        }
+        
+        .password-wrapper i {
+            position: absolute;
+            right: 15px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .form-group .readonly-input {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+        /* === AKHIR PERUBAHAN CSS === */
 
         .profile-card button {
             width: 80%;
@@ -204,6 +242,7 @@
             border: none;
             border-radius: 20px;
             cursor: pointer;
+            margin-top: 15px;
         }
 
         @media (max-width: 768px) {
@@ -212,6 +251,11 @@
             .sidebar.active { left: 0; }
             .main-content { margin-left: 0; padding: 20px; padding-top: 80px; }
             .profile-card { width: 100%; padding: 20px; margin-top: 20px; }
+            .form-group { flex-direction: column; align-items: flex-start; width: 100%; }
+            .form-group label { width: 100%; margin-bottom: 5px; }
+            .form-group input[type="text"],
+            .form-group input[type="email"],
+            .form-group .password-wrapper { width: 100%; }
         }
     </style>
 </head>
@@ -247,7 +291,6 @@
             </div>
 
             <div class="profile-card">
-                <!-- PERBAIKAN 1: Tambahkan enctype="multipart/form-data" ke form -->
                 <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
@@ -258,26 +301,45 @@
                             <i class="fas fa-pen" style="color: #600000; font-size: 12px;"></i>
                         </label>
                     </div>
-                    <!-- PERBAIKAN 2: Input file sekarang ada di dalam form dan akan di-submit -->
                     <input type="file" name="foto_profile" id="fotoInput" accept="image/*" style="display: none;">
                     
                     <h2>{{ $user->nama }}</h2>
 
                     @if (session('success'))
-                        <div style="background-color: #d4edda; color: #155724; padding: 10px; border-radius: 8px; width: 80%;">
+                        <div style="background-color: #d4edda; color: #155724; padding: 10px; border-radius: 8px; width: 90%; margin: 0 auto;">
                             {{ session('success') }}
                         </div>
                     @endif
 
-                    <input type="text" name="nama" placeholder="Nama Lengkap" value="{{ old('nama', $user->nama) }}">
-                    <input type="email" name="email" placeholder="Email" value="{{ old('email', $user->email) }}">
-                    <input type="text" name="jenis_kelamin" placeholder="Jenis Kelamin" value="{{ $user->jenis_kelamin }}" readonly>
-                    <input type="text" name="divisi" placeholder="Divisi" value="{{ $user->division->name ?? '-' }}" readonly>
-
-                    <div style="position: relative; width: 80%;">
-                        <input type="password" name="password" placeholder="Kosongkan jika tidak ingin mengganti" id="passwordField" style="width: 100%;">
-                        <i class="fas fa-eye" id="togglePassword" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer; color: #777;"></i>
+                    <!-- === PERUBAHAN HTML DIMULAI DI SINI === -->
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" value="{{ old('nama', $user->nama) }}">
                     </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" value="{{ old('email', $user->email) }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jenis_kelamin">Jenis Kelamin</label>
+                        <input type="text" id="jenis_kelamin" name="jenis_kelamin" value="{{ $user->jenis_kelamin }}" class="readonly-input" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="divisi">Divisi</label>
+                        <input type="text" id="divisi" name="divisi" value="{{ $user->division->name ?? '-' }}" class="readonly-input" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passwordField">Password Baru</label>
+                        <div class="password-wrapper">
+                            <input type="password" name="password" placeholder="Kosongkan jika tidak ganti" id="passwordField">
+                            <i class="fas fa-eye" id="togglePassword"></i>
+                        </div>
+                    </div>
+                    <!-- === AKHIR PERUBAHAN HTML === -->
 
                     <button type="submit">Update</button>
                 </form>
