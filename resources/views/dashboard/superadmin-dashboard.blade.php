@@ -256,8 +256,8 @@
         <!-- Konten Super Admin (Tidak Diubah) -->
         <div class="main-content">
             <div class="topbar">
-                <h5>Dashboard Super Admin</h5>
-                <span>Selamat datang, Super Admin</span>
+                <h5>Dashboard {{ ucfirst(Auth::user()->role) }}</h5>
+                <span>Selamat datang, {{ ucfirst(Auth::user()->role) }}</span>
             </div>
             
             <div class="content-wrapper">
@@ -266,7 +266,7 @@
                         <div class="summary-box">
                             <i class="bi bi-people-fill"></i>
                             <h5>Total Karyawan</h5>
-                            <p>--</p>
+                            <p>{{ $totalKaryawan }}</p>
                         </div>
                     </div>
                     <div class="col-md-4">

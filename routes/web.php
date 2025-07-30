@@ -97,3 +97,6 @@ Route::middleware(['auth', 'role:superadmin'])->prefix('superadmin,admin')->grou
 Route::middleware(['auth', 'role:superadmin,admin'])->group(function () {
     Route::delete('/superadmin/user/{user}', [UserManagementController::class, 'destroy'])->name('superadmin.user.destroy');
 });
+
+Route::get('/dashboard-superadmin', [DashboardSuperAdminController::class, 'index'])
+     ->name('dashboard.superadmin');
