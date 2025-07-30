@@ -74,7 +74,7 @@ class PresensiHarianController extends Controller
             'status_kehadiran' => $status,
         ]);
 
-        return redirect()->route('dashboard.dashboard_karyawan')->with('success', 'Presensi masuk berhasil');
+        return response("<script>alert('Presensi masuk berhasil!'); window.location.href = '".route('dashboard.dashboard_karyawan')."';</script>");
     }
     public function cekPresensiMasuk()
     {
@@ -150,7 +150,7 @@ class PresensiHarianController extends Controller
         $presensi->foto_keluar = $fotoPath;
         $presensi->save();
 
-        return redirect()->route('dashboard.dashboard_karyawan')->with('success', 'Presensi keluar berhasil');
+        return response("<script>alert('Presensi keluar berhasil!'); window.location.href = '".route('dashboard.dashboard_karyawan')."';</script>");
     }
     public function cekPresensiKeluar()
     {

@@ -37,6 +37,6 @@ class PresensiKegiatanController extends Controller
             'waktu_kegiatan' => Carbon::now('Asia/Jakarta')->format('H:i'),
         ]);
 
-        return redirect()->route('dashboard.dashboard_karyawan')->with('success', 'Presensi kegiatan berhasil dikirim.');
+        return response("<script>alert('Presensi kegiatan berhasil!'); window.location.href = '".route('dashboard.dashboard_karyawan')."';</script>");
     }
 }
