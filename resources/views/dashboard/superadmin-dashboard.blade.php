@@ -289,43 +289,60 @@
                     <div class="card-header bg-light">
                         <h6 class="mb-0">Tabel Hari Libur</h6>
                     </div>
+                    
+                    {{-- Tambahkan form di sini --}}
+                    <div class="p-3">
+                        <form action="{{ route('superadmin.hari_libur.store') }}" method="POST" class="row g-2 align-items-end">
+                            @csrf
+                            <div class="col-md-5">
+                                <label for="keterangan" class="form-label">Keterangan</label>
+                                <input type="text" class="form-control" name="keterangan" id="keterangan" required placeholder="Contoh: Hari Raya Idul Fitri">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="tanggal" class="form-label">Tanggal</label>
+                                <input type="date" class="form-control" name="tanggal" id="tanggal" required>
+                            </div>
+                            <div class="col-md-3">
+                                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-plus-lg"></i> Tambah Hari Libur</button>
+                            </div>
+                        </form>
+                    </div>
+                    {{-- Akhir form --}}
                     <div class="card-body p-0">
-                        <table class="table mb-0">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Nama Libur</th>
-                                    <th>Tanggal</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>1</td>
-                                    <td>Tahun Baru</td>
-                                    <td>2025-01-01</td>
-                                    <td>
-                                        <form action="#" method="POST" onsubmit="return confirm('Yakin ingin hapus?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button class="btn btn-sm btn-delete"><i class="bi bi-trash"></i> Hapus</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>Hari Raya</td>
-                                    <td>2025-04-21</td>
-                                    <td>
-                                        <form action="#" method="POST" onsubmit="return confirm('Yakin ingin hapus?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button class="btn btn-sm btn-delete"><i class="bi bi-trash"></i> Hapus</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <div class="table-responsive">
+                            <table class="table table-bordered mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Keterangan</th>
+                                        <th>Tanggal</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($hariLibur as $index => $libur)
+                                    <tr>
+                                        <td>{{ $index + 1 }}</td>
+                                        <td>{{ $libur->keterangan }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($libur->tanggal)->format('d-m-Y') }}</td>
+                                        <td>
+                                            <form action="{{ route('superadmin.hari_libur.destroy', $libur->id_libur) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus hari libur ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button class="btn btn-sm btn-delete"><i class="bi bi-trash"></i> Hapus</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+
+                        @if(session('success'))
+                        <div class="alert alert-success m-3">
+                            {{ session('success') }}
+                        </div>
+                        @endif
                     </div>
                 </div>
                 <!-- Grafik Absensi & Daftar Pengajuan -->
