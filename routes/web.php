@@ -87,10 +87,13 @@ Route::prefix('superadmin')->middleware(['auth'])->group(function () {
 });
 
 // Grup khusus untuk superadmin saja
-Route::middleware(['auth', 'role:superadmin'])->prefix('superadmin')->group(function () {
+Route::middleware(['auth', 'role:superadmin'])->prefix('superadmin,admin')->group(function () {
     Route::get('/user/create', [UserManagementController::class, 'create'])->name('superadmin.user.create');
     Route::post('/user/store', [UserManagementController::class, 'store'])->name('superadmin.user.store');
     Route::get('/user/{user}/edit', [UserManagementController::class, 'edit'])->name('superadmin.user.edit');
     Route::put('/user/{user}', [UserManagementController::class, 'update'])->name('superadmin.user.update');
-    Route::delete('/user/{user}', [UserManagementController::class, 'destroy'])->name('superadmin.user.destroy');
+});
+
+Route::middleware(['auth', 'role:superadmin,admin'])->group(function () {
+    Route::delete('/superadmin/user/{user}', [UserManagementController::class, 'destroy'])->name('superadmin.user.destroy');
 });

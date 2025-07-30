@@ -117,7 +117,11 @@ class UserManagementController extends Controller
         if ($user->id_user === auth()->id()) {
             return back()->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
         }
+        // Otorisasi: Admin hanya boleh menghapus karyawan
+        if (Auth::user()->role === 'admin' && $user->role !== 'karyawan') {
+            return back()->with('error', 'Anda tidak memiliki izin untuk menghapus pengguna ini.');
+        }
         $user->delete();
-        return redirect()->route('superadmin.user.management')->with('success', 'Admin berhasil dihapus.');
+        return redirect()->route('superadmin.user.management')->with('success', 'User ini berhasil dihapus.');
     }
 }
