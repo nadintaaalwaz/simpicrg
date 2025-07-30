@@ -7,6 +7,7 @@ use App\Models\Division;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Auth;
 
 class UserManagementController extends Controller
 {
@@ -15,11 +16,17 @@ class UserManagementController extends Controller
      */
     public function index()
     {
-        // Menghapus with('division') karena sudah tidak digunakan
-        $users = User::where('role', 'admin')->get();
-        return view('dashboard.superadmin-user-management', [
-            'users' => $users
-        ]);
+        $user = Auth::user();
+
+        if ($user->role === 'superadmin') {
+            $users = User::all(); // Superadmin bisa melihat semua user
+        } elseif ($user->role === 'admin') {
+            $users = User::where('role', 'karyawan')->get(); // Admin hanya melihat karyawan
+        } else {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
+        return view('dashboard.superadmin-user-management', compact('users'));
     }
 
     /**

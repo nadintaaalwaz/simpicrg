@@ -325,7 +325,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('superadmin.admin.store') }}" method="POST">
+                    <form action="{{ route('superadmin.user.store') }}" method="POST">
                         @csrf
                         <div class="form-group">
                             <label for="nama">Nama</label>
