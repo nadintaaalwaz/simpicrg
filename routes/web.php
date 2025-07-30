@@ -83,23 +83,20 @@ Route::get('/pengajuan', function () {
 #monitoring superadmin
 Route::get('/superadmin/monitoring', [MonitoringController::class, 'index'])->name('superadmin.monitoring');
 
-#Manajemen User Super Admin
-Route::get('/superadmin/user-management', [UserManagementController::class, 'index'])
-     ->name('superadmin.user.management');
+// Grup untuk semua role yang sudah login
+Route::prefix('superadmin')->middleware(['auth'])->group(function () {
+    // Bisa diakses admin dan superadmin
+    Route::get('/user-management', [UserManagementController::class, 'index'])->name('superadmin.user.management');
+});
 
-// Route untuk menghapus user
-Route::delete('/superadmin/user-management/{user}', [UserManagementController::class, 'destroy'])
-     ->name('superadmin.user.destroy');
+// Grup khusus untuk superadmin saja
+Route::middleware(['auth', 'role:superadmin'])->prefix('superadmin,admin')->group(function () {
+    Route::get('/user/create', [UserManagementController::class, 'create'])->name('superadmin.user.create');
+    Route::post('/user/store', [UserManagementController::class, 'store'])->name('superadmin.user.store');
+    Route::get('/user/{user}/edit', [UserManagementController::class, 'edit'])->name('superadmin.user.edit');
+    Route::put('/user/{user}', [UserManagementController::class, 'update'])->name('superadmin.user.update');
+});
 
-//Form Tambah Admin (Gunakan yang mengarah ke controller)
-Route::get('/tambah-admin', [UserManagementController::class, 'create'])->name('superadmin.tambah.admin');
-// Route untuk menyimpan admin baru juga diperlukan
-Route::post('/tambah-admin', [UserManagementController::class, 'store'])->name('superadmin.admin.store');
-
-// Route untuk memproses update
-Route::put('/superadmin/user/{user}', [UserManagementController::class, 'update'])
-     ->name('superadmin.user.update');
-
-// Route untuk MENAMPILKAN HALAMAN EDIT
-Route::get('/superadmin/user/{user}/edit', [UserManagementController::class, 'edit'])
-     ->name('superadmin.user.edit');
+Route::middleware(['auth', 'role:superadmin,admin'])->group(function () {
+    Route::delete('/superadmin/user/{user}', [UserManagementController::class, 'destroy'])->name('superadmin.user.destroy');
+});

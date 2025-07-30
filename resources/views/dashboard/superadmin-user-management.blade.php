@@ -267,11 +267,14 @@
                 <input type="text" id="searchInput" placeholder="Cari berdasarkan nama atau email...">
             </div>
 
+            @if(Auth::user()->role === 'superadmin')
             <div style="display: flex; justify-content: flex-end; align-items: center; margin-top: 20px; margin-bottom: 10px;">
-                <a href="{{ route('superadmin.tambah.admin') }}" style="background-color: #600000; color: white; padding: 10px 16px; border-radius: 8px; text-decoration: none;">
+                <a href="{{ route('superadmin.user.create') }}" style="background-color: #600000; color: white; padding: 10px 16px; border-radius: 8px; text-decoration: none;">
                     + Tambah Admin
                 </a>
             </div>
+            @endif
+
 
             <div class="table-container">
                 <table>
@@ -292,14 +295,23 @@
                                 <td>********</td>
                                 <td>
                                     <div class="action-buttons">
-                                        {{-- === INI BAGIAN YANG DIPERBAIKI === --}}
-                                        <a href="{{ route('superadmin.user.edit', $user->id_user) }}" class="btn-edit">Edit</a>
-                                        
-                                        <form action="{{ route('superadmin.user.destroy', $user->id_user) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus admin ini?');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn-hapus">Hapus</button>
-                                        </form>
+                                        {{-- Jika superadmin, bisa edit & hapus semua --}}
+                                        @if(Auth::user()->role === 'superadmin')
+                                            <a href="{{ route('superadmin.user.edit', $user->id_user) }}" class="btn-edit">Edit</a>
+                                            <form action="{{ route('superadmin.user.destroy', $user->id_user) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus akun ini?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn-hapus">Hapus</button>
+                                            </form>
+
+                                        {{-- Jika admin, hanya bisa hapus user yang role-nya "karyawan" --}}
+                                        @elseif(Auth::user()->role === 'admin' && $user->role === 'karyawan')
+                                            <form action="{{ route('superadmin.user.destroy', $user->id_user) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus karyawan ini?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn-hapus">Hapus</button>
+                                            </form>
+                                        @endif
                                     </div>
                                 </td>
                             </tr>

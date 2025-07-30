@@ -7,6 +7,7 @@ use App\Models\Division;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Auth;
 
 class UserManagementController extends Controller
 {
@@ -15,11 +16,17 @@ class UserManagementController extends Controller
      */
     public function index()
     {
-        // Menghapus with('division') karena sudah tidak digunakan
-        $users = User::where('role', 'admin')->get();
-        return view('dashboard.superadmin-user-management', [
-            'users' => $users
-        ]);
+        $user = Auth::user();
+
+        if ($user->role === 'superadmin') {
+            $users = User::all(); // Superadmin bisa melihat semua user
+        } elseif ($user->role === 'admin') {
+            $users = User::where('role', 'karyawan')->get(); // Admin hanya melihat karyawan
+        } else {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
+        return view('dashboard.superadmin-user-management', compact('users'));
     }
 
     /**
@@ -110,7 +117,11 @@ class UserManagementController extends Controller
         if ($user->id_user === auth()->id()) {
             return back()->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
         }
+        // Otorisasi: Admin hanya boleh menghapus karyawan
+        if (Auth::user()->role === 'admin' && $user->role !== 'karyawan') {
+            return back()->with('error', 'Anda tidak memiliki izin untuk menghapus pengguna ini.');
+        }
         $user->delete();
-        return redirect()->route('superadmin.user.management')->with('success', 'Admin berhasil dihapus.');
+        return redirect()->route('superadmin.user.management')->with('success', 'User ini berhasil dihapus.');
     }
 }
