@@ -95,6 +95,12 @@
             background-color: #8b2c2a;
         }
 
+        .logout-form i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
         .main-content {
             margin-left: 250px;
             flex: 1;
