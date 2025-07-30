@@ -27,7 +27,9 @@ class DashboardSuperAdminController extends Controller
         $totalKaryawan = User::where('role', 'karyawan')->count();
         $hariLibur = HariLibur::orderBy('tanggal', 'asc')->get();
 
-        return view('dashboard.superadmin-dashboard', compact('totalKaryawan', 'hariLibur', 'totalPresensiHariIni'));
+        $totalHariLibur = $hariLibur->count();
+
+        return view('dashboard.superadmin-dashboard', compact('totalKaryawan', 'hariLibur', 'totalPresensiHariIni', 'totalHariLibur'));
     }
 
     /**
