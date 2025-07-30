@@ -273,7 +273,7 @@
                         <div class="summary-box">
                             <i class="bi bi-calendar-check-fill"></i>
                             <h5>Total Presensi</h5>
-                            <p>--</p>
+                            <p>{{ $totalPresensiHariIni }}</p>
                         </div>
                     </div>
                     <div class="col-md-4">
