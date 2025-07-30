@@ -270,11 +270,7 @@
         </div>
         
         <div class="main-content">
-            @if(session('success'))
-                <script>
-                    alert("{{ session('success') }}");
-                </script>
-            @endif
+            
 
             <h1>DASHBOARD KARYAWAN</h1>
             <!-- Logo untuk desktop -->

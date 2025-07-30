@@ -88,7 +88,7 @@ class PresensiHarianController extends Controller
         if ($sudahPresensi) {
             return redirect()->route('presensi.index')->with('success', 'Anda sudah melakukan presensi masuk hari ini');
         } else {
-            return redirect()->route('presensi.index')->with('success', 'Anda belum melakukan presensi masuk hari ini');
+            return redirect()->route('presensi.masuk')->with('success', 'Silakan lakukan presensi masuk sekarang');
         }
     }
 

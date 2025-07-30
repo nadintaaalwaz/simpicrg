@@ -275,6 +275,19 @@
 
             <div class="form-container">
                 <h3>Form Presensi Masuk</h3>
+                {{-- Notifikasi Success --}}
+                @if (session('success'))
+                    <div style="margin: 20px; padding: 15px; background-color: #d4edda; color: #155724; border-radius: 5px; border: 1px solid #c3e6cb;">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                {{-- Notifikasi Error --}}
+                @if (session('error'))
+                    <div style="margin: 20px; padding: 15px; background-color: #f8d7da; color: #721c24; border-radius: 5px; border: 1px solid #f5c6cb;">
+                        {{ session('error') }}
+                    </div>
+                @endif
                 
                 <div style="margin-bottom: 20px;">
                     <label>Ambil Foto Presensi</label>
