@@ -174,7 +174,8 @@
         }
 
         .profile-card h2 {
-            margin-bottom: 25px;
+            margin-top: 0px;
+            margin-bottom: 10px;
         }
 
         .profile-card form {
@@ -234,8 +235,8 @@
         /* === AKHIR PERUBAHAN CSS === */
 
         .profile-card button {
-            width: 80%;
-            padding: 10px;
+            width: auto;
+            padding: 8px 40px;
             background-color: white;
             color: #6A1B1A;
             font-weight: bold;
