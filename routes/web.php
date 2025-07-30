@@ -11,6 +11,7 @@ use App\Http\Controllers\PresensiKegiatanController;
 use App\Http\Controllers\RiwayatController;
 use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\UserManagementController;
+use App\Http\Controllers\HariLiburController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -68,9 +69,11 @@ Route::get('/pengajuan-karyawan', function () {
 
 
 #Dashboard Super Admin
-Route::get('/dashboard-superadmin', function () {
-    return view('dashboard.superadmin-dashboard');
-})->name('dashboard.superadmin');
+Route::get('/dashboard-superadmin', [DashboardSuperAdminController::class, 'index'])->name('dashboard.superadmin');
+Route::delete('/dashboard/superadmin/hari-libur/{id}', [DashboardSuperAdminController::class, 'destroy'])->name('superadmin.hari_libur.destroy');
+Route::post('/superadmin/hari-libur', [HariLiburController::class, 'store'])->name('superadmin.hari_libur.store');
+
+
 
 #Pengajuan SuperAdmin
 Route::get('/pengajuan', function () {
