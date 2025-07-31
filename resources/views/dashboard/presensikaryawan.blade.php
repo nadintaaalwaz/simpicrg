@@ -294,21 +294,21 @@
             </div>
 
             <div class="cards">
-                <a href="{{ route('presensi.cekMasuk') }}" style="text-decoration: none;">
+                <a href="{{ route('presensi.cekMasuk') }}" class="presensi-link" data-label="Presensi Masuk" style="text-decoration: none;">
                     <div class="card">
                         <div class="label">Presensi Masuk</div>
                         <i class="fas fa-sign-in-alt"></i>
                     </div>
                 </a>
 
-                <a href="{{ route('presensi.kegiatan') }}" style="text-decoration: none;">
+                <a href="{{ route('presensi.kegiatan') }}" class="presensi-link" data-label="Presensi Kegiatan" style="text-decoration: none;">
                     <div class="card">
                         <div class="label">Presensi Kegiatan</div>
                         <i class="fas fa-clipboard-list"></i>
                     </div>
                 </a>
 
-                <a href="{{ route('presensi.cekKeluar') }}" style="text-decoration: none;">
+                <a href="{{ route('presensi.cekKeluar') }}" class="presensi-link" data-label="Presensi Keluar" style="text-decoration: none;">
                     <div class="card">
                         <div class="label">Presensi Keluar</div>
                         <i class="fas fa-sign-out-alt"></i>
@@ -322,6 +322,19 @@
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
             document.querySelector('.overlay').classList.toggle('active');
+        }
+    </script>
+    <script>
+        const isLibur = @json($isLibur);
+        const namaLibur = @json($namaLibur);
+
+        if (isLibur) {
+            document.querySelectorAll('.presensi-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert(`Hari ini libur: ${namaLibur}. Presensi dinonaktifkan.`);
+                });
+            });
         }
     </script>
 </body>
