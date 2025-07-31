@@ -15,7 +15,6 @@
             padding: 0;
             font-family: Arial, sans-serif;
             background-color: #f2f2f2;
-            overflow-x: hidden;
         }
 
         .container {
@@ -161,8 +160,11 @@
             padding: 20px;
             border-radius: 12px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            max-height: 400px; /* Set a max height for scrolling */
-            overflow-y: auto; /* Enable vertical scrolling */
+        }
+        
+        .table-responsive-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch; 
         }
         
         .table-actions {
@@ -177,9 +179,9 @@
             padding: 10px;
             border: 1px solid #ccc;
             border-radius: 8px;
-            width: 100%; /* Full width */
+            width: 100%;
             font-size: 14px;
-            margin-top: 5px; /* Add some margin for better spacing */
+            margin-top: 5px;
         }
 
         .table-actions button {
@@ -197,16 +199,16 @@
             border: none;
             border-radius: 8px;
             cursor: pointer;
-            color: #f3f1f1; /* Default font color */
-            background-color: #600000; /* Default background color */
+            color: #f3f1f1;
+            background-color: #600000;
             transition: background-color 0.3s, color 0.3s;
         }
         .tab-buttons {
-            margin-bottom: 10px; /* Tambahkan jarak bawah */
+            margin-bottom: 10px;
         }
         .tab-buttons button.active {
-            background-color: #8b2c2a; /* Active background color */
-            color: #f3f1f1; /* Active font color */
+            background-color: #8b2c2a;
+            color: #f3f1f1;
         }
 
         .table-container p {
@@ -217,12 +219,14 @@
         table {
             width: 100%;
             border-collapse: collapse;
+            min-width: 800px;
         }
 
         th, td {
             border: 1px solid #ddd;
             padding: 12px;
             text-align: center;
+            white-space: nowrap;
         }
 
         th {
@@ -298,54 +302,54 @@
                 <!-- Tabel Presensi Harian -->
                 <div id="harian" class="tab-content">
                     <p>Menampilkan Seluruh Riwayat Presensi Harian</p>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Nama</th>
-                                <th>Divisi</th>
-                                <th>Tanggal</th>
-                                <th>Jam Masuk</th>
-                                <th>Jam Keluar</th>
-                                <th>Foto Masuk</th>
-                                <th>Foto Keluar</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse ($presensiHarian as $harian)
-                            <tr>
-                                <td>{{ $harian->user->nama }}</td>
-                                <td>{{ $harian->user->division->name ?? '-' }}</td>
-                                <td>{{ \Carbon\Carbon::parse($harian->tanggal)->format('d-m-Y') }}</td>
-                                {{-- PERUBAHAN DI SINI --}}
-                                <td>{{ \Carbon\Carbon::parse($harian->jam_masuk)->format('H:i') }}</td>
-                                <td>{{ $harian->jam_keluar ? \Carbon\Carbon::parse($harian->jam_keluar)->format('H:i') : '-' }}</td>
-                                {{-- AKHIR PERUBAHAN --}}
-                                <td>
-                                    @if ($harian->foto_masuk)
-                                        <img src="{{ asset('storage/' . $harian->foto_masuk) }}" alt="Foto Masuk" width="50">
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-                                <td>
-                                    @if ($harian->foto_keluar)
-                                        <img src="{{ asset('storage/' . $harian->foto_keluar) }}" alt="Foto Keluar" width="50">
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-                            </tr>
-                            @empty
-                            <tr><td colspan="7">Tidak ada data</td></tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                    <div class="table-responsive-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Divisi</th>
+                                    <th>Tanggal</th>
+                                    <th>Jam Masuk</th>
+                                    <th>Jam Keluar</th>
+                                    <th>Foto Masuk</th>
+                                    <th>Foto Keluar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($presensiHarian as $harian)
+                                <tr>
+                                    <td>{{ $harian->user->nama }}</td>
+                                    <td>{{ $harian->user->division->name ?? '-' }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($harian->tanggal)->format('d-m-Y') }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($harian->jam_masuk)->format('H:i') }}</td>
+                                    <td>{{ $harian->jam_keluar ? \Carbon\Carbon::parse($harian->jam_keluar)->format('H:i') : '-' }}</td>
+                                    <td>
+                                        @if ($harian->foto_masuk)
+                                            <img src="{{ asset('storage/' . $harian->foto_masuk) }}" alt="Foto Masuk" width="50">
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                    <td>
+                                        @if ($harian->foto_keluar)
+                                            <img src="{{ asset('storage/' . $harian->foto_keluar) }}" alt="Foto Keluar" width="50">
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                </tr>
+                                @empty
+                                <tr><td colspan="7">Tidak ada data</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
                 <!-- Tabel Presensi Kegiatan -->
                 <div id="kegiatan" class="tab-content" style="display: none;">
                     <p>Menampilkan Seluruh Riwayat Presensi Kegiatan</p>
-                    <div style="max-height: 400px; overflow-y: auto;">
+                    <div class="table-responsive-wrapper">
                         <table>
                             <thead>
                                 <tr>
@@ -427,8 +431,7 @@
                 }
             });
         }
-        
-        // Set initial active state for buttons on page load
+
         document.addEventListener('DOMContentLoaded', function() {
             showTab('harian'); 
         });
