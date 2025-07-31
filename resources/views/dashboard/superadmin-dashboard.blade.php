@@ -289,8 +289,7 @@
                     <div class="card-header bg-light">
                         <h6 class="mb-0">Tabel Hari Libur</h6>
                     </div>
-                    
-                    {{-- Tambahkan form di sini --}}
+
                     <div class="p-3">
                         <form action="{{ route('superadmin.hari_libur.store') }}" method="POST" class="row g-2 align-items-end">
                             @csrf
@@ -307,7 +306,7 @@
                             </div>
                         </form>
                     </div>
-                    {{-- Akhir form --}}
+                    
                     <div class="card-body p-0">
                         <div class="table-responsive">
                             <table class="table table-bordered mb-0">
@@ -345,36 +344,47 @@
                         @endif
                     </div>
                 </div>
-                <!-- Grafik Absensi & Daftar Pengajuan -->
+                
 <div class="row mt-4">
-    <!-- Grafik Bulat Absensi -->
     <div class="col-md-6 mb-4">
         <div class="card">
             <div class="card-header bg-light d-flex justify-content-between align-items-center">
-                <h6 class="mb-0">Rekap Absensi Hari Ini</h6>
-                <select class="form-select w-auto" style="width: auto;" id="filterPeriode" onchange="updateChartData()">
-                    <option value="minggu">Minggu Ini</option>
-                    <option value="bulan">Bulan Ini</option>
-                    <option value="tahun">Tahun Ini</option>
+                <h6 class="mb-0">Rekap Absensi</h6>
+                
+                <!-- ==================== PERUBAHAN 1: DROPDOWN FILTER ==================== -->
+                <select class="form-select w-auto" style="width: auto;" id="filterPeriode" 
+                        onchange="window.location.href = '{{ route('dashboard.superadmin') }}?periode=' + this.value;">
+                    <option value="hari" {{ $periode == 'hari' ? 'selected' : '' }}>Hari Ini</option>
+                    <option value="minggu" {{ $periode == 'minggu' ? 'selected' : '' }}>Minggu Ini</option>
+                    <option value="bulan" {{ $periode == 'bulan' ? 'selected' : '' }}>Bulan Ini</option>
+                    <option value="tahun" {{ $periode == 'tahun' ? 'selected' : '' }}>Tahun Ini</option>
                 </select>
+                <!-- ==================== AKHIR PERUBAHAN 1 ==================== -->
+
             </div>
             <div class="card-body d-flex flex-column align-items-center">
                 <canvas id="absensiChart" class="custom-chart-size"></canvas>
                 <div class="mt-3 w-100">
                     <ul class="list-group list-group-flush text-start">
-                        <li class="list-group-item d-flex justify-content-between"><span>Hadir</span><span>0 Pegawai</span></li>
-                        <li class="list-group-item d-flex justify-content-between"><span>Belum Absen</span><span>112 Pegawai</span></li>
-                        <li class="list-group-item d-flex justify-content-between"><span>Cuti</span><span>0 Pegawai</span></li>
-                        <li class="list-group-item d-flex justify-content-between"><span>Izin</span><span>0 Pegawai</span></li>
-                        <li class="list-group-item d-flex justify-content-between"><span>Sakit</span><span>0 Pegawai</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Hadir</span><span>{{ $chartData['hadir'] }} Pegawai</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Terlambat</span><span>{{ $chartData['terlambat'] }} Pegawai</span></li>
+                        
+                        <!-- Hanya tampilkan 'Belum Absen' jika periode adalah 'hari' -->
+                        @if($periode == 'hari')
+                        <li class="list-group-item d-flex justify-content-between"><span>Belum Absen</span><span>{{ $chartData['belum_absen'] }} Pegawai</span></li>
+                        @endif
+
+                        <li class="list-group-item d-flex justify-content-between"><span>Cuti</span><span>{{ $chartData['cuti'] }} Pegawai</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Izin</span><span>{{ $chartData['izin'] }} Pegawai</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Sakit</span><span>{{ $chartData['sakit'] }} Pegawai</span></li>
                     </ul>
                 </div>
             </div>
         </div>
     </div>
-                    <!-- Daftar Pengajuan Izin/Cuti/Sakit -->
+                    
                     <div class="col-md-6 mb-4">
-                        <div class="card h-100" style="min-height: 480px;"> <!-- ✅ Tambah h-100 dan min-height -->
+                        <div class="card h-100" style="min-height: 480px;"> 
                             <div class="card-header bg-light">
                                 <h6 class="mb-2">Daftar Pengajuan</h6>
                                 <div class="row">
@@ -439,16 +449,24 @@
         const absensiChart = new Chart(ctx, {
             type: 'doughnut',
             data: {
-                labels: ['Hadir', 'Belum Absen', 'Cuti', 'Izin', 'Sakit'],
+                labels: ['Hadir', 'Terlambat', 'Belum Absen', 'Cuti', 'Izin', 'Sakit'],
                 datasets: [{
                     label: 'Jumlah',
-                    data: [0, 112, 0, 0, 0],
+                    data: [
+                        {{ $chartData['hadir'] ?? 0 }}, 
+                        {{ $chartData['terlambat'] ?? 0 }}, 
+                        {{ $chartData['belum_absen'] ?? 0 }}, 
+                        {{ $chartData['cuti'] ?? 0 }}, 
+                        {{ $chartData['izin'] ?? 0 }}, 
+                        {{ $chartData['sakit'] ?? 0 }}
+                    ],
                     backgroundColor: [
-                        '#4caf50',
-                        '#f44336',
-                        '#2196f3',
-                        '#ff9800',
-                        '#9c27b0'
+                        '#4caf50',   // Hadir
+                        '#ffc107',   // Terlambat
+                        '#f44336',   // Belum Absen
+                        '#2196f3',   // Cuti
+                        '#ff9800',   // Izin
+                        '#9c27b0'    // Sakit
                     ],
                     borderWidth: 1
                 }]
@@ -471,16 +489,6 @@
             }
         });
 
-        function updateChartData() {
-            const periode = document.getElementById('filterPeriode').value;
-            if (periode === 'minggu') {
-                absensiChart.data.datasets[0].data = [5, 105, 1, 1, 0];
-            } else if (periode === 'bulan') {
-                absensiChart.data.datasets[0].data = [40, 60, 5, 5, 2];
-            } else {
-                absensiChart.data.datasets[0].data = [400, 50, 10, 15, 5];
-            }
-            absensiChart.update();
-        }
+        // Fungsi updateChartData() sudah tidak diperlukan lagi dan dihapus.
     </script>
 </html>
