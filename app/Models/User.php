@@ -47,6 +47,6 @@ class User extends Authenticatable
 
     public function division()
     {
-        return $this->belongsTo(Division::class, 'divisi_id');
+        return $this->belongsTo(Division::class, 'divisi_id', 'id_divisi');
     }
 }

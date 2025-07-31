@@ -12,6 +12,7 @@ use App\Http\Controllers\RiwayatController;
 use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\UserManagementController;
 use App\Http\Controllers\HariLiburController;
+use App\Http\Controllers\PengajuanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -63,9 +64,10 @@ Route::get('/profile', [DashboardKaryawanController::class, 'profile'])->name('p
 Route::put('/profile/update', [DashboardKaryawanController::class, 'updateProfile'])->name('profile.update');
 
 #Halaman Form Pengajuan
-Route::get('/pengajuan-karyawan', function () {
-    return view('dashboard.pengajuan-karyawan');
-})->name('pengajuan-karyawan');
+Route::middleware(['auth', 'role:karyawan'])->group(function () {
+    Route::get('/pengajuan-karyawan', [PengajuanController::class, 'index'])->name('pengajuan-karyawan');
+    Route::post('/pengajuan-karyawan/store', [PengajuanController::class, 'store'])->name('pengajuan.store');
+});
 
 
 #Dashboard Super Admin

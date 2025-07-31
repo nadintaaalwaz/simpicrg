@@ -315,26 +315,33 @@
             <div class="form-wrapper">
                 <div class="form-box">
                     <h2>Form Pengajuan</h2>
-                    <form enctype="multipart/form-data">
-                        <input type="text" placeholder="Masukkan Nama Lengkap" required>
-                        <input type="text" placeholder="Masukkan Divisi" required>
+                    @if(session('success'))
+                        <div style="color: green; text-align: center; margin-bottom: 10px;">
+                            {{ session('success') }}
+                        </div>
+                    @endif
+                    <form id="formPengajuan" method="POST" action="{{ route('pengajuan.store') }}" enctype="multipart/form-data">
+                    @csrf
 
-                        <select id="keterangan" onchange="toggleTanggal()" required>
+                        <input type="text" value="{{ Auth::user()->nama }}" readonly>
+                        <input type="text" value="{{ Auth::user()->division?->name ?? 'Belum dipilih' }}" readonly>
+                        <select name="keterangan" id="keterangan" onchange="toggleTanggal()" required>
                             <option value="">-- Pilih Keterangan --</option>
-                            <option value="Cuti">Cuti</option>
-                            <option value="Izin">Izin</option>
-                            <option value="Sakit">Sakit</option>
+                            <option value="Cuti" {{ old('keterangan') == 'Cuti' ? 'selected' : '' }}>Cuti</option>
+                            <option value="Izin" {{ old('keterangan') == 'Izin' ? 'selected' : '' }}>Izin</option>
+                            <option value="Sakit" {{ old('keterangan') == 'Sakit' ? 'selected' : '' }}>Sakit</option>
                         </select>
 
                         <div id="tanggal-container" style="display: none; flex-direction: column; gap: 10px;">
                             <div class="date-inputs-container">
                                 <div>
                                     <label for="tanggal_mulai">Tanggal Mulai</label>
-                                    <input type="date" id="tanggal_mulai" required>
+                                    <input type="date" name="tanggal_mulai" value="{{ old('tanggal_mulai') }}" required>
                                 </div>
                                 <div>
                                     <label for="tanggal_selesai">Tanggal Selesai</label>
-                                    <input type="date" id="tanggal_selesai" required>
+                                    <input type="date" name="tanggal_selesai" value="{{ old('tanggal_selesai') }}" required>
+
                                 </div>
                             </div>
                         </div>
@@ -347,14 +354,14 @@
                                 </label>
                                 <span id="file-name" style="color: #fff;">Tidak ada file dipilih</span>
                             </div>
-                            <input id="fileUpload" type="file" accept=".pdf, .jpg, .jpeg, .png" style="display: none;" onchange="showFileName()">
+                            <input id="fileUpload" name="bukti" type="file" accept=".pdf, .jpg, .jpeg, .png" style="display: none;" onchange="showFileName()">
                         </div>
 
-                        <textarea placeholder="Keterangan tambahan (Detail alasan, kontak, dll)" rows="3" style="resize: vertical;"></textarea>
+                        <textarea name="keterangan_tambahan" placeholder="Keterangan tambahan (Detail alasan, kontak, dll)" rows="3" style="resize: vertical;">{{ old('keterangan_tambahan') }}</textarea>
 
                         <div style="display: flex; gap: 10px;">
-                            <button type="submit">Ajukan</button>
-                            <button type="reset" style="background-color: #ccc; color: black;">Batalkan</button>
+                            <button type="submit" class="btn btn-primary" onclick="return confirmSubmit(event)">Ajukan</button>
+                            <button type="reset" class="btn btn-secondary">Batalkan</button>
                         </div>
                     </form>
                 </div>
@@ -375,15 +382,23 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>2025-07-20</td>
-                            <td>2025-07-22</td>
-                            <td>Cuti</td>
-                            <td>Menunggu</td>
-                            <td><a href="#" target="_blank">Lihat</a></td>
-                        </tr>
-                    </tbody>
+                        @foreach($pengajuans as $pengajuan)
+                            <tr>
+                                <td>{{ $pengajuan->id_pengajuan }}</td>
+                                <td>{{ $pengajuan->tanggal_mulai }}</td>
+                                <td>{{ $pengajuan->tanggal_selesai }}</td>
+                                <td>{{ $pengajuan->keterangan }}</td>
+                                <td>{{ $pengajuan->status }}</td>
+                                <td>
+                                    @if($pengajuan->bukti)
+                                        <a href="{{ asset('storage/' . $pengajuan->bukti) }}" target="_blank">Lihat</a>
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
                 </table>
             </div>
         </div>
@@ -405,6 +420,16 @@
                 fileNameSpan.textContent = fileInput.files[0].name;
             } else {
                 fileNameSpan.textContent = "Tidak ada file dipilih";
+            }
+        }
+        function confirmSubmit(event) {
+            event.preventDefault();
+
+            if (confirm("Ajukan pengajuan ini?")) {
+                document.getElementById('formPengajuan').submit();
+            } else {
+                // Tetap di form, isian tidak hilang
+                return false;
             }
         }
         function toggleSidebar() {
