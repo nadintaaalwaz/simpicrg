@@ -15,7 +15,7 @@
             padding: 0;
             font-family: Arial, sans-serif;
             background-color: #f2f2f2;
-            overflow-x: hidden;
+            /* Dihapus: overflow-x: hidden; agar scroll bisa berfungsi */
         }
 
         .container {
@@ -184,12 +184,14 @@
 
         .form-box input,
         .form-box select,
-        .form-box button {
+        .form-box button,
+        .form-box textarea {
             padding: 10px;
             border-radius: 20px;
             border: none;
             font-size: 16px;
             outline: none;
+            font-family: Arial, sans-serif;
         }
 
         .form-box button {
@@ -198,12 +200,41 @@
             font-weight: bold;
             cursor: pointer;
         }
-
-        .form-box .note {
-            font-size: 12px;
-            color: #fff;
-            margin-top: -10px;
+        
+        .date-inputs-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
         }
+        
+        .date-inputs-container > div { flex: 1; }
+        .date-inputs-container label { font-weight: bold; display: block; margin-bottom: 5px; }
+        .date-inputs-container input { width: 100%; }
+        
+        .file-upload-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .file-upload-container > label { font-weight: bold; width: 150px; flex-shrink: 0; }
+        .file-upload-button-wrapper { flex: 1; display: flex; align-items: center; gap: 10px; }
+        
+        .custom-file-upload {
+            background-color: #FFD700;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+        
+        .custom-file-upload i { margin-right: 8px; }
 
         .note-bawah {
             margin-top: 10px;
@@ -214,56 +245,38 @@
         }
 
         .table-container {
-            display: flex;
-            justify-content: center;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         table {
             width: 100%;
-            max-width: 800px;
+            min-width: 700px;
             border-collapse: collapse;
             margin-top: 20px;
         }
 
-        table, th, td {
-            border: 1px solid #ccc;
-        }
+        table, th, td { border: 1px solid #ccc; }
+        th, td { padding: 10px; text-align: left; white-space: nowrap; }
+        select { appearance: none; -webkit-appearance: none; -moz-appearance: none; background-image: none; }
 
-        th, td {
-            padding: 10px;
-            text-align: left;
-        }
-        select {
-            appearance: none;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            background-image: none;
-        }
         @media (max-width: 768px) {
-            .mobile-navbar {
-                display: flex;
-            }
-
-            .sidebar {
-                left: -250px;
-            }
-
-            .sidebar.active {
-                left: 0;
-            }
+            .mobile-navbar { display: flex; }
+            .sidebar { left: -250px; }
+            .sidebar.active { left: 0; }
 
             .main-content {
                 margin-left: 0;
                 padding: 20px;
                 padding-top: 80px;
+                /* === PERUBAHAN CSS: Mengizinkan scroll di area konten === */
+                overflow-x: auto;
             }
 
             .form-box {
                 padding: 20px;
-            }
-
-            .table-container table {
-                width: 100%;
+                /* Memberi lebar minimum agar layout tidak rusak dan memicu scroll */
+                min-width: 500px;
             }
         }
     </style>
@@ -272,9 +285,7 @@
     <div class="mobile-navbar">
         <div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
     </div>
-
     <div class="overlay" onclick="toggleSidebar()"></div>
-
     <div class="container">
         <!-- Sidebar -->
         <div class="sidebar" id="sidebar">
@@ -316,41 +327,30 @@
                         </select>
 
                         <div id="tanggal-container" style="display: none; flex-direction: column; gap: 10px;">
-                            <div style="display: flex; justify-content: space-between; gap: 10px;">
-                                <div style="flex: 1;">
-                                    <label for="tanggal_mulai" style="font-weight: bold;">Tanggal Mulai</label>
-                                    <input type="date" id="tanggal_mulai" required style="width: 100%;">
+                            <div class="date-inputs-container">
+                                <div>
+                                    <label for="tanggal_mulai">Tanggal Mulai</label>
+                                    <input type="date" id="tanggal_mulai" required>
                                 </div>
-                                <div style="flex: 1;">
-                                    <label for="tanggal_selesai" style="font-weight: bold;">Tanggal Selesai</label>
-                                    <input type="date" id="tanggal_selesai" required style="width: 100%;">
+                                <div>
+                                    <label for="tanggal_selesai">Tanggal Selesai</label>
+                                    <input type="date" id="tanggal_selesai" required>
                                 </div>
                             </div>
                         </div>
 
-                        <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
-                            <label style="font-weight: bold; width: 150px;">Unggah Lampiran (PDF/JPG/PNG)</label>
-                            <div style="flex: 1; display: flex; align-items: center; gap: 10px;">
-                                <label for="fileUpload" style="
-                                    background-color: #FFD700;
-                                    color: #333;
-                                    padding: 10px 50px;
-                                    border-radius: 8px;
-                                    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-                                    cursor: pointer;
-                                    font-weight: bold;
-                                    display: inline-flex;
-                                    align-items: center;
-                                    white-space: nowrap;
-                                ">
-                                    <i class="fas fa-upload" style="margin-right: 8px;"></i> Pilih File
+                        <div class="file-upload-container">
+                            <label>Unggah Lampiran (PDF/JPG/PNG)</label>
+                            <div class="file-upload-button-wrapper">
+                                <label for="fileUpload" class="custom-file-upload">
+                                    <i class="fas fa-upload"></i> Pilih File
                                 </label>
                                 <span id="file-name" style="color: #fff;">Tidak ada file dipilih</span>
                             </div>
                             <input id="fileUpload" type="file" accept=".pdf, .jpg, .jpeg, .png" style="display: none;" onchange="showFileName()">
                         </div>
 
-                        <textarea placeholder="Keterangan tambahan (Detail alasan, kontak, dll)" rows="3" style="resize: vertical; padding: 15px; border-radius: 20px; font-size: 16px;"></textarea>
+                        <textarea placeholder="Keterangan tambahan (Detail alasan, kontak, dll)" rows="3" style="resize: vertical;"></textarea>
 
                         <div style="display: flex; gap: 10px;">
                             <button type="submit">Ajukan</button>
@@ -375,7 +375,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- Contoh baris data, nanti di-loop dari backend -->
                         <tr>
                             <td>1</td>
                             <td>2025-07-20</td>
@@ -399,8 +398,6 @@
                 tanggalContainer.style.display = 'none';
             }
         }
-    </script>
-    <script>
         function showFileName() {
             const fileInput = document.getElementById('fileUpload');
             const fileNameSpan = document.getElementById('file-name');
@@ -410,8 +407,6 @@
                 fileNameSpan.textContent = "Tidak ada file dipilih";
             }
         }
-    </script>
-    <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
             document.querySelector('.overlay').classList.toggle('active');
