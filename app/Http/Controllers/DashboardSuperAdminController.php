@@ -2,24 +2,66 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use Illuminate\Http\Request; // 1. Tambahkan Request
 use App\Models\User;
 use App\Models\HariLibur;
 use App\Models\PresensiHarian;
-// Model PresensiKegiatan tidak perlu digunakan lagi di sini
 use Illuminate\Support\Carbon;
 
 class DashboardSuperAdminController extends Controller
 {
-    public function index()
+    public function index(Request $request) // 2. Terima Request
     {
-        $tanggalHariIni = Carbon::now('Asia/Jakarta')->toDateString();
+        $periode = $request->query('periode', 'hari');
+        $now = Carbon::now('Asia/Jakarta');
+        switch ($periode) {
 
-        $totalPresensiHariIni = PresensiHarian::where('tanggal', $tanggalHariIni)
+            case 'minggu':
+                $startDate = $now->startOfWeek()->toDateString();
+                $endDate = $now->endOfWeek()->toDateString();
+                break;
+            case 'bulan':
+                $startDate = $now->startOfMonth()->toDateString();
+                $endDate = $now->endOfMonth()->toDateString();
+                break;
+            case 'tahun':
+                $startDate = $now->startOfYear()->toDateString();
+                $endDate = $now->endOfYear()->toDateString();
+                break;
+            default:
+                $startDate = $endDate = $now->toDateString();
+                break;
+        }
+
+        $totalKaryawan = User::where('role', 'karyawan')->count();
+        
+        $hadirTepatWaktu = PresensiHarian::whereBetween('tanggal', [$startDate, $endDate])
+                                         ->where('status_kehadiran', 'Hadir')
+                                         ->count();
+        
+        $terlambat = PresensiHarian::whereBetween('tanggal', [$startDate, $endDate])
+                                   ->where('status_kehadiran', 'Terlambat')
+                                   ->count();
+        
+        if ($periode === 'hari') {
+            $totalSudahPresensi = $hadirTepatWaktu + $terlambat;
+            $belumAbsen = $totalKaryawan - $totalSudahPresensi;
+        } else {
+            $belumAbsen = 0; 
+        }
+
+        $chartData = [
+            'hadir' => $hadirTepatWaktu,
+            'terlambat' => $terlambat,
+            'belum_absen' => $belumAbsen < 0 ? 0 : $belumAbsen, 
+            'cuti' => 0, 
+            'izin' => 0, 
+            'sakit' => 0, 
+        ];
+
+        $totalPresensiHariIni = PresensiHarian::where('tanggal', Carbon::today()->toDateString())
                                               ->whereNotNull('jam_keluar') 
                                               ->count();
-        
-        $totalKaryawan = User::where('role', 'karyawan')->count();
         $hariLibur = HariLibur::orderBy('tanggal', 'asc')->get();
         $totalHariLibur = $hariLibur->count();
 
@@ -27,7 +69,9 @@ class DashboardSuperAdminController extends Controller
             'totalKaryawan', 
             'hariLibur', 
             'totalPresensiHariIni',
-            'totalHariLibur'
+            'totalHariLibur',
+            'chartData',
+            'periode' // 6. Kirim variabel periode ke view
         ));
     }
 

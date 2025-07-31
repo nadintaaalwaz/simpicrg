@@ -186,7 +186,7 @@
         .form-box select,
         .form-box button {
             padding: 10px;
-            border-radius: 8px;
+            border-radius: 20px;
             border: none;
             font-size: 16px;
             outline: none;
@@ -233,7 +233,12 @@
             padding: 10px;
             text-align: left;
         }
-
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: none;
+        }
         @media (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
@@ -299,53 +304,113 @@
             <div class="form-wrapper">
                 <div class="form-box">
                     <h2>Form Pengajuan</h2>
-                    <form>
-                        <input type="text" placeholder="Nama Lengkap">
-                        <input type="text" placeholder="Divisi">
-                        <select>
-                            <option value="">Keterangan</option>
-                            <option value="Izin">Izin</option>
+                    <form enctype="multipart/form-data">
+                        <input type="text" placeholder="Masukkan Nama Lengkap" required>
+                        <input type="text" placeholder="Masukkan Divisi" required>
+
+                        <select id="keterangan" onchange="toggleTanggal()" required>
+                            <option value="">-- Pilih Keterangan --</option>
                             <option value="Cuti">Cuti</option>
+                            <option value="Izin">Izin</option>
                             <option value="Sakit">Sakit</option>
                         </select>
-                        <input type="date" placeholder="Tanggal Mulai">
-                        <label class="note"><span class="text-yellow-400 text-base font-bold">File input (JPEG/PNG/PDF), wajib hanya jika sakit, opsional jika lain</span></label>
-                        <input type="file">
-                        <button type="submit">Ajukan</button>
+
+                        <div id="tanggal-container" style="display: none; flex-direction: column; gap: 10px;">
+                            <div style="display: flex; justify-content: space-between; gap: 10px;">
+                                <div style="flex: 1;">
+                                    <label for="tanggal_mulai" style="font-weight: bold;">Tanggal Mulai</label>
+                                    <input type="date" id="tanggal_mulai" required style="width: 100%;">
+                                </div>
+                                <div style="flex: 1;">
+                                    <label for="tanggal_selesai" style="font-weight: bold;">Tanggal Selesai</label>
+                                    <input type="date" id="tanggal_selesai" required style="width: 100%;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                            <label style="font-weight: bold; width: 150px;">Unggah Lampiran (PDF/JPG/PNG)</label>
+                            <div style="flex: 1; display: flex; align-items: center; gap: 10px;">
+                                <label for="fileUpload" style="
+                                    background-color: #FFD700;
+                                    color: #333;
+                                    padding: 10px 50px;
+                                    border-radius: 8px;
+                                    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+                                    cursor: pointer;
+                                    font-weight: bold;
+                                    display: inline-flex;
+                                    align-items: center;
+                                    white-space: nowrap;
+                                ">
+                                    <i class="fas fa-upload" style="margin-right: 8px;"></i> Pilih File
+                                </label>
+                                <span id="file-name" style="color: #fff;">Tidak ada file dipilih</span>
+                            </div>
+                            <input id="fileUpload" type="file" accept=".pdf, .jpg, .jpeg, .png" style="display: none;" onchange="showFileName()">
+                        </div>
+
+                        <textarea placeholder="Keterangan tambahan (Detail alasan, kontak, dll)" rows="3" style="resize: vertical; padding: 15px; border-radius: 20px; font-size: 16px;"></textarea>
+
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit">Ajukan</button>
+                            <button type="reset" style="background-color: #ccc; color: black;">Batalkan</button>
+                        </div>
                     </form>
                 </div>
             </div>
-
             <div class="note-bawah">
                 Isi form diatas dengan lengkap dan dengan bukti yang akurat
             </div>
-
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
-                            <th>No</th>
-                            <th>Tanggal</th>
+                            <th>ID</th>
+                            <th>Tanggal Mulai</th>
+                            <th>Tanggal Selesai</th>
                             <th>Keterangan</th>
                             <th>Status</th>
                             <th>Bukti</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- Data bisa di-loop dari backend -->
+                        <!-- Contoh baris data, nanti di-loop dari backend -->
                         <tr>
                             <td>1</td>
-                            <td>2025-07-21</td>
-                            <td>Sakit</td>
-                            <td>Disetujui</td>
-                            <td><a href="#">Lihat</a></td>
+                            <td>2025-07-20</td>
+                            <td>2025-07-22</td>
+                            <td>Cuti</td>
+                            <td>Menunggu</td>
+                            <td><a href="#" target="_blank">Lihat</a></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
-
+    <script>
+        function toggleTanggal() {
+            const keterangan = document.getElementById('keterangan').value;
+            const tanggalContainer = document.getElementById('tanggal-container');
+            if (keterangan === 'Cuti' || keterangan === 'Izin' || keterangan === 'Sakit') {
+                tanggalContainer.style.display = 'flex';
+            } else {
+                tanggalContainer.style.display = 'none';
+            }
+        }
+    </script>
+    <script>
+        function showFileName() {
+            const fileInput = document.getElementById('fileUpload');
+            const fileNameSpan = document.getElementById('file-name');
+            if (fileInput.files.length > 0) {
+                fileNameSpan.textContent = fileInput.files[0].name;
+            } else {
+                fileNameSpan.textContent = "Tidak ada file dipilih";
+            }
+        }
+    </script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
