@@ -224,7 +224,7 @@
         .custom-file-upload {
             background-color: #FFD700;
             color: #333;
-            padding: 10px 20px;
+            padding: 10px 40px;
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.2);
             cursor: pointer;

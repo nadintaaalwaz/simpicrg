@@ -42,4 +42,22 @@ class PengajuanController extends Controller
 
         return redirect()->route('pengajuan-karyawan')->with('success', 'Pengajuan berhasil dikirim.');
     }
+    public function indexSuperadmin()
+    {
+        $pengajuans = Pengajuan::with('user')->latest()->get();
+        return view('dashboard.superadmin-pengajuan', compact('pengajuans'));
+    }
+    public function updateStatus(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|exists:pengajuan,id_pengajuan',
+            'status' => 'required|in:Menunggu,Disetujui,Ditolak',
+        ]);
+
+        $pengajuan = Pengajuan::findOrFail($request->id);
+        $pengajuan->status = $request->status;
+        $pengajuan->save();
+
+        return response()->json(['success' => true, 'message' => 'Status diperbarui.']);
+    }
 }
