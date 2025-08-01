@@ -78,9 +78,10 @@ Route::post('/superadmin/hari-libur', [HariLiburController::class, 'store'])->na
 
 
 #Pengajuan SuperAdmin
-Route::get('/pengajuan', function () {
-    return view('dashboard.superadmin-pengajuan');
-})->name('superadmin.pengajuan');
+Route::get('/superadmin/pengajuan', [PengajuanController::class, 'indexSuperadmin'])->name('superadmin.pengajuan');
+// web.php
+Route::post('/pengajuan/update-status', [PengajuanController::class, 'updateStatus'])->name('pengajuan.updateStatus');
+
 
 #monitoring superadmin
 Route::get('/superadmin/monitoring', [MonitoringController::class, 'index'])->name('superadmin.monitoring');

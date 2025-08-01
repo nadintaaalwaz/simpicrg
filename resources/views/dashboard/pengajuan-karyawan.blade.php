@@ -224,7 +224,7 @@
         .custom-file-upload {
             background-color: #FFD700;
             color: #333;
-            padding: 10px 20px;
+            padding: 10px 40px;
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.2);
             cursor: pointer;
@@ -373,32 +373,30 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>ID</th>
-                            <th>Tanggal Mulai</th>
-                            <th>Tanggal Selesai</th>
-                            <th>Keterangan</th>
-                            <th>Status</th>
-                            <th>Bukti</th>
+                            <th style="text-align: center;">Jenis Pengajuan</th>
+                            <th style="text-align: center;">Tanggal</th>
+                            <th style="text-align: center;">Keterangan Tambahan</th>
+                            <th style="text-align: center;">Status</th>
+                            <th style="text-align: center;">Bukti</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($pengajuans as $pengajuan)
                             <tr>
-                                <td>{{ $pengajuan->id_pengajuan }}</td>
-                                <td>{{ $pengajuan->tanggal_mulai }}</td>
-                                <td>{{ $pengajuan->tanggal_selesai }}</td>
                                 <td>{{ $pengajuan->keterangan }}</td>
-                                <td>{{ $pengajuan->status }}</td>
-                                <td>
+                                <td style="text-align: center;">{{ $pengajuan->tanggal_mulai }} - {{ $pengajuan->tanggal_selesai }}</td>
+                                <td>{{ $pengajuan->keterangan_tambahan ?? '-' }}</td>
+                                <td >{{ $pengajuan->status }}</td>
+                                <td style="text-align: center;">
                                     @if($pengajuan->bukti)
-                                        <a href="{{ asset('storage/' . $pengajuan->bukti) }}" target="_blank">Lihat</a>
+                                        <a  href="{{ asset('storage/' . $pengajuan->bukti) }}" target="_blank">Lihat</a>
                                     @else
                                         -
                                     @endif
                                 </td>
                             </tr>
                         @endforeach
-                        </tbody>
+                    </tbody>
                 </table>
             </div>
         </div>

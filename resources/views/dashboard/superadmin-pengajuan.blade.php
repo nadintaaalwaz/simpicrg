@@ -257,39 +257,40 @@
                     <thead>
                         <tr>
                             <th>Nama</th>
-                            <th>Tanggal</th>
                             <th>Jenis Pengajuan</th>
-                            <th>Keterangan</th>
+                            <th>Tanggal</th>
+                            <th>Keterangan Tambahan</th>
+                            <th>Bukti</th>
                             <th>Status</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>Rina</td>
-                            <td>2025-07-20</td>
-                            <td>Cuti</td>
-                            <td>Acara keluarga</td>
-                            <td>
-                                <select onchange="handleStatusChange(this)">
-                                    <option value="Menunggu" {{ 'Disetujui' == 'Menunggu' ? 'selected' : '' }}>Menunggu</option>
-                                    <option value="Disetujui" {{ 'Disetujui' == 'Disetujui' ? 'selected' : '' }}>Disetujui</option>
-                                    <option value="Ditolak" {{ 'Disetujui' == 'Ditolak' ? 'selected' : '' }}>Ditolak</option>
-                                </select>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Budi</td>
-                            <td>2025-07-18</td>
-                            <td>Izin</td>
-                            <td>Ke dokter</td>
-                            <td>
-                                <select onchange="handleStatusChange(this)">
-                                    <option value="Menunggu" {{ 'Menunggu' == 'Menunggu' ? 'selected' : '' }}>Menunggu</option>
-                                    <option value="Disetujui" {{ 'Menunggu' == 'Disetujui' ? 'selected' : '' }}>Disetujui</option>
-                                    <option value="Ditolak" {{ 'Menunggu' == 'Ditolak' ? 'selected' : '' }}>Ditolak</option>
-                                </select>
-                            </td>
-                        </tr>
+                        @foreach ($pengajuans as $item)
+                            <tr>
+                                <td>{{ $item->user->nama ?? 'Tidak Diketahui' }}</td>
+                                <td>{{ $item->keterangan }}</td>
+                                <td>
+                                    {{ \Carbon\Carbon::parse($item->tanggal_mulai)->format('d M Y') }} 
+                                    -
+                                    {{ \Carbon\Carbon::parse($item->tanggal_selesai)->format('d M Y') }}
+                                </td>
+                                <td>{{ $item->keterangan_tambahan ?? '-' }}</td>
+                                <td>
+                                    @if ($item->bukti)
+                                        <a href="{{ asset('storage/' . $item->bukti) }}" target="_blank">Lihat</a>
+                                    @else
+                                        Tidak ada
+                                    @endif
+                                </td>
+                                <td>
+                                    <select onchange="handleStatusChange(this, {{ $item->id_pengajuan }})">
+                                        <option value="Menunggu" {{ $item->status == 'Menunggu' ? 'selected' : '' }}>Menunggu</option>
+                                        <option value="Disetujui" {{ $item->status == 'Disetujui' ? 'selected' : '' }}>Disetujui</option>
+                                        <option value="Ditolak" {{ $item->status == 'Ditolak' ? 'selected' : '' }}>Ditolak</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>
@@ -307,6 +308,33 @@
             alert('Status diperbarui menjadi: ' + newValue);
             // Tambahkan AJAX/POST ke Laravel jika ingin menyimpan perubahan ke database.
         }
+        function handleStatusChange(selectElement, pengajuanId) {
+        const newStatus = selectElement.value;
+
+        fetch("{{ route('pengajuan.updateStatus') }}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-TOKEN": "{{ csrf_token() }}"
+            },
+            body: JSON.stringify({
+                id: pengajuanId,
+                status: newStatus
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Status berhasil diperbarui.");
+            } else {
+                alert("Gagal memperbarui status.");
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            alert("Terjadi kesalahan.");
+        });
+    }
     </script>
 </body>
 </html>
