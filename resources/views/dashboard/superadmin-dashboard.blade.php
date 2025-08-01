@@ -405,27 +405,33 @@
                                 </div>
                             </div>
                             <div class="card-body d-flex flex-column align-items-center overflow-auto" style="max-height: 360px;">
-                                <div class="mb-3 p-3 border rounded shadow-sm w-100">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <strong>SABTU, 10 JULI 2021</strong>
-                                        <span class="badge bg-success">IZIN</span>
+                                @forelse($pengajuans as $pengajuan)
+                                    <div class="mb-3 p-3 border rounded shadow-sm w-100">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <strong>{{ \Carbon\Carbon::parse($pengajuan->created_at)->translatedFormat('l, d F Y') }}</strong>
+                                            <span class="badge 
+                                                {{ $pengajuan->keterangan == 'izin' ? 'bg-warning' : 
+                                                ($pengajuan->keterangan == 'cuti' ? 'bg-primary' : 
+                                                ($pengajuan->keterangan == 'sakit' ? 'bg-danger' : 'bg-secondary')) }}">
+                                                {{ strtoupper($pengajuan->keterangan) }}
+                                            </span>
+                                        </div>
+                                        <small class="text-muted">{{ $pengajuan->user->nama ?? '-' }}</small><br>
+                                        <small class="text-secondary">
+                                            Mulai: {{ \Carbon\Carbon::parse($pengajuan->tanggal_mulai)->translatedFormat('d F Y') }} |
+                                            Selesai: {{ \Carbon\Carbon::parse($pengajuan->tanggal_selesai)->translatedFormat('d F Y') }}
+                                        </small>
+                                        <div class="mt-2">
+                                            <span class="badge 
+                                                {{ $pengajuan->status == 'Disetujui' ? 'bg-success' : 
+                                                ($pengajuan->status == 'Ditolak' ? 'bg-danger' : 'bg-secondary') }}">
+                                                {{ $pengajuan->status }}
+                                            </span>
+                                        </div>
                                     </div>
-                                    <small class="text-muted">Kurnia Adi</small><br>
-                                    <small class="text-secondary">Mulai: 12 Juli 2021 | Selesai: 12 Juli 2021</small>
-                                    <div class="mt-2">
-                                        <span class="badge bg-info text-dark">Disetujui Kepala Departemen</span>
-                                        <span class="badge bg-secondary">Belum Disetujui HRD</span>
-                                    </div>
-                                </div>
-
-                                <div class="mb-3 p-3 border rounded shadow-sm w-100">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <strong>KAMIS, 27 MEI 2021</strong>
-                                        <span class="badge bg-danger">SAKIT</span>
-                                    </div>
-                                    <small class="text-muted">Example Staff</small><br>
-                                    <small class="text-secondary">Mulai: 03 Juni 2021 | Selesai: 03 Juni 2021</small>
-                                </div>
+                                @empty
+                                    <p class="text-muted">Belum ada pengajuan.</p>
+                                @endforelse
                             </div>
                         </div>
                     </div>
