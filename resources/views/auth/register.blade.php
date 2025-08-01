@@ -313,7 +313,10 @@
 
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" name="email" required />
+                    <div style="flex: 1;">
+                        <input type="email" name="email" required id="email" />
+                        <div id="email-error" style="color: #ffcccc; font-size: 12px; margin-top: 5px;"></div>
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -342,7 +345,7 @@
                         <i class="fa-solid fa-eye" id="togglePassword"></i>
                     </div>
                 </div>
-
+                <div id="password-error" style="color: #ffcccc; font-size: 12px; margin-top: -10px; margin-bottom: 10px;"></div>
                 <div class="form-group">
                     <label for="password_confirmation">Confirm Password</label>
                     <div class="password-wrapper">
@@ -354,8 +357,9 @@
                 <div class="form-group">
                     <label for="photo">Upload Foto Profil</label>
                     <div class="input-wrapper">
-                        <input type="file" name="foto_profile" accept=".jpg,.jpeg,.png" required />
+                        <input type="file" name="foto_profile" accept=".jpg,.jpeg,.png" required id="foto_profile" />
                         <div class="file-note">Hanya mendukung JPG, JPEG, PNG, max 2MB</div>
+                        <div class="file-error" id="foto_error" style="color: #ffcccc; font-size: 12px; margin-top: 5px;"></div>
                     </div>
                 </div>
 
@@ -394,6 +398,77 @@
             confirmPassword.setAttribute('type', type);
             this.classList.toggle('fa-eye');
             this.classList.toggle('fa-eye-slash');
+        });
+    </script>
+    <script>
+        document.getElementById('foto_profile').addEventListener('change', function () {
+            const fileInput = this;
+            const file = fileInput.files[0];
+            const errorDiv = document.getElementById('foto_error');
+
+            if (file && file.size > 2 * 1024 * 1024) {
+                errorDiv.textContent = 'Ukuran foto melebihi 2MB. Silakan unggah foto yang lebih kecil.';
+                fileInput.value = ''; // Reset input file
+            } else {
+                errorDiv.textContent = '';
+            }
+        });
+    </script>
+    <script>
+        const passwordInput = document.getElementById('password');
+        const submitButton = document.querySelector('button[type="submit"]');
+        const passwordError = document.getElementById('password-error');
+
+        passwordInput.addEventListener('input', function () {
+            const passwordValue = passwordInput.value;
+
+            if (passwordValue.length < 8) {
+                passwordError.textContent = 'Password minimal harus 8 karakter.';
+                submitButton.disabled = true;
+                submitButton.style.opacity = 0.6;
+                submitButton.style.cursor = 'not-allowed';
+            } else {
+                passwordError.textContent = '';
+                submitButton.disabled = false;
+                submitButton.style.opacity = 1;
+                submitButton.style.cursor = 'pointer';
+            }
+        });
+    </script>
+    <script>
+        const emailInput = document.getElementById('email');
+        const emailError = document.getElementById('email-error');
+        const submitBtn = document.querySelector('button[type="submit"]');
+
+        let emailTimeout = null;
+
+        emailInput.addEventListener('input', function () {
+            clearTimeout(emailTimeout);
+
+            emailTimeout = setTimeout(() => {
+                const email = emailInput.value;
+
+                if (!email) return;
+
+                fetch(`/check-email?email=${encodeURIComponent(email)}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.exists) {
+                            emailError.textContent = 'Email ini sudah terdaftar.';
+                            submitBtn.disabled = true;
+                            submitBtn.style.opacity = 0.6;
+                            submitBtn.style.cursor = 'not-allowed';
+                        } else {
+                            emailError.textContent = '';
+                            submitBtn.disabled = false;
+                            submitBtn.style.opacity = 1;
+                            submitBtn.style.cursor = 'pointer';
+                        }
+                    })
+                    .catch(() => {
+                        emailError.textContent = 'Terjadi kesalahan saat mengecek email.';
+                    });
+            }, 500); // tunda sedikit agar tidak terlalu sering request
         });
     </script>
 </body>

@@ -325,14 +325,14 @@
                                     <td>{{ $harian->jam_keluar ? \Carbon\Carbon::parse($harian->jam_keluar)->format('H:i') : '-' }}</td>
                                     <td>
                                         @if ($harian->foto_masuk)
-                                            <img src="{{ asset('storage/' . $harian->foto_masuk) }}" alt="Foto Masuk" width="50">
+                                            <a href="{{ asset('storage/' . $harian->foto_masuk) }}" target="_blank">Lihat Foto</a>
                                         @else
                                             -
                                         @endif
                                     </td>
                                     <td>
                                         @if ($harian->foto_keluar)
-                                            <img src="{{ asset('storage/' . $harian->foto_keluar) }}" alt="Foto Keluar" width="50">
+                                            <a href="{{ asset('storage/' . $harian->foto_keluar) }}" target="_blank">Lihat Foto</a>
                                         @else
                                             -
                                         @endif
@@ -371,7 +371,7 @@
                                     <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
                                     <td>
                                         @if ($kegiatan->foto)
-                                            <img src="{{ asset('storage/' . $kegiatan->foto) }}" alt="Foto Kegiatan" width="50">
+                                            <a href="{{ asset('storage/' . $kegiatan->foto) }}" target="_blank">Lihat Foto</a>
                                         @else
                                             -
                                         @endif

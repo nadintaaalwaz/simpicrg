@@ -105,3 +105,8 @@ Route::middleware(['auth', 'role:superadmin,admin'])->group(function () {
 
 Route::get('/dashboard-superadmin', [DashboardSuperAdminController::class, 'index'])
      ->name('dashboard.superadmin');
+
+Route::get('/check-email', function (\Illuminate\Http\Request $request) {
+    $exists = \App\Models\User::where('email', $request->email)->exists();
+    return response()->json(['exists' => $exists]);
+});
