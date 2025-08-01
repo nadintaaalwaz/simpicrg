@@ -316,6 +316,7 @@
                             </td>
                             <td>
                                 @if(isset($presensi) && $presensi->jam_keluar)
+                                
                                     {{ \Carbon\Carbon::parse($presensi->jam_keluar)->format('H:i:s') }}
                                 @else
                                     <span style="color: red;">Belum Presensi Keluar</span>

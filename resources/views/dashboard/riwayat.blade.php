@@ -299,7 +299,6 @@
             </div>
 
             <div class="table-container">
-                <!-- Tabel Presensi Harian -->
                 <div id="harian" class="tab-content">
                     <p>Menampilkan Seluruh Riwayat Presensi Harian</p>
                     <div class="table-responsive-wrapper">
@@ -325,14 +324,14 @@
                                     <td>{{ $harian->jam_keluar ? \Carbon\Carbon::parse($harian->jam_keluar)->format('H:i') : '-' }}</td>
                                     <td>
                                         @if ($harian->foto_masuk)
-                                            <a href="{{ asset('storage/' . $harian->foto_masuk) }}" target="_blank">Lihat Foto</a>
+                                            <a href="{{ asset('storage/' . $harian->foto_masuk) }}" target="_blank" style="color: #600000; text-decoration: none;">Lihat Foto</a>
                                         @else
                                             -
                                         @endif
                                     </td>
                                     <td>
                                         @if ($harian->foto_keluar)
-                                            <a href="{{ asset('storage/' . $harian->foto_keluar) }}" target="_blank">Lihat Foto</a>
+                                            <a href="{{ asset('storage/' . $harian->foto_keluar) }}" target="_blank" style="color: #600000; text-decoration: none;">Lihat Foto</a>
                                         @else
                                             -
                                         @endif
@@ -345,6 +344,55 @@
                         </table>
                     </div>
                 </div>
+
+    <div id="kegiatan" class="tab-content" style="display: none;">
+        <p>Menampilkan Seluruh Riwayat Presensi Kegiatan</p>
+        <div class="table-responsive-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Divisi</th>
+                        <th>Tanggal</th>
+                        <th>Waktu Kegiatan</th>
+                        <th>Deskripsi Kegiatan</th>
+                        <th>Foto</th>
+                        <th>Lokasi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($presensiKegiatan as $kegiatan)
+                    <tr>
+                        <td>{{ $kegiatan->user->nama }}</td>
+                        <td>{{ $kegiatan->user->division->name ?? '-' }}</td>
+                        <td>{{ \Carbon\Carbon::parse($kegiatan->tanggal)->format('d-m-Y') }}</td>
+                        <td>{{ $kegiatan->waktu_kegiatan }}</td>
+                        <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
+                        <td>
+                            @if ($kegiatan->foto)
+                                <a href="{{ asset('storage/' . $kegiatan->foto) }}" target="_blank" style="color: #600000; text-decoration: none;">Lihat Foto</a>
+                            @else
+                                -
+                            @endif
+                        </td>
+                        <td>
+                            @if ($kegiatan->latitude && $kegiatan->longitude)
+                                <a href="https://www.google.com/maps?q={{ $kegiatan->latitude }},{{ $kegiatan->longitude }}" target="_blank" style="color: #60000-0; text-decoration: none;">
+                                    Lihat Lokasi
+                                </a>
+                            @else
+                                -
+                            @endif
+                        </td>
+                    </tr>
+                    @empty
+                    <tr><td colspan="7">Tidak ada data</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
                 <!-- Tabel Presensi Kegiatan -->
                 <div id="kegiatan" class="tab-content" style="display: none;">
@@ -359,7 +407,7 @@
                                     <th>Waktu Kegiatan</th>
                                     <th>Deskripsi Kegiatan</th>
                                     <th>Foto</th>
-                                </tr>
+                                    <th>Lokasi</th> </tr>
                             </thead>
                             <tbody>
                                 @forelse ($presensiKegiatan as $kegiatan)
@@ -371,19 +419,27 @@
                                     <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
                                     <td>
                                         @if ($kegiatan->foto)
-                                            <a href="{{ asset('storage/' . $kegiatan->foto) }}" target="_blank">Lihat Foto</a>
+                                            <img src="{{ asset('storage/' . $kegiatan->foto) }}" alt="Foto Kegiatan" width="50">
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                    <td> @if ($kegiatan->latitude && $kegiatan->longitude)
+                                            <a href="https://www.google.com/maps?q={{ $kegiatan->latitude }},{{ $kegiatan->longitude }}" target="_blank" style="color: #600000; text-decoration: none;">
+                                                <i class="fas fa-map-marker-alt"></i> Lihat Lokasi
+                                            </a>
                                         @else
                                             -
                                         @endif
                                     </td>
                                 </tr>
                                 @empty
-                                <tr><td colspan="6">Tidak ada data</td></tr>
-                                @endforelse
+                                <tr><td colspan="7">Tidak ada data</td></tr> @endforelse
                             </tbody>
                         </table>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
