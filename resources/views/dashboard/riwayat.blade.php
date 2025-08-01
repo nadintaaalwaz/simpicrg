@@ -290,11 +290,11 @@
             </div>
 
             <div id="search-harian" class="table-actions" style="display: block;">
-                <label for="searchHarian">Cari berdasarkan tahun-bulan-tanggal:</label>
+                
                 <input type="text" id="searchHarian" placeholder="Search..." onkeyup="filterTable('harian', this.value)">
             </div>
             <div id="search-kegiatan" class="table-actions" style="display: none;">
-                <label for="searchKegiatan">Cari berdasarkan tahun-bulan-tanggal:</label>
+                
                 <input type="text" id="searchKegiatan" placeholder="Search..." onkeyup="filterTable('kegiatan', this.value)">
             </div>
 
@@ -475,15 +475,31 @@
             }
         }
 
+        function normalizeDate(text) {
+            // Mengembalikan format date yang disederhanakan untuk pencocokan
+            const parts = text.split("-");
+            if (parts.length === 3) {
+                const [day, month, year] = parts;
+                return `${year}-${month}-${day}`; // jadikan yyyy-mm-dd
+            }
+            return text;
+        }
+
         function filterTable(tab, searchValue) {
             const table = document.querySelector(`#${tab} table tbody`);
             const rows = table.querySelectorAll('tr');
+            const search = searchValue.toLowerCase().trim();
 
             rows.forEach(row => {
                 const dateCell = row.cells[2];
                 if (dateCell) {
-                    const dateText = dateCell.textContent || dateCell.innerText;
-                    row.style.display = dateText.toLowerCase().includes(searchValue.toLowerCase()) ? '' : 'none';
+                    const dateText = (dateCell.textContent || dateCell.innerText).toLowerCase().trim();
+                    const normalized = normalizeDate(dateText);
+                    const showRow =
+                        dateText.includes(search) ||
+                        normalized.includes(search) ||
+                        search === "";
+                    row.style.display = showRow ? "" : "none";
                 }
             });
         }
