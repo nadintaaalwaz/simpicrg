@@ -405,27 +405,43 @@
                                 </div>
                             </div>
                             <div class="card-body d-flex flex-column align-items-center overflow-auto" style="max-height: 360px;">
-                                <div class="mb-3 p-3 border rounded shadow-sm w-100">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <strong>SABTU, 10 JULI 2021</strong>
-                                        <span class="badge bg-success">IZIN</span>
+                                @forelse($pengajuans as $pengajuan)
+                                    <div class="pengajuan-item w-100" style="border: 1px solid #eee; border-radius: 8px; padding: 10px; margin-bottom: 15px; text-align: left;">
+                                        <p style="margin-bottom: 10px;">
+                                            <strong>Pengajuan</strong> {{ \Carbon\Carbon::parse($pengajuan->created_at)->translatedFormat('l, d M Y') }}
+                                            @php
+                                                $badgeColor = '#6c757d';
+                                                if ($pengajuan->keterangan == 'Izin') $badgeColor = '#34c38f';
+                                                else if ($pengajuan->keterangan == 'Sakit') $badgeColor = '#f46a6a';
+                                                else if ($pengajuan->keterangan == 'Cuti') $badgeColor = '#f1b44c';
+                                            @endphp
+                                            <span style="background-color:{{ $badgeColor }}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px; float: right;">
+                                                {{ strtoupper($pengajuan->keterangan) }}
+                                            </span>
+                                        </p>
+                                        
+                                        <p>Nama: <strong>{{ $pengajuan->user->nama ?? 'User tidak ditemukan' }}</strong></p>
+                                        
+                                        <p>Mulai: <span style="color: green;">{{ \Carbon\Carbon::parse($pengajuan->tanggal_mulai)->translatedFormat('d M Y') }}</span></p>
+                                        
+                                        <p>Selesai: <span style="color: red;">{{ \Carbon\Carbon::parse($pengajuan->tanggal_selesai)->translatedFormat('d M Y') }}</span></p>
+                                        
+                                        @php
+                                            $statusColor = 'gray';
+                                            if ($pengajuan->status == 'Disetujui') $statusColor = 'green';
+                                            else if ($pengajuan->status == 'Ditolak') $statusColor = 'red';
+                                        @endphp
+                                        <p style="font-size: 12px; margin-top: 10px; margin-bottom: 0;">
+                                            <span style="color: {{ $statusColor }};">
+                                                Status: <strong>{{ $pengajuan->status }}</strong>
+                                            </span>
+                                        </p>
                                     </div>
-                                    <small class="text-muted">Kurnia Adi</small><br>
-                                    <small class="text-secondary">Mulai: 12 Juli 2021 | Selesai: 12 Juli 2021</small>
-                                    <div class="mt-2">
-                                        <span class="badge bg-info text-dark">Disetujui Kepala Departemen</span>
-                                        <span class="badge bg-secondary">Belum Disetujui HRD</span>
+                                @empty
+                                    <div class="text-center text-muted p-3">
+                                        <p>Belum ada data pengajuan.</p>
                                     </div>
-                                </div>
-
-                                <div class="mb-3 p-3 border rounded shadow-sm w-100">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <strong>KAMIS, 27 MEI 2021</strong>
-                                        <span class="badge bg-danger">SAKIT</span>
-                                    </div>
-                                    <small class="text-muted">Example Staff</small><br>
-                                    <small class="text-secondary">Mulai: 03 Juni 2021 | Selesai: 03 Juni 2021</small>
-                                </div>
+                                @endforelse
                             </div>
                         </div>
                     </div>

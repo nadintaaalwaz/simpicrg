@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\HariLibur;
 use App\Models\PresensiHarian;
 use Illuminate\Support\Carbon;
+use App\Models\Pengajuan; 
 
 class DashboardSuperAdminController extends Controller
 {
@@ -65,13 +66,15 @@ class DashboardSuperAdminController extends Controller
         $hariLibur = HariLibur::orderBy('tanggal', 'asc')->get();
         $totalHariLibur = $hariLibur->count();
 
+        $pengajuans = Pengajuan::with('user')->latest()->get();
         return view('dashboard.superadmin-dashboard', compact(
             'totalKaryawan', 
             'hariLibur', 
             'totalPresensiHariIni',
             'totalHariLibur',
             'chartData',
-            'periode' // 6. Kirim variabel periode ke view
+            'periode', 
+            'pengajuans'
         ));
     }
 
