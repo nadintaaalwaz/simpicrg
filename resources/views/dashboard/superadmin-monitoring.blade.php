@@ -323,7 +323,7 @@
                                 <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
                                 <td>
                                     @if ($kegiatan->foto)
-                                        <img src="{{ asset('storage/' . $kegiatan->foto) }}" alt="Foto Kegiatan" width="100">
+                                        <a href="{{ asset('storage/' . $kegiatan->foto) }}" target="_blank" style="color: #600000;">Lihat Foto</a>
                                     @else
                                         -
                                     @endif

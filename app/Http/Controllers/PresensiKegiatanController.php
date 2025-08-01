@@ -31,7 +31,7 @@ class PresensiKegiatanController extends Controller
             'tanggal' => $tanggalHariIni,
             'deskripsi_kegiatan' => $request->deskripsi_kegiatan,
             'foto' => $fotoPath,
-            'latitude' => $request->latitude,
+             'latitude' => $request->latitude,
             'longitude' => $request->longitude,
             'jam_wib' => Carbon::now('Asia/Jakarta')->format('l, d-m-Y H:i:s') . ' WIB',
             'waktu_kegiatan' => Carbon::now('Asia/Jakarta')->format('H:i'),
