@@ -406,31 +406,41 @@
                             </div>
                             <div class="card-body d-flex flex-column align-items-center overflow-auto" style="max-height: 360px;">
                                 @forelse($pengajuans as $pengajuan)
-                                    <div class="mb-3 p-3 border rounded shadow-sm w-100">
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <strong>{{ \Carbon\Carbon::parse($pengajuan->created_at)->translatedFormat('l, d F Y') }}</strong>
-                                            <span class="badge 
-                                                {{ $pengajuan->keterangan == 'izin' ? 'bg-warning' : 
-                                                ($pengajuan->keterangan == 'cuti' ? 'bg-primary' : 
-                                                ($pengajuan->keterangan == 'sakit' ? 'bg-danger' : 'bg-secondary')) }}">
+                                    <div class="pengajuan-item w-100" style="border: 1px solid #eee; border-radius: 8px; padding: 10px; margin-bottom: 15px; text-align: left;">
+                                        <p style="margin-bottom: 10px;">
+                                            <strong>Pengajuan</strong> {{ \Carbon\Carbon::parse($pengajuan->created_at)->translatedFormat('l, d M Y') }}
+                                            @php
+                                                $badgeColor = '#6c757d';
+                                                if ($pengajuan->keterangan == 'Izin') $badgeColor = '#34c38f';
+                                                else if ($pengajuan->keterangan == 'Sakit') $badgeColor = '#f46a6a';
+                                                else if ($pengajuan->keterangan == 'Cuti') $badgeColor = '#f1b44c';
+                                            @endphp
+                                            <span style="background-color:{{ $badgeColor }}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px; float: right;">
                                                 {{ strtoupper($pengajuan->keterangan) }}
                                             </span>
-                                        </div>
-                                        <small class="text-muted">{{ $pengajuan->user->nama ?? '-' }}</small><br>
-                                        <small class="text-secondary">
-                                            Mulai: {{ \Carbon\Carbon::parse($pengajuan->tanggal_mulai)->translatedFormat('d F Y') }} |
-                                            Selesai: {{ \Carbon\Carbon::parse($pengajuan->tanggal_selesai)->translatedFormat('d F Y') }}
-                                        </small>
-                                        <div class="mt-2">
-                                            <span class="badge 
-                                                {{ $pengajuan->status == 'Disetujui' ? 'bg-success' : 
-                                                ($pengajuan->status == 'Ditolak' ? 'bg-danger' : 'bg-secondary') }}">
-                                                {{ $pengajuan->status }}
+                                        </p>
+                                        
+                                        <p>Nama: <strong>{{ $pengajuan->user->nama ?? 'User tidak ditemukan' }}</strong></p>
+                                        
+                                        <p>Mulai: <span style="color: green;">{{ \Carbon\Carbon::parse($pengajuan->tanggal_mulai)->translatedFormat('d M Y') }}</span></p>
+                                        
+                                        <p>Selesai: <span style="color: red;">{{ \Carbon\Carbon::parse($pengajuan->tanggal_selesai)->translatedFormat('d M Y') }}</span></p>
+                                        
+                                        @php
+                                            $statusColor = 'gray';
+                                            if ($pengajuan->status == 'Disetujui') $statusColor = 'green';
+                                            else if ($pengajuan->status == 'Ditolak') $statusColor = 'red';
+                                        @endphp
+                                        <p style="font-size: 12px; margin-top: 10px; margin-bottom: 0;">
+                                            <span style="color: {{ $statusColor }};">
+                                                Status: <strong>{{ $pengajuan->status }}</strong>
                                             </span>
-                                        </div>
+                                        </p>
                                     </div>
                                 @empty
-                                    <p class="text-muted">Belum ada pengajuan.</p>
+                                    <div class="text-center text-muted p-3">
+                                        <p>Belum ada data pengajuan.</p>
+                                    </div>
                                 @endforelse
                             </div>
                         </div>
