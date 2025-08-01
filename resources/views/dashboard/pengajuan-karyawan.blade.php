@@ -373,10 +373,9 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>ID</th>
-                            <th>Tanggal Mulai</th>
-                            <th>Tanggal Selesai</th>
-                            <th>Keterangan</th>
+                            <th>Tanggal</th>
+                            <th>Jenis Pengajuan</th>
+                            <th>Keterangan Tambahan</th>
                             <th>Status</th>
                             <th>Bukti</th>
                         </tr>
@@ -384,10 +383,9 @@
                     <tbody>
                         @foreach($pengajuans as $pengajuan)
                             <tr>
-                                <td>{{ $pengajuan->id_pengajuan }}</td>
-                                <td>{{ $pengajuan->tanggal_mulai }}</td>
-                                <td>{{ $pengajuan->tanggal_selesai }}</td>
+                                <td>{{ $pengajuan->tanggal_mulai }} - {{ $pengajuan->tanggal_selesai }}</td>
                                 <td>{{ $pengajuan->keterangan }}</td>
+                                <td>{{ $pengajuan->keterangan_tambahan ?? '-' }}</td>
                                 <td>{{ $pengajuan->status }}</td>
                                 <td>
                                     @if($pengajuan->bukti)
@@ -398,7 +396,7 @@
                                 </td>
                             </tr>
                         @endforeach
-                        </tbody>
+                    </tbody>
                 </table>
             </div>
         </div>
