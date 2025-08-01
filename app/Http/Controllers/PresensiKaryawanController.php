@@ -15,7 +15,7 @@ class PresensiKaryawanController extends Controller
         $today = Carbon::now()->format('Y-m-d');
         $libur = HariLibur::where('tanggal', $today)->first();
         $isLibur = $libur ? true : false;
-        $namaLibur = $libur ? $libur->nama : null;
+        $namaLibur = $libur ? $libur->keterangan : null;
 
         return view('dashboard.presensikaryawan', compact('nama', 'isLibur', 'namaLibur'));
     }
