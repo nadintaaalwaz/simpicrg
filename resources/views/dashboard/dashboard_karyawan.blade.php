@@ -309,14 +309,14 @@
                             <td>{{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}</td>
                             <td>
                                 @if(isset($presensi) && $presensi->jam_masuk)
-                                    {{ $presensi->jam_masuk }}
+                                    {{ \Carbon\Carbon::parse($presensi->jam_masuk)->format('H:i:s') }}
                                 @else
                                     <span style="color: red;">Belum Presensi Masuk</span>
                                 @endif
                             </td>
                             <td>
                                 @if(isset($presensi) && $presensi->jam_keluar)
-                                    {{ $presensi->jam_keluar }}
+                                    {{ \Carbon\Carbon::parse($presensi->jam_keluar)->format('H:i:s') }}
                                 @else
                                     <span style="color: red;">Belum Presensi Keluar</span>
                                 @endif
@@ -359,31 +359,45 @@
 
                     <!-- LIST PENGAJUAN SCROLLABLE -->
                     <div id="pengajuanScroll" class="pengajuan-list" style="overflow-y: auto; flex: 1;">
-                        <div class="pengajuan-item" style="border: 1px solid #ccc; border-radius: 8px; padding: 10px; margin-bottom: 15px;">
-                            <p><strong>Pengajuan</strong> Sabtu, 10 Juli 2021
-                                <span style="background-color:#34c38f; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px;">IZIN</span>
-                            </p>
-                            <p>Nama: {{ Auth::user()->nama }}</p>
-                            <p>Mulai: <span style="color: green;">12 Juli 2021</span></p>
-                            <p>Selesai: <span style="color: red;">12 Juli 2021</span></p>
-                            <p style="font-size: 12px;"><span style="color: green;">Disetujui Kepala Departemen</span></p>
-                        </div>
+                        @forelse ($pengajuan as $p)
+                            <div class="pengajuan-item" style="border: 1px solid #ccc; border-radius: 8px; padding: 10px; margin-bottom: 15px;">
+                                <p style="margin-bottom: 10px;">
+                                    <strong>Pengajuan</strong> {{ \Carbon\Carbon::parse($p->created_at)->translatedFormat('l, d M Y') }}
 
-                        <div class="pengajuan-item" style="border: 1px solid #ccc; border-radius: 8px; padding: 10px; margin-bottom: 15px;">
-                            <p><strong>Pengajuan</strong> Kamis, 27 Mei 2021
-                                <span style="background-color:#f46a6a; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px;">SAKIT</span>
-                            </p>
-                            <p>Nama: {{ Auth::user()->nama }}</p>
-                            <p>Mulai: <span style="color: green;">03 Juni 2021</span></p>
-                            <p>Selesai: <span style="color: red;">03 Juni 2021</span></p>
-                            <p style="font-size: 12px;"><span style="color: gray;">Belum Disetujui HRD</span></p>
-                        </div>
-
-                        <!-- Tambah data dummy lainnya jika ingin menguji scroll -->
+                                    {{-- Badge Keterangan (Izin, Sakit, Cuti) dengan warna dinamis --}}
+                                    @php
+                                        $badgeColor = '#6c757d'; // Default (abu-abu)
+                                        if ($p->keterangan == 'Izin') $badgeColor = '#34c38f'; // Hijau
+                                        if ($p->keterangan == 'Sakit') $badgeColor = '#f46a6a'; // Merah
+                                        if ($p->keterangan == 'Cuti') $badgeColor = '#f1b44c'; // Kuning
+                                    @endphp
+                                    <span style="background-color:{{ $badgeColor }}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px; float: right;">
+                                        {{ strtoupper($p->keterangan) }}
+                                    </span>
+                                </p>
+                                <p>Nama: <strong>{{ $p->user->nama ?? 'User tidak ditemukan' }}</strong></p>
+                                <p>Mulai: <span style="color: green;">{{ \Carbon\Carbon::parse($p->tanggal_mulai)->translatedFormat('d M Y') }}</span></p>
+                                <p>Selesai: <span style="color: red;">{{ \Carbon\Carbon::parse($p->tanggal_selesai)->translatedFormat('d M Y') }}</span></p>
+                                
+                                {{-- Status Pengajuan dengan warna dinamis --}}
+                                @php
+                                    $statusColor = 'gray'; // Default
+                                    if ($p->status == 'Disetujui') $statusColor = 'green';
+                                    if ($p->status == 'Ditolak') $statusColor = 'red';
+                                @endphp
+                                <p style="font-size: 12px; margin-top: 10px;">
+                                    <span style="color: {{ $statusColor }};">
+                                        Status: <strong>{{ $p->status }}</strong>
+                                    </span>
+                                </p>
+                            </div>
+                        @empty
+                            {{-- Tampilkan pesan ini jika tidak ada data pengajuan --}}
+                            <div class="pengajuan-item" style="text-align: center; color: #6c757d; padding: 20px;">
+                                <p>Belum ada data pengajuan.</p>
+                            </div>
+                        @endforelse
                     </div>
-                </div>
-            </div>
-            <!-- END TAMBAHAN -->
 
             <!-- CHART JS -->
             <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

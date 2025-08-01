@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\PresensiHarian;
-use App\Models\HariLibur; // Pastikan model ini ada
+use App\Models\HariLibur; 
+use App\Models\Pengajuan;
 
 class DashboardKaryawanController extends Controller
 {
@@ -142,19 +143,23 @@ class DashboardKaryawanController extends Controller
         // Siapkan data chart
         $chartData = (object)[
             'hadir' => $hadirCount,
-            'izin'  => 0, // Data pengajuan akan ditambahkan nanti
+            'izin'  => 0, 
             'sakit' => 0,
             'cuti'  => 0,
-            'belum' => $belumAbsenCount, // Gunakan hasil perhitungan
+            'belum' => $belumAbsenCount, 
         ];
 
-        $pengajuanTerakhir = []; // Data pengajuan akan ditambahkan nanti
-
+        $pengajuans = Pengajuan::with('user') // Tambahkan ini untuk memuat relasi user
+                        ->where('user_id', $user->id_user)
+                        ->latest()
+                        ->take(5)
+                        ->get();
+                        
         return view('dashboard.dashboard_karyawan', [
             'nama' => $user->nama,
             'presensi' => $presensi,
             'chartData' => $chartData,
-            'pengajuanTerakhir' => $pengajuanTerakhir,
+            'pengajuan' => $pengajuans,
         ]);
     }
 }
