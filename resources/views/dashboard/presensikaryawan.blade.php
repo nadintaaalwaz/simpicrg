@@ -327,12 +327,23 @@
     <script>
         const isLibur = @json($isLibur);
         const namaLibur = @json($namaLibur);
+        const jenisPengajuanAktif = @json($jenisPengajuanAktif);
 
         if (isLibur) {
             document.querySelectorAll('.presensi-link').forEach(link => {
                 link.addEventListener('click', function(e) {
                     e.preventDefault();
                     alert(`Hari ini libur: ${namaLibur}. Presensi dinonaktifkan.`);
+                });
+            });
+        }
+
+         // Blok presensi Masuk dan Kegiatan jika sedang ada pengajuan aktif (cuti, izin, sakit)
+        if (jenisPengajuanAktif) {
+            document.querySelectorAll('.presensi-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert(`Anda sedang mengajukan ${jenisPengajuanAktif}. Presensi dinonaktifkan.`);
                 });
             });
         }
