@@ -334,10 +334,12 @@
                 <div style="flex: 1; min-width: 300px; background-color: #fff; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 10px;">
                     <h3>Rekap Absensi</h3>
                     <label for="periode">Pilih Periode:</label>
-                    <select id="periode" name="periode" style="margin-left: 10px;">
-                        <option value="minggu">Per Minggu</option>
-                        <option value="bulan">Per Bulan</option>
-                        <option value="tahun">Per Tahun</option>
+                    {{-- Filter Periode Baru yang Fungsional --}}
+                    <select class="form-select w-auto" style="width: auto; border-radius: 6px; padding: 8px 10px;" id="filterPeriode" onchange="window.location.href = '{{ route('dashboard.dashboard_karyawan') }}?periode=' + this.value;">
+                        <option value="hari" {{ $periode == 'hari' ? 'selected' : '' }}>Hari Ini</option>
+                        <option value="minggu" {{ $periode == 'minggu' ? 'selected' : '' }}>Minggu Ini</option>
+                        <option value="bulan" {{ $periode == 'bulan' ? 'selected' : '' }}>Bulan Ini</option>
+                        <option value="tahun" {{ $periode == 'tahun' ? 'selected' : '' }}>Tahun Ini</option>
                     </select>
 
                     <!-- Chart dipusatkan -->

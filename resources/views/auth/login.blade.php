@@ -92,13 +92,13 @@
       border-radius: 50px;
       display: block;
       transition: all 0.3s ease;
-      box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); /* ✅ Bayangan emas */
+      box-shadow: 0 0 10px rgba(255, 0, 0, 0.3); /* ✅ Bayangan emas */
       background-color: #fff;
     }
 
     .form-input:focus {
       outline: none;
-      box-shadow: 0 0 15px rgba(255, 215, 0, 0.8); /* ✅ Glow lebih kuat saat focus */
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.8); /* ✅ Glow lebih kuat saat focus */
     }
 
     input[type="email"].form-input {
@@ -225,7 +225,7 @@
       color: white;
       width: 400px;
       max-width: 100%;
-      box-shadow: 0 0 25px rgba(255, 215, 0, 0.4); /* ✅ efek bayangan */
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.4); /* ✅ efek bayangan */
     }
     @keyframes tuingTuing {
       0%, 100% {

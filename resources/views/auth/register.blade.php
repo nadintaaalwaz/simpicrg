@@ -63,7 +63,7 @@
         color: white;
         width: 500px;           /* ✅ Lebar besar untuk desktop */
         max-width: 100%;
-        box-shadow: 0 0 25px rgba(255, 215, 0, 0.4); /* Efek glow emas */
+        box-shadow: 0 0 25px rgba(255, 0, 0, 0.4); /* Efek glow emas */
         }
         .register-box h2 {
             text-align: center;
@@ -109,7 +109,7 @@
         .form-group select,
         .form-group .password-wrapper input,
         .input-wrapper input[type="file"] {
-            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
             transition: box-shadow 0.3s ease;
         }
 
@@ -118,7 +118,7 @@
         .form-group .password-wrapper input:focus,
         .input-wrapper input[type="file"]:focus {
             outline: none;
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
         }
 
         .password-wrapper {
@@ -226,12 +226,12 @@
         }
         /* Efek glow emas di box form */
         .register-box {
-        box-shadow: 0 0 15px rgba(255, 215, 0, 0.7); /* gold glow */
+        box-shadow: 0 0 10px rgba(255, 0, 0, 0.3); /* gold glow */
         transition: box-shadow 0.3s ease-in-out;
         }
 
         .register-box:hover {
-        box-shadow: 0 0 25px rgba(255, 215, 0, 0.9);
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
         }
 
         /* Animasi lucu untuk user image */
