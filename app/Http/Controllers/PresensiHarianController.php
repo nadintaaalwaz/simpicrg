@@ -16,6 +16,11 @@ class PresensiHarianController extends Controller
         $user = Auth::user();
         $tanggalHariIni = Carbon::now()->toDateString();
 
+        if (Carbon::now()->isSunday()) {
+        // Jika hari ini adalah Minggu, kembalikan dengan pesan error
+            return back()->withErrors(['msg' => 'Tidak bisa melakukan presensi pada hari Minggu.']);
+        }
+        
         // Cek Hari Libur
         if (HariLibur::where('tanggal', $tanggalHariIni)->exists()) {
             return back()->withErrors(['msg' => 'Hari ini adalah hari libur.']);
