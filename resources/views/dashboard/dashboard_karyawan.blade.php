@@ -368,8 +368,8 @@
                                     {{-- Badge Keterangan (Izin, Sakit, Cuti) dengan warna dinamis --}}
                                     @php
                                         $badgeColor = '#6c757d'; // Default (abu-abu)
-                                        if ($p->keterangan == 'Izin') $badgeColor = '#34c38f'; // Hijau
-                                        if ($p->keterangan == 'Sakit') $badgeColor = '#f46a6a'; // Merah
+                                        if ($p->keterangan == 'Izin') $badgeColor = '#50a5f1'; // Hijau
+                                        if ($p->keterangan == 'Sakit') $badgeColor = '#6f42c1'; // Merah
                                         if ($p->keterangan == 'Cuti') $badgeColor = '#f1b44c'; // Kuning
                                     @endphp
                                     <span style="background-color:{{ $badgeColor }}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px; float: right;">
@@ -401,21 +401,33 @@
                     </div>
 
             <!-- CHART JS -->
+             @php
+                $hadir = $chartData->hadir ?? 0;
+                $cuti = $chartData->cuti ?? 0;
+                $izin = $chartData->izin ?? 0;
+                $sakit = $chartData->sakit ?? 0;
+                $belum = $chartData->belum ?? 0;
+
+                // Cek jika belum presensi masuk atau keluar
+                if (!isset($presensi) || !$presensi->jam_masuk || !$presensi->jam_keluar) {
+                    $belum += 1;
+                }
+            @endphp
             <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
             <script>
                 const ctx = document.getElementById('absensiChart').getContext('2d');
-                
+
                 const absensiChart = new Chart(ctx, {
                     type: 'doughnut',
                     data: {
                         labels: ['Hadir', 'Belum Absen', 'Cuti', 'Izin', 'Sakit'],
                         datasets: [{
                             data: [
-                                {{ $chartData->hadir ?? 0 }},
-                                {{ $chartData->belum ?? 0 }},
-                                {{ $chartData->cuti ?? 0 }},
-                                {{ $chartData->izin ?? 0 }},
-                                {{ $chartData->sakit ?? 0 }}
+                                {{ $hadir }},
+                                {{ $belum }},
+                                {{ $cuti }},
+                                {{ $izin }},
+                                {{ $sakit }}
                             ],
                             backgroundColor: ['#34c38f', '#f46a6a', '#f1b44c', '#50a5f1', '#6f42c1'],
                             borderWidth: 1

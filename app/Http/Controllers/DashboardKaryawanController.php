@@ -140,13 +140,53 @@ class DashboardKaryawanController extends Controller
         }
         // =====================================
 
+        // Hitung jumlah pengajuan yang sedang aktif di bulan ini dan disetujui
+        $cutiCount = Pengajuan::where('user_id', $user->id_user)
+            ->where('keterangan', 'Cuti')
+            ->where('status', 'Disetujui')
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->whereBetween('tanggal_mulai', [$startDate, $endDate])
+                    ->orWhereBetween('tanggal_selesai', [$startDate, $endDate])
+                    ->orWhere(function ($query) use ($startDate, $endDate) {
+                        $query->where('tanggal_mulai', '<=', $startDate)
+                                ->where('tanggal_selesai', '>=', $endDate);
+                    });
+            })
+            ->count();
+
+        $izinCount = Pengajuan::where('user_id', $user->id_user)
+            ->where('keterangan', 'Izin')
+            ->where('status', 'Disetujui')
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->whereBetween('tanggal_mulai', [$startDate, $endDate])
+                    ->orWhereBetween('tanggal_selesai', [$startDate, $endDate])
+                    ->orWhere(function ($query) use ($startDate, $endDate) {
+                        $query->where('tanggal_mulai', '<=', $startDate)
+                                ->where('tanggal_selesai', '>=', $endDate);
+                    });
+            })
+            ->count();
+
+        $sakitCount = Pengajuan::where('user_id', $user->id_user)
+            ->where('keterangan', 'Sakit')
+            ->where('status', 'Disetujui')
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->whereBetween('tanggal_mulai', [$startDate, $endDate])
+                    ->orWhereBetween('tanggal_selesai', [$startDate, $endDate])
+                    ->orWhere(function ($query) use ($startDate, $endDate) {
+                        $query->where('tanggal_mulai', '<=', $startDate)
+                                ->where('tanggal_selesai', '>=', $endDate);
+                    });
+            })
+            ->count();
+
         // Siapkan data chart
         $chartData = (object)[
             'hadir' => $hadirCount,
-            'izin'  => 0, 
-            'sakit' => 0,
-            'cuti'  => 0,
-            'belum' => $belumAbsenCount, 
+            'izin'  => $izinCount,
+            'sakit' => $sakitCount,
+            'cuti'  => $cutiCount,
+            'belum' => $belumAbsenCount,
         ];
 
         $pengajuans = Pengajuan::with('user') // Tambahkan ini untuk memuat relasi user
