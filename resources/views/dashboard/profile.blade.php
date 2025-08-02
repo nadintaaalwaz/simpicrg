@@ -245,6 +245,25 @@
             cursor: pointer;
             margin-top: 15px;
         }
+        .edit-icon-label {
+            position: absolute;
+            bottom: 9px;
+            right: 9px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 3px rgba(0,0,0,0.2);
+        }
+
+        .edit-icon-label i {
+            color: #600000;
+            font-size: 12px;
+        }
 
         @media (max-width: 768px) {
             .mobile-navbar { display: flex; }
@@ -298,9 +317,10 @@
 
                     <div style="position: relative; display: inline-block;">
                         <img src="{{ asset('storage/' . $user->foto_profile) }}" alt="Foto Profil" class="profile-photo" id="photoPreview">
-                        <label for="fotoInput" style="position: absolute; bottom: 8px; right: 8px; background-color: #ffffff; border-radius: 50%; padding: 6px; cursor: pointer; box-shadow: 0 0 3px rgba(0,0,0,0.2);">
-                            <i class="fas fa-pen" style="color: #600000; font-size: 12px;"></i>
+                        <label for="fotoInput" class="edit-icon-label">
+                            <i class="fas fa-pen"></i>
                         </label>
+
                     </div>
                     <input type="file" name="foto_profile" id="fotoInput" accept="image/*" style="display: none;">
                     
