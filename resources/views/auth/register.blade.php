@@ -154,7 +154,7 @@
         }
 
         .login-link a {
-            color: white;
+            color: rgb(255, 216, 20);
             font-weight: bold;
             text-decoration: underline;
         }
@@ -206,7 +206,9 @@
             -webkit-appearance: none;
             -moz-appearance: none;
         }
-
+        .simpi-logo {
+            height: 40px;
+        }
         @media screen and (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
@@ -282,6 +284,9 @@
                 font-size: 10px;
                 margin-left: 0;
             }
+            .simpi-logo {
+                height: 28px;
+            }
         }
     </style>
 </head>
@@ -299,7 +304,11 @@
         </div>
 
         <div class="main-content">
-            <h3>SILAHKAN BUAT AKUN ANDA DI WEBSITE SIMPI-CRG</h3>
+            <h3 style="text-align:center;">
+                SILAHKAN BUAT AKUN ANDA DI 
+                <img src="/simpi.png" alt="SIMPI-CRG" style="height:40px; vertical-align:middle;" class="simpi-logo">
+            </h3>
+
             <form action="{{ url('/register') }}" method="POST" enctype="multipart/form-data" class="register-box">
                 @csrf
                 <h2 style="display: flex; flex-direction: column; align-items: center;">

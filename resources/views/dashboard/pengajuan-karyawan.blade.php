@@ -259,6 +259,9 @@
         table, th, td { border: 1px solid #ccc; }
         th, td { padding: 10px; text-align: left; white-space: nowrap; }
         select { appearance: none; -webkit-appearance: none; -moz-appearance: none; background-image: none; }
+        .simpi-logo {
+            height: 40px;
+        }
 
         @media (max-width: 768px) {
             .mobile-navbar { display: flex; }
@@ -287,6 +290,9 @@
             .file-upload-container > label,
             #file-name {
                 font-size: 12px;
+            }
+            .simpi-logo {
+                height: 28px;
             }
         }
     </style>

@@ -145,7 +145,7 @@
     }
 
     .register-link a {
-      color: white; /* Ubah warna link */
+      color: rgb(255, 216, 20); /* Ubah warna link */
       font-weight: bold;
       text-decoration: underline; /* Tambahkan garis bawah */
       /* Hapus gaya tombol */
@@ -252,7 +252,10 @@
     </div>
 
     <div class="main-content">
-      <h3>SELAMAT DATANG DI WEBSITE SIMPI-CRG</h3>
+      <h3 style="text-align:center;">
+        SELAMAT DATANG DI WEBSITE
+        <img src="/simpi.png" alt="SIMPI-CRG" style="height:40px; vertical-align:middle;" class="simpi-logo">
+      </h3>
       @if ($errors->any())
         <div style="color:red; text-align:center; margin-bottom:10px;">
             @foreach ($errors->all() as $error)
