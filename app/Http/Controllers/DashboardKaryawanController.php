@@ -107,80 +107,64 @@ class DashboardKaryawanController extends Controller
     {
         $user = Auth::user();
         $today = now()->toDateString();
+    
+        $periode = $request->get('periode', 'hari');
+
+        $startDate = Carbon::now()->startOfDay();
+        $endDate = Carbon::now()->endOfDay();
+
+        switch ($periode) {
+            case 'minggu':
+                $startDate = Carbon::now()->startOfWeek();
+                $endDate = Carbon::now()->endOfWeek();
+                break;
+            case 'bulan':
+                $startDate = Carbon::now()->startOfMonth();
+                $endDate = Carbon::now()->endOfMonth();
+                break;
+            case 'tahun':
+                $startDate = Carbon::now()->startOfYear();
+                $endDate = Carbon::now()->endOfYear();
+                break;
+            case 'hari':
+            default:
+                $startDate = Carbon::now()->startOfDay();
+                $endDate = Carbon::now()->endOfDay();
+                break;
+        }
         
-        // Ambil data presensi hari ini
-        $presensi = PresensiHarian::where('id_user', $user->id_user)
-            ->whereDate('tanggal', $today)
-            ->first();
-
-        // Data untuk Chart Rekap Absensi (Bulan Ini)
-        $startDate = Carbon::now()->startOfMonth();
-        $endDate = Carbon::now()->endOfMonth();
-
         $presensiData = PresensiHarian::where('id_user', $user->id_user)
-            ->whereBetween('tanggal', [$startDate, $endDate])
+            ->whereBetween('tanggal', [$startDate->toDateString(), $endDate->toDateString()])
             ->select('status_kehadiran', DB::raw('count(*) as total'))
             ->groupBy('status_kehadiran')
             ->pluck('total', 'status_kehadiran');
         
-        // Gabungkan 'Hadir' dan 'Terlambat'
         $hadirCount = ($presensiData['Hadir'] ?? 0) + ($presensiData['Terlambat'] ?? 0);
 
-        // === LOGIKA BARU UNTUK 'BELUM ABSEN' ===
         $belumAbsenCount = 0;
-        $hariIni = Carbon::now();
+        if ($periode == 'hari') {
+            $presensiHariIni = PresensiHarian::where('id_user', $user->id_user)
+                ->whereDate('tanggal', $today)
+                ->first();
 
-        // Cek jika hari ini BUKAN Sabtu atau Minggu DAN user belum presensi masuk
-        if (!$hariIni->isWeekend() && is_null($presensi)) {
-            // Cek juga jika hari ini bukan hari libur nasional
-            $isHariLibur = HariLibur::where('tanggal', $today)->exists();
-            if (!$isHariLibur) {
+            if (!Carbon::now()->isWeekend() && is_null($presensiHariIni) && !HariLibur::where('tanggal', $today)->exists()) {
                 $belumAbsenCount = 1;
             }
         }
-        // =====================================
 
-        // Hitung jumlah pengajuan yang sedang aktif di bulan ini dan disetujui
-        $cutiCount = Pengajuan::where('user_id', $user->id_user)
-            ->where('keterangan', 'Cuti')
+        $pengajuanDisetujui = Pengajuan::where('user_id', $user->id_user)
             ->where('status', 'Disetujui')
+           
             ->where(function ($query) use ($startDate, $endDate) {
-                $query->whereBetween('tanggal_mulai', [$startDate, $endDate])
-                    ->orWhereBetween('tanggal_selesai', [$startDate, $endDate])
-                    ->orWhere(function ($query) use ($startDate, $endDate) {
-                        $query->where('tanggal_mulai', '<=', $startDate)
-                                ->where('tanggal_selesai', '>=', $endDate);
-                    });
+                $query->where('tanggal_mulai', '<=', $endDate)
+                    ->where('tanggal_selesai', '>=', $startDate);
             })
-            ->count();
+            ->get();
 
-        $izinCount = Pengajuan::where('user_id', $user->id_user)
-            ->where('keterangan', 'Izin')
-            ->where('status', 'Disetujui')
-            ->where(function ($query) use ($startDate, $endDate) {
-                $query->whereBetween('tanggal_mulai', [$startDate, $endDate])
-                    ->orWhereBetween('tanggal_selesai', [$startDate, $endDate])
-                    ->orWhere(function ($query) use ($startDate, $endDate) {
-                        $query->where('tanggal_mulai', '<=', $startDate)
-                                ->where('tanggal_selesai', '>=', $endDate);
-                    });
-            })
-            ->count();
-
-        $sakitCount = Pengajuan::where('user_id', $user->id_user)
-            ->where('keterangan', 'Sakit')
-            ->where('status', 'Disetujui')
-            ->where(function ($query) use ($startDate, $endDate) {
-                $query->whereBetween('tanggal_mulai', [$startDate, $endDate])
-                    ->orWhereBetween('tanggal_selesai', [$startDate, $endDate])
-                    ->orWhere(function ($query) use ($startDate, $endDate) {
-                        $query->where('tanggal_mulai', '<=', $startDate)
-                                ->where('tanggal_selesai', '>=', $endDate);
-                    });
-            })
-            ->count();
-
-        // Siapkan data chart
+        $izinCount = $pengajuanDisetujui->where('keterangan', 'Izin')->count();
+        $sakitCount = $pengajuanDisetujui->where('keterangan', 'Sakit')->count();
+        $cutiCount = $pengajuanDisetujui->where('keterangan', 'Cuti')->count();
+        
         $chartData = (object)[
             'hadir' => $hadirCount,
             'izin'  => $izinCount,
@@ -189,17 +173,21 @@ class DashboardKaryawanController extends Controller
             'belum' => $belumAbsenCount,
         ];
 
-        $pengajuans = Pengajuan::with('user') // Tambahkan ini untuk memuat relasi user
-                        ->where('user_id', $user->id_user)
-                        ->latest()
-                        ->take(5)
-                        ->get();
-                        
+        $pengajuans = Pengajuan::with('user')
+                            ->where('user_id', $user->id_user)
+                            ->where(function ($query) use ($startDate, $endDate) {
+                                $query->whereBetween('tanggal_mulai', [$startDate, $endDate])
+                                        ->orWhereBetween('tanggal_selesai', [$startDate, $endDate]);
+                            })
+                            ->latest()
+                            ->get();
+        
         return view('dashboard.dashboard_karyawan', [
             'nama' => $user->nama,
-            'presensi' => $presensi,
+            'presensi' => PresensiHarian::where('id_user', $user->id_user)->whereDate('tanggal', $today)->first(),
             'chartData' => $chartData,
             'pengajuan' => $pengajuans,
+            'periode' => $periode
         ]);
     }
 }
