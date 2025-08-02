@@ -327,15 +327,15 @@
                 </a> 
                 FORM PENGAJUAN
             </div>
+            @if(session('success'))
+                <div style="margin: 20px; padding: 15px; background-color: #d4edda; color: #155724; border-radius: 5px; border: 1px solid #c3e6cb;">
+                    {{ session('success') }}
+                </div>
+            @endif
 
             <div class="form-wrapper">
                 <div class="form-box">
                     <h2>Form Pengajuan</h2>
-                    @if(session('success'))
-                        <div style="color: green; text-align: center; margin-bottom: 10px;">
-                            {{ session('success') }}
-                        </div>
-                    @endif
                     <form id="formPengajuan" method="POST" action="{{ route('pengajuan.store') }}" enctype="multipart/form-data">
                     @csrf
 
