@@ -309,6 +309,7 @@
                                     <th>Divisi</th>
                                     <th>Tanggal</th>
                                     <th>Jam Masuk</th>
+                                    <th>Status Kehadiran</th>
                                     <th>Jam Keluar</th>
                                     <th>Foto Masuk</th>
                                     <th>Foto Keluar</th>
@@ -321,6 +322,7 @@
                                     <td>{{ $harian->user->division->name ?? '-' }}</td>
                                     <td>{{ \Carbon\Carbon::parse($harian->tanggal)->format('d-m-Y') }}</td>
                                     <td>{{ \Carbon\Carbon::parse($harian->jam_masuk)->format('H:i') }}</td>
+                                    <td>{{ $harian->status_kehadiran ?? '-' }}</td>
                                     <td>{{ $harian->jam_keluar ? \Carbon\Carbon::parse($harian->jam_keluar)->format('H:i') : '-' }}</td>
                                     <td>
                                         @if ($harian->foto_masuk)
