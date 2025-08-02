@@ -404,7 +404,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card-body d-flex flex-column align-items-center overflow-auto" style="max-height: 360px;">
+                            <div class="card-body" style="height: 360px; overflow-y: scroll;">
                                 @forelse($pengajuans as $pengajuan)
                                     <div class="pengajuan-item w-100" style="border: 1px solid #eee; border-radius: 8px; padding: 10px; margin-bottom: 15px; text-align: left;">
                                         <p style="margin-bottom: 10px;">
