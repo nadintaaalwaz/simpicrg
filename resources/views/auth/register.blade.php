@@ -228,6 +228,8 @@
         .register-box {
         box-shadow: 0 0 10px rgba(255, 0, 0, 0.3); /* gold glow */
         transition: box-shadow 0.3s ease-in-out;
+        position: relative;
+        z-index: 1;
         }
 
         .register-box:hover {
@@ -257,6 +259,40 @@
         margin: 0 auto 10px;
         animation: tuingTuing 2s infinite ease-in-out;
         }
+        .bubble {
+        position: absolute;
+        border-radius: 50%;
+        animation: floatBubble 8s infinite ease-in-out;
+        z-index: 0;
+        opacity: 0.6;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes floatBubble {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 0.7;
+        }
+        50% {
+            transform: translateY(-100px) scale(1.2);
+            opacity: 0.3;
+        }
+        100% {
+            transform: translateY(0) scale(1);
+            opacity: 0.6;
+        }
+        }
+
+        .bubble1 { width: 30px; height: 30px; left: 10%; top: 85%; background-color: #ff6b6b; animation-delay: 0s; }
+        .bubble2 { width: 40px; height: 40px; left: 80%; top: 90%; background-color: #6bc5ff; animation-delay: 2s; }
+        .bubble3 { width: 25px; height: 25px; left: 25%; top: 88%; background-color: #ffe66d; animation-delay: 1s; }
+        .bubble4 { width: 35px; height: 35px; left: 70%; top: 75%; background-color: #a29bfe; animation-delay: 3s; }
+        .bubble5 { width: 28px; height: 28px; left: 50%; top: 95%; background-color: #55efc4; animation-delay: 4s; }
+
+        .bubble6 { width: 35px; height: 35px; left: 15%; top: 5%; background-color: #74b9ff; animation-delay: 1s; }
+        .bubble7 { width: 40px; height: 40px; left: 85%; top: 3%; background-color: #fab1a0; animation-delay: 2s; }
+        .bubble8 { width: 30px; height: 30px; left: 40%; top: 0%; background-color: #fd79a8; animation-delay: 0.5s; }
+
         @media screen and (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
@@ -356,6 +392,16 @@
                 SILAHKAN BUAT AKUN ANDA DI 
                 <img src="/simpi.png" alt="SIMPI-CRG" style="height:40px; vertical-align:middle;" class="simpi-logo">
             </h3>
+
+            <!-- Bubble animasi latar belakang -->
+            <div class="bubble bubble1"></div>
+            <div class="bubble bubble2"></div>
+            <div class="bubble bubble3"></div>
+            <div class="bubble bubble4"></div>
+            <div class="bubble bubble5"></div>
+            <div class="bubble bubble6"></div>
+            <div class="bubble bubble7"></div>
+            <div class="bubble bubble8"></div>
 
             <form action="{{ url('/register') }}" method="POST" enctype="multipart/form-data" class="register-box">
                 @csrf

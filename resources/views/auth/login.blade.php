@@ -47,6 +47,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      position: relative;
     }
 
     .main-content h3 {
@@ -249,6 +250,104 @@
       margin: 0 auto 10px;
       animation: tuingTuing 2s infinite ease-in-out;
     }
+    .bubble-wrapper {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0; /* penting agar tidak menutupi form */
+      pointer-events: none; /* agar tidak mengganggu klik */
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatBubble 10s infinite ease-in-out;
+      opacity: 0.5;
+      filter: blur(1px);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes floatBubble {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(-120px) scale(1.3);
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+      }
+    }
+
+    /* 🌈 Bubble lebih besar, berwarna, dan banyak */
+    .bubble1 {
+      width: 40px;
+      height: 40px;
+      left: 5%;
+      top: 10%;
+      background-color: #ffadad;
+      animation-delay: 0s;
+    }
+    .bubble2 {
+      width: 35px;
+      height: 35px;
+      left: 20%;
+      top: 20%;
+      background-color: #ffd6a5;
+      animation-delay: 1s;
+    }
+    .bubble3 {
+      width: 50px;
+      height: 50px;
+      left: 80%;
+      top: 15%;
+      background-color: #fdffb6;
+      animation-delay: 2s;
+    }
+    .bubble4 {
+      width: 45px;
+      height: 45px;
+      left: 65%;
+      top: 5%;
+      background-color: #caffbf;
+      animation-delay: 3s;
+    }
+    .bubble5 {
+      width: 40px;
+      height: 40px;
+      left: 10%;
+      top: 80%;
+      background-color: #9bf6ff;
+      animation-delay: 0.5s;
+    }
+    .bubble6 {
+      width: 30px;
+      height: 30px;
+      left: 50%;
+      top: 90%;
+      background-color: #a0c4ff;
+      animation-delay: 1.5s;
+    }
+    .bubble7 {
+      width: 35px;
+      height: 35px;
+      left: 75%;
+      top: 85%;
+      background-color: #bdb2ff;
+      animation-delay: 2.5s;
+    }
+    .bubble8 {
+      width: 25px;
+      height: 25px;
+      left: 30%;
+      top: 88%;
+      background-color: #ffc6ff;
+      animation-delay: 3.5s;
+    }
 
     @media screen and (max-width: 768px) {
       .mobile-navbar {
@@ -321,6 +420,17 @@
             @endforeach
         </div>
       @endif
+
+      <div class="bubble bubble1"></div>
+      <div class="bubble bubble2"></div>
+      <div class="bubble bubble3"></div>
+      <div class="bubble bubble4"></div>
+      <div class="bubble bubble5"></div>
+      <div class="bubble bubble6"></div>
+      <div class="bubble bubble7"></div>
+      <div class="bubble bubble8"></div>
+      <div class="bubble bubble9"></div>
+      <div class="bubble bubble10"></div>
 
       <form action="{{ url('/login') }}" method="POST" class="login-box">
         @csrf
