@@ -6,6 +6,8 @@
   <title>Login - SIMPI-CRG</title>
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Roboto&display=swap" rel="stylesheet">
+
   <style>
     * {
       box-sizing: border-box;
@@ -84,14 +86,21 @@
     }
 
     .form-input {
-      width: 100%; 
+      width: 100%;
       padding: 15px;
       border: none;
       border-radius: 50px;
       display: block;
-      transition: background-color 0.3s ease;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); /* ✅ Bayangan emas */
+      background-color: #fff;
     }
-    
+
+    .form-input:focus {
+      outline: none;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.8); /* ✅ Glow lebih kuat saat focus */
+    }
+
     input[type="email"].form-input {
         width: 90%;
         margin: 10px auto;
@@ -191,6 +200,55 @@
     .overlay.active {
       display: block;
     }
+    .login-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .user-icon {
+      font-size: 50px;
+      display: block;
+      margin: 0 auto;
+      color: white;
+    }
+
+    .login-text {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .login-box {
+      background-color: #600000;
+      padding: 40px;
+      border-radius: 20px;
+      color: white;
+      width: 400px;
+      max-width: 100%;
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.4); /* ✅ efek bayangan */
+    }
+    @keyframes tuingTuing {
+      0%, 100% {
+        transform: rotate(0deg) scale(1);
+      }
+      25% {
+        transform: rotate(5deg) scale(1.05);
+      }
+      50% {
+        transform: rotate(-5deg) scale(0.95);
+      }
+      75% {
+        transform: rotate(3deg) scale(1.02);
+      }
+    }
+
+    .user-image-tuing {
+      width: 65px;
+      height: 65px;
+      display: block;
+      margin: 0 auto 10px;
+      animation: tuingTuing 2s infinite ease-in-out;
+    }
 
     @media screen and (max-width: 768px) {
       .mobile-navbar {
@@ -266,10 +324,10 @@
 
       <form action="{{ url('/login') }}" method="POST" class="login-box">
         @csrf
-        <div class="icon-user">
-          <i class="fi fi-sr-user"></i>
+        <div class="login-title">
+          <img src="/user.png" alt="User Icon Lucu" class="user-image-tuing">
+          <div class="login-text">Login</div>
         </div>
-        <h2>Login</h2>
         @csrf <!-- Token CSRF -->
 
         <label for="email">Email</label>

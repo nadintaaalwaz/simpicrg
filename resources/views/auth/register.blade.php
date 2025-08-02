@@ -56,16 +56,15 @@
             text-align: center;
             margin-top: 0px;
         }
-
         .register-box {
-            background-color: #600000;
-            padding: 40px;
-            border-radius: 20px;
-            color: white;
-            width: 500px;
-            max-width: 100%;
+        background-color: #600000;
+        padding: 40px;
+        border-radius: 20px;
+        color: white;
+        width: 500px;           /* ✅ Lebar besar untuk desktop */
+        max-width: 100%;
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.4); /* Efek glow emas */
         }
-
         .register-box h2 {
             text-align: center;
             margin-bottom: 25px;
@@ -104,6 +103,22 @@
             color: black;
             font-size: 14px;
             width: 100%;
+        }
+        /* Efek bayangan emas untuk input, select, dan file upload */
+        .form-group input,
+        .form-group select,
+        .form-group .password-wrapper input,
+        .input-wrapper input[type="file"] {
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group .password-wrapper input:focus,
+        .input-wrapper input[type="file"]:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
         }
 
         .password-wrapper {
@@ -209,6 +224,39 @@
         .simpi-logo {
             height: 40px;
         }
+        /* Efek glow emas di box form */
+        .register-box {
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.7); /* gold glow */
+        transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .register-box:hover {
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.9);
+        }
+
+        /* Animasi lucu untuk user image */
+        @keyframes tuingTuing {
+        0%, 100% {
+            transform: rotate(0deg) scale(1);
+        }
+        25% {
+            transform: rotate(5deg) scale(1.05);
+        }
+        50% {
+            transform: rotate(-5deg) scale(0.95);
+        }
+        75% {
+            transform: rotate(3deg) scale(1.02);
+        }
+        }
+
+        .user-image-tuing {
+        width: 65px;
+        height: 65px;
+        display: block;
+        margin: 0 auto 10px;
+        animation: tuingTuing 2s infinite ease-in-out;
+        }
         @media screen and (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
@@ -312,9 +360,10 @@
             <form action="{{ url('/register') }}" method="POST" enctype="multipart/form-data" class="register-box">
                 @csrf
                 <h2 style="display: flex; flex-direction: column; align-items: center;">
-                    <i class="fa fa-user" style="font-size: 40px; margin-bottom: 8px;"></i>
+                    <img src="/user.png" alt="User Icon Lucu" class="user-image-tuing" />
                     <span>Registrasi</span>
                 </h2>
+
                 <div class="form-group">
                     <label for="name">Nama Lengkap</label>
                     <input type="text" name="name" required />
