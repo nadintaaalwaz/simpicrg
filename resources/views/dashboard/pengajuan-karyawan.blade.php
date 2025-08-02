@@ -276,7 +276,17 @@
             .form-box {
                 padding: 20px;
                 /* Memberi lebar minimum agar layout tidak rusak dan memicu scroll */
-                min-width: 500px;
+                width: 100%;
+            }
+            /* TAMBAHKAN agar form lebih fleksibel */
+            .form-wrapper {
+                width: 100%;
+                padding: 0 10px;
+            }
+            /* 👇 Tambahan untuk memperkecil tulisan file upload */
+            .file-upload-container > label,
+            #file-name {
+                font-size: 12px;
             }
         }
     </style>
