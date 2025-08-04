@@ -280,10 +280,10 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Nama Lengkap</th>
-                            <th>Email</th>
-                            <th>Password</th>
-                            <th>Aksi</th>
+                            <th style="text-align: center;">Nama Lengkap</th>
+                            <th style="text-align: center;">Email</th>
+                            <th style="text-align: center;">Password</th>
+                            <th style="text-align: center;">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -291,10 +291,10 @@
                         @forelse ($users as $user)
                             <tr>
                                 <td>{{ $user->nama }}</td>
-                                <td>{{ $user->email }}</td>
-                                <td>********</td>
+                                <td style="text-align: center;">{{ $user->email }}</td>
+                                <td style="text-align: center;">********</td>
                                 <td>
-                                    <div class="action-buttons">
+                                    <div class="action-buttons" style="display: flex; justify-content: center; align-items: center; gap: 8px;">
                                         {{-- Jika superadmin, bisa edit & hapus semua --}}
                                         @if(Auth::user()->role === 'superadmin')
                                             <a href="{{ route('superadmin.user.edit', $user->id_user) }}" class="btn-edit">Edit</a>
