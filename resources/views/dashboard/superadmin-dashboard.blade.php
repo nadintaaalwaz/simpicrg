@@ -312,19 +312,19 @@
                             <table class="table table-bordered mb-0">
                                 <thead>
                                     <tr>
-                                        <th>No</th>
-                                        <th>Keterangan</th>
-                                        <th>Tanggal</th>
-                                        <th>Aksi</th>
+                                        <th style="text-align: center;">No</th>
+                                        <th style="text-align: center;">Keterangan</th>
+                                        <th style="text-align: center;">Tanggal</th>
+                                        <th style="text-align: center;">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach($hariLibur as $index => $libur)
                                     <tr>
-                                        <td>{{ $index + 1 }}</td>
+                                        <td style="text-align: center;">{{ $index + 1 }}</td>
                                         <td>{{ $libur->keterangan }}</td>
-                                        <td>{{ \Carbon\Carbon::parse($libur->tanggal)->format('d-m-Y') }}</td>
-                                        <td>
+                                        <td style="text-align: center;">{{ \Carbon\Carbon::parse($libur->tanggal)->format('d-m-Y') }}</td>
+                                        <td style="text-align: center;">
                                             <form action="{{ route('superadmin.hari_libur.destroy', $libur->id_libur) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus hari libur ini?')">
                                                 @csrf
                                                 @method('DELETE')

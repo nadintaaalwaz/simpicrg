@@ -256,33 +256,33 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Nama</th>
-                            <th>Jenis Pengajuan</th>
-                            <th>Tanggal</th>
-                            <th>Keterangan Tambahan</th>
-                            <th>Bukti</th>
-                            <th>Status</th>
+                            <th style="text-align: center;">Nama Lengkap</th>
+                            <th style="text-align: center;">Jenis Pengajuan</th>
+                            <th style="text-align: center;">Tanggal</th>
+                            <th style="text-align: center;">Keterangan Tambahan</th>
+                            <th style="text-align: center;">Bukti</th>
+                            <th style="text-align: center;">Status</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($pengajuans as $item)
                             <tr>
                                 <td>{{ $item->user->nama ?? 'Tidak Diketahui' }}</td>
-                                <td>{{ $item->keterangan }}</td>
-                                <td>
+                                <td style="text-align: center;">{{ $item->keterangan }}</td>
+                                <td style="text-align: center;">
                                     {{ \Carbon\Carbon::parse($item->tanggal_mulai)->format('d M Y') }} 
                                     -
                                     {{ \Carbon\Carbon::parse($item->tanggal_selesai)->format('d M Y') }}
                                 </td>
                                 <td>{{ $item->keterangan_tambahan ?? '-' }}</td>
-                                <td>
+                                <td style="text-align: center;">
                                     @if ($item->bukti)
                                         <a href="{{ asset('storage/' . $item->bukti) }}" target="_blank">Lihat</a>
                                     @else
                                         Tidak ada
                                     @endif
                                 </td>
-                                <td>
+                                <td style="text-align: center;">
                                     <select onchange="handleStatusChange(this, {{ $item->id_pengajuan }})">
                                         <option value="Menunggu" {{ $item->status == 'Menunggu' ? 'selected' : '' }}>Menunggu</option>
                                         <option value="Disetujui" {{ $item->status == 'Disetujui' ? 'selected' : '' }}>Disetujui</option>
