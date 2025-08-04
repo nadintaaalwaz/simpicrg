@@ -243,7 +243,7 @@
             </div>
             <ul>
                 <li><a href="{{route('dashboard.superadmin') }}"><i class="fas fa-home"></i> Dashboard</a></li>
-                <li><a href="{{route('superadmin.pengajuan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
+                <li><a href="{{route('superadmin.pengajuan') }}"><i class="fas fa-file-alt"></i> Perizinan</a></li>
                 <li><a href="{{route('superadmin.monitoring') }}"><i class="fas fa-chart-line"></i> Monitoring</a></li>
                 <li><a href="{{ route('superadmin.user.management') }}"><i class="fas fa-users-cog"></i> User Management</a></li>
             </ul>
@@ -386,7 +386,7 @@
                     <div class="col-md-6 mb-4">
                         <div class="card h-100" style="min-height: 480px;"> 
                             <div class="card-header bg-light">
-                                <h6 class="mb-2">Daftar Pengajuan</h6>
+                                <h6 class="mb-2">Daftar Perizinan</h6>
                                 <div class="row">
                                     <div class="col-md-4 mb-2">
                                         <input type="text" class="form-control" placeholder="Cari Nama...">
@@ -408,7 +408,7 @@
                                 @forelse($pengajuans as $pengajuan)
                                     <div class="pengajuan-item w-100" style="border: 1px solid #eee; border-radius: 8px; padding: 10px; margin-bottom: 15px; text-align: left;">
                                         <p style="margin-bottom: 10px;">
-                                            <strong>Pengajuan</strong> {{ \Carbon\Carbon::parse($pengajuan->created_at)->translatedFormat('l, d M Y') }}
+                                            <strong>Perizinan</strong> {{ \Carbon\Carbon::parse($pengajuan->created_at)->translatedFormat('l, d M Y') }}
                                             @php
                                                 $badgeColor = '#6c757d';
                                                 if ($pengajuan->keterangan == 'Izin') $badgeColor = '#34c38f';
@@ -439,7 +439,7 @@
                                     </div>
                                 @empty
                                     <div class="text-center text-muted p-3">
-                                        <p>Belum ada data pengajuan.</p>
+                                        <p>Belum ada data perizinan.</p>
                                     </div>
                                 @endforelse
                             </div>

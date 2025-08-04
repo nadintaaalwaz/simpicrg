@@ -259,7 +259,7 @@
             <ul>
                 <li><a href="{{ route('dashboard.dashboard_karyawan') }}"><i class="fas fa-home"></i> Dashboard</a></li>
                 <li><a href="{{ route('presensi.index') }}"><i class="fas fa-pen"></i> Presensi</a></li>
-                <li><a href="{{ route('pengajuan-karyawan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
+                <li><a href="{{ route('pengajuan-karyawan') }}"><i class="fas fa-file-alt"></i> Perizinan</a></li>
                 <li><a href="{{ route('riwayat') }}"><i class="fas fa-history"></i> Riwayat</a></li>
                 <li><a href="{{ route('profile') }}"><i class="fas fa-user"></i> Profile</a></li>
             </ul>
@@ -352,7 +352,7 @@
 
                 <!-- Daftar Pengajuan dengan Scroll -->
                 <div style="flex: 1; min-width: 300px; background-color: #fff; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 10px; max-height: 540px; display: flex; flex-direction: column;">
-                    <h3>Daftar Pengajuan</h3>
+                    <h3>Daftar Perizinan</h3>
 
                     <!-- SEARCH FILTER -->
                     <div style="margin-bottom: 15px;">
@@ -365,7 +365,7 @@
                         @forelse ($pengajuan as $p)
                             <div class="pengajuan-item" style="border: 1px solid #ccc; border-radius: 8px; padding: 10px; margin-bottom: 15px;">
                                 <p style="margin-bottom: 10px;">
-                                    <strong>Pengajuan</strong> {{ \Carbon\Carbon::parse($p->created_at)->translatedFormat('l, d M Y') }}
+                                    <strong>Perizinan</strong> {{ \Carbon\Carbon::parse($p->created_at)->translatedFormat('l, d M Y') }}
 
                                     {{-- Badge Keterangan (Izin, Sakit, Cuti) dengan warna dinamis --}}
                                     @php
@@ -397,7 +397,7 @@
                         @empty
                             {{-- Tampilkan pesan ini jika tidak ada data pengajuan --}}
                             <div class="pengajuan-item" style="text-align: center; color: #6c757d; padding: 20px;">
-                                <p>Belum ada data pengajuan.</p>
+                                <p>Belum ada data perizinan.</p>
                             </div>
                         @endforelse
                     </div>

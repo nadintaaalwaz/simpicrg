@@ -243,7 +243,7 @@
         <div class="main-content">
             <div class="header">
                 <a href="{{ route('dashboard.superadmin') }}" style="margin-right: 10px; color: #600000; text-decoration: none;">
-                    <i class="fas fa-arrow-left"></i> Pengajuan
+                    <i class="fas fa-arrow-left"></i> Perizinan
                 </a>
             </div>
 
@@ -259,7 +259,7 @@
                     <thead>
                         <tr>
                             <th style="text-align: center;">Nama Lengkap</th>
-                            <th style="text-align: center;">Jenis Pengajuan</th>
+                            <th style="text-align: center;">Jenis Perizinan</th>
                             <th style="text-align: center;">Tanggal</th>
                             <th style="text-align: center;">Keterangan Tambahan</th>
                             <th style="text-align: center;">Bukti</th>

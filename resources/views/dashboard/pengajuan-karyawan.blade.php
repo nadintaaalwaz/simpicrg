@@ -309,7 +309,7 @@
             <ul>
                 <li><a href="{{ route('dashboard.dashboard_karyawan') }}"><i class="fas fa-home"></i> Dashboard</a></li>
                 <li><a href="{{ route('presensi.index') }}"><i class="fas fa-pen"></i> Presensi</a></li>
-                <li><a href="{{ route('pengajuan-karyawan') }}"><i class="fas fa-file-alt"></i> Pengajuan</a></li>
+                <li><a href="{{ route('pengajuan-karyawan') }}"><i class="fas fa-file-alt"></i> Perizinan</a></li>
                 <li><a href="{{ route('riwayat') }}"><i class="fas fa-history"></i> Riwayat</a></li>
                 <li><a href="{{ route('profile') }}"><i class="fas fa-user"></i> Profile</a></li>
             </ul>
@@ -325,7 +325,7 @@
                 <a href="{{ route('dashboard.dashboard_karyawan') }}" style="color: #600000; text-decoration: none;">
                     <i class="fas fa-arrow-left"></i>
                 </a> 
-                FORM PENGAJUAN
+                FORM PERIZINAN
             </div>
             @if(session('success'))
                 <div style="margin: 20px; padding: 15px; background-color: #d4edda; color: #155724; border-radius: 5px; border: 1px solid #c3e6cb;">
@@ -335,7 +335,7 @@
 
             <div class="form-wrapper">
                 <div class="form-box">
-                    <h2>Form Pengajuan</h2>
+                    <h2>Form Perizinan</h2>
                     <form id="formPengajuan" method="POST" action="{{ route('pengajuan.store') }}" enctype="multipart/form-data">
                     @csrf
 
@@ -389,7 +389,7 @@
                 <table>
                     <thead>
                         <tr>
-                            <th style="text-align: center;">Jenis Pengajuan</th>
+                            <th style="text-align: center;">Jenis Perizinan</th>
                             <th style="text-align: center;">Tanggal</th>
                             <th style="text-align: center;">Keterangan Tambahan</th>
                             <th style="text-align: center;">Status</th>
