@@ -249,7 +249,9 @@
 
             <!-- Search Bar Full Width -->
             <div class="search-filter">
-                <input type="text" placeholder="Cari berdasarkan nama dan tanggal...">
+                <form method="GET" action="{{ route('superadmin.pengajuan') }}">
+                    <input type="text" name="keyword" value="{{ request('keyword') }}" placeholder="Cari nama atau tanggal (YYYY-MM-DD)...">
+                </form>
             </div>
 
             <div class="table-container">

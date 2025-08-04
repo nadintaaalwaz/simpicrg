@@ -42,11 +42,23 @@ class PengajuanController extends Controller
 
         return redirect()->route('pengajuan-karyawan')->with('success', 'Pengajuan berhasil dikirim.');
     }
-    public function indexSuperadmin()
+    public function indexSuperadmin(Request $request)
     {
-        $pengajuans = Pengajuan::with('user')->latest()->get();
+        $keyword = $request->keyword;
+
+        $pengajuans = Pengajuan::with('user')
+            ->when($keyword, function ($query) use ($keyword) {
+                $query->whereHas('user', function ($q) use ($keyword) {
+                    $q->where('nama', 'like', '%' . $keyword . '%');
+                })->orWhereDate('tanggal_mulai', $keyword)
+                ->orWhereDate('tanggal_selesai', $keyword);
+            })
+            ->latest()
+            ->get();
+
         return view('dashboard.superadmin-pengajuan', compact('pengajuans'));
     }
+
     public function updateStatus(Request $request)
     {
         $request->validate([
