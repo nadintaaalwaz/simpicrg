@@ -166,13 +166,74 @@
             overflow-x: auto;
             -webkit-overflow-scrolling: touch; 
         }
-        
+
+        .search-container {
+            margin-bottom: 15px;
+        }
+        .actions-container {
+            margin-bottom: 20px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px; 
+        }
+
+        .filter-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .filter-form select, .filter-form button, .filter-form a {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .filter-form select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            padding-right: 30px; 
+            background-image: none;
+        }
+
+        .filter-form button {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+            cursor: pointer;
+        }
+        .filter-form a {
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+        }
+
         .table-actions {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
             flex-wrap: wrap;
+            gap: 10px; 
+        }
+
+        .search-wrapper {
+            flex: 1; /* Membuat search bar mengambil ruang yang tersedia */
+            min-width: 200px; /* Lebar minimum untuk search bar */
         }
 
         .table-actions input[type="text"] {
@@ -181,10 +242,9 @@
             border-radius: 8px;
             width: 100%;
             font-size: 14px;
-            margin-top: 5px;
         }
 
-        .table-actions button {
+        .btn-pdf {
             background-color: #600000;
             color: white;
             border: none;
@@ -192,23 +252,14 @@
             border-radius: 8px;
             cursor: pointer;
             font-weight: bold;
+            text-decoration: none; /* Menghapus garis bawah pada link */
+            display: inline-flex;
+            align-items: center;
+            gap: 8px; /* Jarak antara ikon dan teks */
+            white-space: nowrap; /* Mencegah teks turun baris */
         }
-
-        .tab-buttons button {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            color: #f3f1f1;
-            background-color: #600000;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        .tab-buttons {
-            margin-bottom: 10px;
-        }
-        .tab-buttons button.active {
+        .btn-pdf:hover {
             background-color: #8b2c2a;
-            color: #f3f1f1;
         }
 
         .table-container p {
@@ -284,10 +335,42 @@
                 RIWAYAT PRESENSI
             </div>
 
-            <div id="search-harian" class="table-actions" style="display: block;">
-                <input type="text" id="searchHarian" placeholder="Search..." onkeyup="filterTable('harian', this.value)">
-            </div>
+            <div class="actions-container">
+                <div class="search-container">
+                    <input type="text" id="searchHarian" placeholder="Cari di tabel berdasarkan nama atau tanggal..." onkeyup="filterTable('harian', this.value)">
+                </div>
 
+                <div class="filter-container">
+                    <form action="{{ route('riwayat') }}" method="GET" class="filter-form">
+                        <select name="month">
+                            <option value="">-- Semua Bulan --</option>
+                            @for ($i = 1; $i <= 12; $i++)
+                                <option value="{{ $i }}" {{ (request('month') == $i) ? 'selected' : '' }}>
+                                    {{ \Carbon\Carbon::create()->month($i)->isoFormat('MMMM') }}
+                                </option>
+                            @endfor
+                        </select>
+
+                        <select name="year">
+                            <option value="">-- Semua Tahun --</option>
+                            @for ($i = date('Y'); $i >= date('Y') - 5; $i--)
+                                <option value="{{ $i }}" {{ (request('year') == $i) ? 'selected' : '' }}>
+                                    {{ $i }}
+                                </option>
+                            @endfor
+                        </select>
+
+                        <button type="submit">Filter</button>
+                        <a href="{{ route('riwayat') }}">Reset</a>
+                    </form>
+                    
+                    <a href="{{ route('riwayat.pdf', ['month' => request('month'), 'year' => request('year')]) }}" class="btn-pdf" target="_blank">
+                        <i class="fas fa-file-pdf"></i>
+                        Unduh PDF
+                    </a>
+                </div>
+            </div>
+            
             <div class="table-container">
                 <div id="harian" class="tab-content">
                     <p>Menampilkan Seluruh Riwayat Presensi Harian</p>
@@ -330,12 +413,13 @@
                                     </td>
                                 </tr>
                                 @empty
-                                <tr><td colspan="7">Tidak ada data</td></tr>
-                                @endforelse
+                                <tr><td colspan="8">Tidak ada data</td></tr> @endforelse
                             </tbody>
                         </table>
                     </div>
                 </div>
+            </div>
+        </div>
     </div>
     
     <script>
@@ -344,23 +428,11 @@
             document.querySelector('.overlay').classList.toggle('active');
         }
 
-        function showTab(tab) {
-            const harian = document.getElementById('harian');
-            const searchHarian = document.getElementById('search-harian');
-            const btnHarian = document.getElementById('btn-harian');
-
-            harian.style.display = 'block';
-            searchHarian.style.display = 'block';
-            btnHarian.classList.add('active');
-        }
-
-
         function normalizeDate(text) {
-            // Mengembalikan format date yang disederhanakan untuk pencocokan
             const parts = text.split("-");
             if (parts.length === 3) {
                 const [day, month, year] = parts;
-                return `${year}-${month}-${day}`; // jadikan yyyy-mm-dd
+                return `${year}-${month}-${day}`; 
             }
             return text;
         }
@@ -371,22 +443,24 @@
             const search = searchValue.toLowerCase().trim();
 
             rows.forEach(row => {
-                const dateCell = row.cells[2];
-                if (dateCell) {
+                if (row.cells.length > 1) {
+                    const nameCell = row.cells[0];
+                    const dateCell = row.cells[2];
+
+                    const nameText = (nameCell.textContent || nameCell.innerText).toLowerCase().trim();
                     const dateText = (dateCell.textContent || dateCell.innerText).toLowerCase().trim();
-                    const normalized = normalizeDate(dateText);
-                    const showRow =
-                        dateText.includes(search) ||
-                        normalized.includes(search) ||
+                    const normalizedDate = normalizeDate(dateText);
+
+                    const showRow = 
+                        nameText.includes(search) || 
+                        dateText.includes(search) || 
+                        normalizedDate.includes(search) ||
                         search === "";
+                    
                     row.style.display = showRow ? "" : "none";
                 }
             });
         }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            showTab('harian'); 
-        });
     </script>
 </body>
 </html>

@@ -111,3 +111,8 @@ Route::get('/check-email', function (\Illuminate\Http\Request $request) {
     $exists = \App\Models\User::where('email', $request->email)->exists();
     return response()->json(['exists' => $exists]);
 });
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/riwayat/pdf', [RiwayatController::class, 'generatePDF'])->name('riwayat.pdf');
+    Route::get('/rekap-formal/{userId}/{year}/{month}', [App\Http\Controllers\RiwayatController::class, 'generateFormalPDF'])->name('rekap.formal.pdf');
+});
