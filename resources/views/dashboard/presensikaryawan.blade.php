@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Presensi Karyawan</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
     <style>
         * {
             box-sizing: border-box;
@@ -159,6 +162,7 @@
         }
 
         .welcome {
+            font-family: 'Poppins', sans-serif;
             font-size: 30px;
             color: #600000;
             font-weight: bold;
@@ -206,7 +210,47 @@
             font-size: 56px;
             margin-bottom: 15px;
         }
+        .welcome {
+            font-size: 30px;
+            color: #600000;
+            font-weight: bold;
+            margin-bottom: 30px;
+            margin-top: 30px;
+            text-align: center;
+            padding: 0 10px;
+            word-wrap: break-word;
+        }
+        .jam-kerja-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            background: #eef2f7;
+            border-radius: 30px;
+            padding: 20px 40px;
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .smile-bounce {
+            animation: realBounce 1s infinite;
+            display: inline-block;
+            }
 
+            @keyframes realBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            70% {
+                transform: translateY(-10px);
+            }
+        }
         @media (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
@@ -225,21 +269,75 @@
                 padding: 20px;
                 padding-top: 80px;
             }
-            
+
             .cards {
                 gap: 30px;
                 margin-top: 20px;
                 margin-bottom: 20px;
             }
+
             .card {
                 width: 220px;
                 height: 160px;
             }
+
             .card .label {
                 font-size: 16px;
             }
+
             .card i {
                 font-size: 48px;
+            }
+
+            /* Spacing time & presensi */
+            .time-section {
+                text-align: center;
+                margin-top: 0;
+                margin-bottom: 20px; /* ✅ Pastikan jarak tidak terlalu jauh */
+            }
+
+            .jam-kerja-box {
+                flex-direction: row;
+                flex-wrap: wrap;               /* ✅ Biarkan wrap jika terlalu sempit */
+                gap: 20px;
+                justify-content: center;       /* ✅ Tengah */
+                align-items: center;
+                padding: 15px 20px;
+                border-radius: 20px;
+                max-width: 90%;                /* ✅ Agar tidak terlalu lebar */
+                margin: 0 auto 20px auto;      /* ✅ Posisi tengah + jarak bawah */
+            }
+
+            .jam-kerja-box div {
+                text-align: center;
+                flex: 1;
+            }
+
+            .jam-kerja-box i {
+                font-size: 32px !important;
+                color: #600000;
+                text-align: center;
+                width: 100%;
+            }
+
+            .header {
+                margin-bottom: 0px;
+            }
+
+            #tanggal-indonesia {
+                font-size: 20px !important;
+            }
+
+            #jam-sekarang {
+                font-size: 32px !important;
+            }
+
+            .jam-kerja-box div[style*="font-size: 28px"] {
+                font-size: 22px !important;
+            }
+
+            .jam-kerja-box div[style*="font-size: 18px"] {
+                font-size: 14px !important;
             }
         }
     </style>
@@ -290,9 +388,28 @@
             </div>
             
             <div class="welcome">
-                HALO {{ strtoupper($nama) }} SELAMAT DATANG DI WEBSITE SIMPI-CRG
+                HALO {{ strtoupper($nama) }} SILAHKAN PRESENSI
+                <i class="fa-solid fa-face-smile smile-bounce" style="color: #600000; margin-left: 8px;"></i>
             </div>
 
+            <div class="time-section" style="text-align: center; margin-top: 5px;">
+                <div id="tanggal-indonesia" style="font-size: 28px; font-weight: 600; color: #222; margin-bottom: 10px;"></div>
+                <div id="jam-sekarang" style="font-size: 48px; font-weight: bold; color:#600000; margin-bottom: 20px;"></div>
+
+                <div class="jam-kerja-box">
+                    <div style="text-align: center;">
+                        <div style="font-size: 18px; color: #555;">Jam Masuk</div>
+                        <div style="font-size: 28px; font-weight: bold; color:#600000;">08:00</div>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <i class="fas fa-clock" style="font-size: 36px; color: #600000;"></i>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 18px; color: #555;">Jam Pulang</div>
+                        <div style="font-size: 28px; font-weight: bold; color: #600000;">16:30</div>
+                    </div>
+                </div>
+            </div>
             <div class="cards">
                 <a href="{{ route('presensi.cekMasuk') }}" class="presensi-link" data-label="Presensi Masuk" style="text-decoration: none;">
                     <div class="card">
@@ -310,6 +427,23 @@
             </div>
         </div>
     </div>
+    <script>
+        const tanggalElement = document.getElementById('tanggal-indonesia');
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const hariIni = new Date().toLocaleDateString('id-ID', options);
+        tanggalElement.innerText = hariIni;
+
+        function updateJam() {
+            const now = new Date();
+            const jam = now.getHours().toString().padStart(2, '0');
+            const menit = now.getMinutes().toString().padStart(2, '0');
+            const detik = now.getSeconds().toString().padStart(2, '0');
+            document.getElementById('jam-sekarang').innerText = `${jam}:${menit}:${detik} WIB`;
+        }
+
+        setInterval(updateJam, 1000);
+        updateJam();
+    </script>
 
     <script>
         function toggleSidebar() {
