@@ -253,11 +253,6 @@
                 </a>
             </div>
 
-            <div class="tab-buttons">
-                <button class="active" onclick="showTab('harian')">Presensi Harian</button>
-                <button onclick="showTab('kegiatan')">Presensi Kegiatan</button>
-            </div>
-
             <!-- Presensi Harian -->
             <div id="harian" class="tab-content active">
                 <div class="search-filter" style="margin-bottom: 20px;">
@@ -295,56 +290,6 @@
                 </div>
             </div>
 
-            <!-- Presensi Kegiatan -->
-            <div id="kegiatan" class="tab-content">
-                <div class="search-filter" style="margin-bottom: 20px;">
-                    <input type="text" id="searchKegiatan" placeholder="Cari nama, divisi, tanggal, kegiatan..." style="padding: 10px; width: 100%; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
-                </div>
-                <div class="table-container">
-                    <table id="tabelKegiatan">
-                        <thead>
-                            <tr>
-                                <th>Nama</th>
-                                <th>Divisi</th>
-                                <th>Tanggal</th>
-                                <th>Waktu Kegiatan</th>
-                                <th>Kegiatan</th>
-                                <th>Foto</th>
-                                <th>Gmaps</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        @forelse ($presensiKegiatan as $kegiatan)
-                            <tr>
-                                <td>{{ $kegiatan->user->nama ?? 'User tidak ditemukan' }}</td>
-                                <td>{{ $kegiatan->user->division->name ?? 'N/A' }}</td>
-                                <td>{{ \Carbon\Carbon::parse($kegiatan->tanggal)->format('d-m-Y') }}</td>
-                                <td>{{ $kegiatan->waktu_kegiatan }}</td>
-                                <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
-                                <td>
-                                    @if ($kegiatan->foto)
-                                        <a href="{{ asset('storage/' . $kegiatan->foto) }}" target="_blank" style="color: #600000;">Lihat Foto</a>
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-                                <td>
-                                    @if ($kegiatan->latitude && $kegiatan->longitude)
-                                        <a href="https://www.google.com/maps?q={{ $kegiatan->latitude }},{{ $kegiatan->longitude }}" target="_blank">Lihat Lokasi</a>
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7" style="text-align: center;">Tidak ada data presensi kegiatan.</td>
-                            </tr>
-                        @endforelse
-                        </tbody>
-                    </table>
-                </div>
-            </div>
 
     <script>
         function toggleSidebar() {
@@ -390,7 +335,6 @@
         }
         document.addEventListener('DOMContentLoaded', function() {
             setupSearch('searchHarian', 'tabelHarian');
-            setupSearch('searchKegiatan', 'tabelKegiatan');
         });
     </script>
 </body>
