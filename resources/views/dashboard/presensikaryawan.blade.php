@@ -301,13 +301,6 @@
                     </div>
                 </a>
 
-                <a href="{{ route('presensi.kegiatan') }}" class="presensi-link" data-label="Presensi Kegiatan" style="text-decoration: none;">
-                    <div class="card">
-                        <div class="label">Presensi Kegiatan</div>
-                        <i class="fas fa-clipboard-list"></i>
-                    </div>
-                </a>
-
                 <a href="{{ route('presensi.cekKeluar') }}" class="presensi-link" data-label="Presensi Keluar" style="text-decoration: none;">
                     <div class="card">
                         <div class="label">Presensi Keluar</div>

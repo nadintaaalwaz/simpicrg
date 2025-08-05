@@ -284,18 +284,8 @@
                 RIWAYAT PRESENSI
             </div>
 
-            <div class="tab-buttons">
-                <button class="active" onclick="showTab('harian')" id="btn-harian">Presensi Harian</button>
-                <button onclick="showTab('kegiatan')" id="btn-kegiatan">Presensi Kegiatan</button>
-            </div>
-
             <div id="search-harian" class="table-actions" style="display: block;">
-                
                 <input type="text" id="searchHarian" placeholder="Search..." onkeyup="filterTable('harian', this.value)">
-            </div>
-            <div id="search-kegiatan" class="table-actions" style="display: none;">
-                
-                <input type="text" id="searchKegiatan" placeholder="Search..." onkeyup="filterTable('kegiatan', this.value)">
             </div>
 
             <div class="table-container">
@@ -346,104 +336,6 @@
                         </table>
                     </div>
                 </div>
-
-    <div id="kegiatan" class="tab-content" style="display: none;">
-        <p>Menampilkan Seluruh Riwayat Presensi Kegiatan</p>
-        <div class="table-responsive-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nama</th>
-                        <th>Divisi</th>
-                        <th>Tanggal</th>
-                        <th>Waktu Kegiatan</th>
-                        <th>Deskripsi Kegiatan</th>
-                        <th>Foto</th>
-                        <th>Lokasi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($presensiKegiatan as $kegiatan)
-                    <tr>
-                        <td>{{ $kegiatan->user->nama }}</td>
-                        <td>{{ $kegiatan->user->division->name ?? '-' }}</td>
-                        <td>{{ \Carbon\Carbon::parse($kegiatan->tanggal)->format('d-m-Y') }}</td>
-                        <td>{{ $kegiatan->waktu_kegiatan }}</td>
-                        <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
-                        <td>
-                            @if ($kegiatan->foto)
-                                <a href="{{ asset('storage/' . $kegiatan->foto) }}" target="_blank" style="color: #600000; text-decoration: none;">Lihat Foto</a>
-                            @else
-                                -
-                            @endif
-                        </td>
-                        <td>
-                            @if ($kegiatan->latitude && $kegiatan->longitude)
-                                <a href="https://www.google.com/maps?q={{ $kegiatan->latitude }},{{ $kegiatan->longitude }}" target="_blank" style="color: #60000-0; text-decoration: none;">
-                                    Lihat Lokasi
-                                </a>
-                            @else
-                                -
-                            @endif
-                        </td>
-                    </tr>
-                    @empty
-                    <tr><td colspan="7">Tidak ada data</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-                <!-- Tabel Presensi Kegiatan -->
-                <div id="kegiatan" class="tab-content" style="display: none;">
-                    <p>Menampilkan Seluruh Riwayat Presensi Kegiatan</p>
-                    <div class="table-responsive-wrapper">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Nama</th>
-                                    <th>Divisi</th>
-                                    <th>Tanggal</th>
-                                    <th>Waktu Kegiatan</th>
-                                    <th>Deskripsi Kegiatan</th>
-                                    <th>Foto</th>
-                                    <th>Lokasi</th> </tr>
-                            </thead>
-                            <tbody>
-                                @forelse ($presensiKegiatan as $kegiatan)
-                                <tr>
-                                    <td>{{ $kegiatan->user->nama }}</td>
-                                    <td>{{ $kegiatan->user->division->name ?? '-' }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($kegiatan->tanggal)->format('d-m-Y') }}</td>
-                                    <td>{{ $kegiatan->waktu_kegiatan }}</td>
-                                    <td>{{ $kegiatan->deskripsi_kegiatan }}</td>
-                                    <td>
-                                        @if ($kegiatan->foto)
-                                            <img src="{{ asset('storage/' . $kegiatan->foto) }}" alt="Foto Kegiatan" width="50">
-                                        @else
-                                            -
-                                        @endif
-                                    </td>
-                                    <td> @if ($kegiatan->latitude && $kegiatan->longitude)
-                                            <a href="https://www.google.com/maps?q={{ $kegiatan->latitude }},{{ $kegiatan->longitude }}" target="_blank" style="color: #600000; text-decoration: none;">
-                                                <i class="fas fa-map-marker-alt"></i> Lihat Lokasi
-                                            </a>
-                                        @else
-                                            -
-                                        @endif
-                                    </td>
-                                </tr>
-                                @empty
-                                <tr><td colspan="7">Tidak ada data</td></tr> @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-            </div>
-        </div>
     </div>
     
     <script>
@@ -454,28 +346,14 @@
 
         function showTab(tab) {
             const harian = document.getElementById('harian');
-            const kegiatan = document.getElementById('kegiatan');
             const searchHarian = document.getElementById('search-harian');
-            const searchKegiatan = document.getElementById('search-kegiatan');
             const btnHarian = document.getElementById('btn-harian');
-            const btnKegiatan = document.getElementById('btn-kegiatan');
 
-            if (tab === 'harian') {
-                harian.style.display = 'block';
-                kegiatan.style.display = 'none';
-                searchHarian.style.display = 'block';
-                searchKegiatan.style.display = 'none';
-                btnHarian.classList.add('active');
-                btnKegiatan.classList.remove('active');
-            } else {
-                harian.style.display = 'none';
-                kegiatan.style.display = 'block';
-                searchHarian.style.display = 'none';
-                searchKegiatan.style.display = 'block';
-                btnHarian.classList.remove('active');
-                btnKegiatan.classList.add('active');
-            }
+            harian.style.display = 'block';
+            searchHarian.style.display = 'block';
+            btnHarian.classList.add('active');
         }
+
 
         function normalizeDate(text) {
             // Mengembalikan format date yang disederhanakan untuk pencocokan
