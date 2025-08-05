@@ -68,7 +68,7 @@ class PresensiHarianController extends Controller
 
         // Tentukan status kehadiran
         $jamSekarang = Carbon::now('Asia/Jakarta');
-        $batasTelat = Carbon::createFromTime(7, 30, 0, 'Asia/Jakarta');
+        $batasTelat = Carbon::createFromTime(8, 00, 0, 'Asia/Jakarta');
         $status = $jamSekarang->gt($batasTelat) ? 'Terlambat' : 'Hadir';
 
         PresensiHarian::create([
