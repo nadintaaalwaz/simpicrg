@@ -59,7 +59,7 @@
 <body>
 
     <div class="kop-header">
-        <img src="{{ public_path('storage/kop.png') }}" alt="Kop Surat">
+        <img src="{{ public_path('kopsurat.jpg') }}" alt="Kop Surat">
     </div>
 
     <div class="title">REKAP ABSENSI KARYAWAN CANDRATAMA GRANITES</div>

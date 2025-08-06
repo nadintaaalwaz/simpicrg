@@ -312,7 +312,7 @@
                 <div class="filter-container">
                     <form action="{{ route('superadmin.monitoring') }}" method="GET" class="filter-form">
                         <select name="month">
-                            <option value="">-- Semua Bulan --</option>
+                            <option value="">Pilih Bulan</option>
                             @for ($i = 1; $i <= 12; $i++)
                                 <option value="{{ $i }}" {{ (request('month') == $i) ? 'selected' : '' }}>
                                     {{ \Carbon\Carbon::create()->month($i)->isoFormat('MMMM') }}
@@ -321,7 +321,7 @@
                         </select>
 
                         <select name="year">
-                            <option value="">-- Semua Tahun --</option>
+                            <option value="">Pilih Tahun</option>
                             @for ($i = date('Y'); $i >= date('Y') - 5; $i--)
                                 <option value="{{ $i }}" {{ (request('year') == $i) ? 'selected' : '' }}>
                                     {{ $i }}
