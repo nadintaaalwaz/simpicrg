@@ -102,8 +102,7 @@
 
         .main-content {
             margin-left: 250px;
-            flex: 1;
-            padding: 0 30px 30px 30px;
+            padding: 80px 30px 30px 30px;
             transition: margin-left 0.3s ease;
         }
 
@@ -143,18 +142,20 @@
         }
 
         .header {
+            position: fixed;
+            top: 0;
+            left: 250px; 
+            right: 0;
+            height: 60px;
+            background-color: #f2f2f2;
+            z-index: 100;
+            padding: 15px 30px;
             display: flex;
             align-items: center;
-            margin-bottom: 20px;
             font-size: 20px;
             font-weight: bold;
             color: #600000;
-            position: sticky;
-            top: 0;
-            background-color: #f2f2f2;
-            z-index: 100;
-            padding-top: 30px;
-            padding-bottom: 20px;
+            border-bottom: 1px solid #ddd;
         }
 
         .header i {
@@ -179,10 +180,11 @@
 
         .actions-container {
             position: sticky;
-            top: 86px;
+            top: 60px; /* langsung di bawah header */
             background-color: #f2f2f2;
             padding: 15px 0;
             z-index: 99;
+            border-bottom: 1px solid #ddd;
         }
 
         .search-container input {
@@ -309,11 +311,13 @@
             }
             .main-content {
                 margin-left: 0;
-                padding: 0 20px 20px 20px;
+                padding: 130px 20px 20px 20px;
             }
             .header{
+                left: 0;
                 top: 60px;
-                padding-top: 20px;
+                height: 60px;
+                padding-top: 10px 20px;
             }
             .actions-container {
             top: 120px; 

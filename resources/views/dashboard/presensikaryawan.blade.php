@@ -107,7 +107,7 @@
         .main-content {
             margin-left: 250px;
             flex: 1;
-            padding: 30px;
+            padding: 110px 30px 30px 30px;
             transition: margin-left 0.3s ease;
             display: flex;
             flex-direction: column;
@@ -149,12 +149,14 @@
         }
         
         .header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-            font-size: 20px;
-            font-weight: bold;
-            color: #600000;
+            position: fixed;
+            top: 60px; 
+            left: 250px;
+            right: 0;
+            z-index: 999;
+            background-color: #fff;
+            padding: 15px 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         .header i.fa-arrow-left {
@@ -263,11 +265,16 @@
             .sidebar.active {
                 left: 0;
             }
-
+            .header {
+                top: 60px;
+                left: 0;
+                right: 0;
+                margin-left: 0;
+                padding: 15px 20px;
+            }
             .main-content {
                 margin-left: 0;
-                padding: 20px;
-                padding-top: 80px;
+                padding: 110px 20px 20px 20px;
             }
 
             .cards {

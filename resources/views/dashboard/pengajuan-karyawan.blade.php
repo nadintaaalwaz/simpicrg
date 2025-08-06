@@ -104,7 +104,7 @@
         .main-content {
             margin-left: 250px;
             flex: 1;
-            padding: 30px;
+            padding: 90px 30px 30px 30px;
             transition: margin-left 0.3s ease;
         }
 
@@ -144,13 +144,22 @@
         }
 
         .header {
+            position: fixed;
+            top: 0;
+            left: 250px; /* agar tidak menabrak sidebar */
+            right: 0;
+            height: 60px;
+            background-color: #f2f2f2;
+            z-index: 999;
             display: flex;
             align-items: center;
+            padding: 0 20px;
             font-size: 20px;
             font-weight: bold;
             color: #600000;
-            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
+
 
         .header i {
             margin-right: 10px;
@@ -267,26 +276,26 @@
             .mobile-navbar { display: flex; }
             .sidebar { left: -250px; }
             .sidebar.active { left: 0; }
-
+            
+            .header {
+                left: 0;
+                top: 60px;
+            }
             .main-content {
                 margin-left: 0;
                 padding: 20px;
                 padding-top: 80px;
-                /* === PERUBAHAN CSS: Mengizinkan scroll di area konten === */
                 overflow-x: auto;
+                padding-top: 120px;
             }
-
             .form-box {
                 padding: 20px;
-                /* Memberi lebar minimum agar layout tidak rusak dan memicu scroll */
                 width: 100%;
             }
-            /* TAMBAHKAN agar form lebih fleksibel */
             .form-wrapper {
                 width: 100%;
                 padding: 0 10px;
             }
-            /* 👇 Tambahan untuk memperkecil tulisan file upload */
             .file-upload-container > label,
             #file-name {
                 font-size: 12px;

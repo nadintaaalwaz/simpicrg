@@ -102,7 +102,7 @@
         .main-content {
             margin-left: 250px;
             flex: 1;
-            padding: 30px;
+            padding: 90px 30px 30px 30px;
             transition: margin-left 0.3s ease;
         }
 
@@ -142,12 +142,20 @@
         }
 
         .header {
+            position: fixed;
+            top: 0;
+            left: 250px;
+            right: 0;
+            height: 60px;
+            background-color: #f2f2f2;
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
+            padding: 0 20px;
             font-size: 20px;
             font-weight: bold;
             color: #600000;
+            border-bottom: 1px solid #ddd;
+            z-index: 999;
         }
 
         .header i {
@@ -184,56 +192,46 @@
             gap: 15px;
             align-items: center;
         }
-        
-        /* === PERUBAHAN CSS DIMULAI DI SINI === */
         .form-group {
             display: flex;
             align-items: center;
-            width: 90%; /* Lebar baris form */
-            gap: 15px; /* Jarak antara label dan input */
+            width: 90%;
+            gap: 15px; 
         }
-
         .form-group label {
-            width: 120px; /* Lebar tetap untuk semua label */
-            text-align: left; /* Teks rata kiri */
-            flex-shrink: 0; /* Mencegah label mengecil */
+            width: 120px;
+            text-align: left;
+            flex-shrink: 0;
         }
-        
         .form-group input[type="text"],
         .form-group input[type="email"],
         .form-group input[type="password"] {
-            flex: 1; /* Input mengambil sisa ruang */
+            flex: 1;
             padding: 10px;
             border-radius: 20px;
             border: none;
             font-size: 16px;
             outline: none;
         }
-
         .password-wrapper {
             position: relative;
             flex: 1;
             display: flex;
             align-items: center;
         }
-        
         .password-wrapper input {
             width: 100%;
         }
-        
         .password-wrapper i {
             position: absolute;
             right: 15px;
             cursor: pointer;
             color: #777;
         }
-        
         .form-group .readonly-input {
             background-color: #e9ecef;
             color: #495057;
         }
-        /* === AKHIR PERUBAHAN CSS === */
-
         .profile-card button {
             width: auto;
             padding: 8px 40px;
@@ -259,23 +257,49 @@
             cursor: pointer;
             box-shadow: 0 0 3px rgba(0,0,0,0.2);
         }
-
         .edit-icon-label i {
             color: #600000;
             font-size: 12px;
         }
 
         @media (max-width: 768px) {
-            .mobile-navbar { display: flex; }
-            .sidebar { left: -250px; }
-            .sidebar.active { left: 0; }
-            .main-content { margin-left: 0; padding: 20px; padding-top: 80px; }
-            .profile-card { width: 100%; padding: 20px; margin-top: 20px; }
-            .form-group { flex-direction: column; align-items: flex-start; width: 100%; }
-            .form-group label { width: 100%; margin-bottom: 5px; }
+            .mobile-navbar { 
+                display: flex; 
+            }
+            .sidebar { 
+                left: -250px; 
+            }
+            .sidebar.active { 
+                left: 0; 
+            }
+            .header {
+                top: 60px; 
+                left: 0;
+                width: 100%;
+            }
+            .main-content { 
+                margin-left: 0; 
+                padding: 100px 20px 20px 20px; 
+            }
+            .profile-card {
+                width: 100%; 
+                padding: 20px; 
+                margin-top: 20px; 
+            }
+            .form-group { 
+                flex-direction: column; 
+                align-items: flex-start; 
+                width: 100%; 
+            }
+            .form-group label { 
+                width: 100%; 
+                margin-bottom: 5px; 
+            }
             .form-group input[type="text"],
             .form-group input[type="email"],
-            .form-group .password-wrapper { width: 100%; }
+            .form-group .password-wrapper { 
+                width: 100%; 
+            }
         }
     </style>
 </head>
