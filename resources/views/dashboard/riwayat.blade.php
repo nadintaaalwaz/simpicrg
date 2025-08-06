@@ -103,7 +103,7 @@
         .main-content {
             margin-left: 250px;
             flex: 1;
-            padding: 30px;
+            padding: 0 30px 30px 30px;
             transition: margin-left 0.3s ease;
         }
 
@@ -149,6 +149,12 @@
             font-size: 20px;
             font-weight: bold;
             color: #600000;
+            position: sticky;
+            top: 0;
+            background-color: #f2f2f2;
+            z-index: 100;
+            padding-top: 30px;
+            padding-bottom: 20px;
         }
 
         .header i {
@@ -170,8 +176,13 @@
         .search-container {
             margin-bottom: 15px;
         }
+
         .actions-container {
-            margin-bottom: 20px;
+            position: sticky;
+            top: 86px;
+            background-color: #f2f2f2;
+            padding: 15px 0;
+            z-index: 99;
         }
 
         .search-container input {
@@ -232,8 +243,8 @@
         }
 
         .search-wrapper {
-            flex: 1; /* Membuat search bar mengambil ruang yang tersedia */
-            min-width: 200px; /* Lebar minimum untuk search bar */
+            flex: 1; 
+            min-width: 200px; 
         }
 
         .table-actions input[type="text"] {
@@ -252,11 +263,11 @@
             border-radius: 8px;
             cursor: pointer;
             font-weight: bold;
-            text-decoration: none; /* Menghapus garis bawah pada link */
+            text-decoration: none; 
             display: inline-flex;
             align-items: center;
-            gap: 8px; /* Jarak antara ikon dan teks */
-            white-space: nowrap; /* Mencegah teks turun baris */
+            gap: 8px;
+            white-space: nowrap; 
         }
         .btn-pdf:hover {
             background-color: #8b2c2a;
@@ -298,8 +309,16 @@
             }
             .main-content {
                 margin-left: 0;
-                padding: 20px;
-                padding-top: 80px;
+                padding: 0 20px 20px 20px;
+            }
+            .header{
+                top: 60px;
+                padding-top: 20px;
+            }
+            .actions-container {
+            top: 120px; 
+            padding-top: 10px;
+            padding-bottom: 10px;
             }
         }
     </style>
@@ -343,7 +362,7 @@
                 <div class="filter-container">
                     <form action="{{ route('riwayat') }}" method="GET" class="filter-form">
                         <select name="month">
-                            <option value="">-- Semua Bulan --</option>
+                            <option value="">Pilih Bulan</option>
                             @for ($i = 1; $i <= 12; $i++)
                                 <option value="{{ $i }}" {{ (request('month') == $i) ? 'selected' : '' }}>
                                     {{ \Carbon\Carbon::create()->month($i)->isoFormat('MMMM') }}
@@ -352,7 +371,7 @@
                         </select>
 
                         <select name="year">
-                            <option value="">-- Semua Tahun --</option>
+                            <option value="">Pilih Tahun</option>
                             @for ($i = date('Y'); $i >= date('Y') - 5; $i--)
                                 <option value="{{ $i }}" {{ (request('year') == $i) ? 'selected' : '' }}>
                                     {{ $i }}

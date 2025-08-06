@@ -59,7 +59,9 @@
 </head>
 <body>
 
-    <div class="header">KOP SURAT</div>
+    <div class="header">
+        <img src="{{ public_path('kopsurat.jpg') }}" style="width: 100%; height: auto;">
+    </div>
     <div class="sub-header">REKAP ABSENSI KARYAWAN CANDRATAMA GRANITES</div>
     <div class="period">{{ $period }}</div>
     <div class="info-container">
