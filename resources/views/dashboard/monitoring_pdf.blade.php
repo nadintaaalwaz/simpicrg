@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Rekap Absensi - Agustus 2025</title>
+    <title>Rekap Absensi - {{ $bulan ?? 'Agustus 2025' }}</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -11,17 +11,14 @@
             margin: 30px;
         }
 
-        .header {
+        .kop-header {
             text-align: center;
+            margin-bottom: 10px;
         }
 
-        .logo {
-            text-align: center;
-            margin-bottom: 5px;
-        }
-
-        .logo img {
-            width: 200px;
+        .kop-header img {
+            width: 100%;
+            max-width: 500px;
         }
 
         .title {
@@ -43,14 +40,15 @@
         }
 
         th, td {
-            border: 1px solid #eee6e5ff;
+            border: 1px solid #000;
             padding: 6px;
             text-align: center;
+            color: #000;
         }
 
         th {
-            background-color: #eee6e5ff;
-            color: #fff;
+            background-color: #e8e8e8;
+            font-weight: bold;
         }
 
         .text-left {
@@ -60,12 +58,12 @@
 </head>
 <body>
 
-    <div class="logo">
-        <img src="{{ public_path('storage/simpi.png') }}" alt="Logo">
+    <div class="kop-header">
+        <img src="{{ public_path('storage/kop.png') }}" alt="Kop Surat">
     </div>
 
     <div class="title">REKAP ABSENSI KARYAWAN CANDRATAMA GRANITES</div>
-    <div class="subtitle">AGUSTUS 2025</div>
+    <div class="subtitle">{{ strtoupper($bulan ?? 'Agustus 2025') }}</div>
 
     <table>
         <thead>
