@@ -116,3 +116,5 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/riwayat/pdf', [RiwayatController::class, 'generatePDF'])->name('riwayat.pdf');
     Route::get('/rekap-formal/{userId}/{year}/{month}', [App\Http\Controllers\RiwayatController::class, 'generateFormalPDF'])->name('rekap.formal.pdf');
 });
+
+Route::get('/superadmin/monitoring/pdf', [MonitoringController::class, 'exportPdf'])->name('superadmin.monitoring.pdf');
