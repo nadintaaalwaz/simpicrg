@@ -56,9 +56,6 @@ Route::get('/presensi-keluar', [PresensiHarianController::class, 'formKeluar'])-
 Route::post('/presensi-keluar', [PresensiHarianController::class, 'storeKeluar'])->name('presensi.storeKeluar');
 Route::get('/presensi/cek-keluar', [PresensiHarianController::class, 'cekPresensiKeluar'])->name('presensi.cekKeluar');
 
-#Form Riwayat
-Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat');
-
 #Profil
 Route::get('/profile', [DashboardKaryawanController::class, 'profile'])->name('profile');
 Route::put('/profile/update', [DashboardKaryawanController::class, 'updateProfile'])->name('profile.update');
@@ -113,6 +110,7 @@ Route::get('/check-email', function (\Illuminate\Http\Request $request) {
 });
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat');
     Route::get('/riwayat/pdf', [RiwayatController::class, 'generatePDF'])->name('riwayat.pdf');
     Route::get('/rekap-formal/{userId}/{year}/{month}', [App\Http\Controllers\RiwayatController::class, 'generateFormalPDF'])->name('rekap.formal.pdf');
 });
