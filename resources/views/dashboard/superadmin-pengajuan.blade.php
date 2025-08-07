@@ -104,6 +104,7 @@
             flex: 1;
             padding: 30px;
             transition: margin-left 0.3s ease;
+            padding-top: 90px !important;
         }
 
         .mobile-navbar {
@@ -142,12 +143,20 @@
         }
 
         .header {
+            position: fixed;
+            top: 0;
+            left: 250px;
+            right: 0;
+            height: 60px;
+            background-color: #f2f2f2;
+            z-index: 999;
             display: flex;
             align-items: center;
-            margin-bottom: 20px;
+            padding: 0 20px;
             font-size: 20px;
             font-weight: bold;
             color: #600000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .header i {
@@ -213,7 +222,19 @@
             .main-content {
                 margin-left: 0;
                 padding: 20px;
-                padding-top: 80px;
+                padding-top: 150px; /* Sudah cukup ruang untuk mobile-navbar + header */
+            }
+
+            .header {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                z-index: 998;
+            }
+
+            .search-filter {
+                margin-top: 60px; /* Tambah jarak antara header dan form */
             }
         }
     </style>

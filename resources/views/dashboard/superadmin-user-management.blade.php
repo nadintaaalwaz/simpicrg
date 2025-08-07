@@ -104,6 +104,7 @@
             flex: 1;
             padding: 30px;
             transition: margin-left 0.3s ease;
+            padding-top: 90px !important;
         }
 
         .mobile-navbar {
@@ -142,13 +143,20 @@
         }
 
         .header {
+            position: fixed;
+            top: 0;
+            left: 250px;
+            right: 0;
+            height: 60px;
+            background-color: #f2f2f2;
+            z-index: 999;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            padding: 0 20px;
             font-size: 20px;
             font-weight: bold;
             color: #600000;
-            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .search-filter {
@@ -217,12 +225,52 @@
         .alert-success { color: #155724; background-color: #d4edda; border-color: #c3e6cb; }
         .alert-danger { color: #721c24; background-color: #f8d7da; border-color: #f5c6cb; }
 
-        @media (max-width: 768px) {
-            .mobile-navbar { display: flex; }
-            .sidebar { left: -250px; }
-            .sidebar.active { left: 0; }
-            .main-content { margin-left: 0; padding: 20px; padding-top: 80px; }
+        @media (min-width: 769px) {
+            .add-admin-button {
+                justify-content: flex-start !important;
+            }
+
+            .search-filter {
+                margin-top: 5px !important; /* Perpendek jarak antara header dan search */
+            }
         }
+
+        @media (max-width: 768px) {
+            .mobile-navbar {
+                display: flex;
+            }
+
+            .sidebar {
+                left: -250px;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+                padding-top: 150px; /* Sudah cukup ruang untuk mobile-navbar + header */
+            }
+
+            .header {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                z-index: 998;
+            }
+
+            .search-filter {
+                margin-top: 50px !important; /* Agak ke bawah saat mobile */
+            }
+
+            .add-admin-button {
+                justify-content: flex-start !important; /* Tetap kiri saat mobile juga */
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -268,7 +316,7 @@
             </div>
 
             @if(Auth::user()->role === 'superadmin')
-            <div style="display: flex; justify-content: flex-end; align-items: center; margin-top: 20px; margin-bottom: 10px;">
+            <div class="add-admin-button" style="display: flex; justify-content: flex-end; align-items: center; margin-top: 20px; margin-bottom: 10px;">
                 <a href="{{ route('superadmin.user.create') }}" style="background-color: #600000; color: white; padding: 10px 16px; border-radius: 8px; text-decoration: none;">
                     + Tambah Admin
                 </a>
