@@ -103,6 +103,7 @@
         .main-content {
             margin-left: 250px;
             padding: 80px 30px 30px 30px;
+            flex: 1;
             transition: margin-left 0.3s ease;
         }
 
@@ -149,7 +150,7 @@
             height: 60px;
             background-color: #f2f2f2;
             z-index: 100;
-            padding: 15px 30px;
+            padding: 0 30px;
             display: flex;
             align-items: center;
             font-size: 20px;
@@ -168,6 +169,13 @@
             border-radius: 12px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
+
+        .content-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
         
         .table-responsive-wrapper {
             overflow-x: auto;
@@ -179,12 +187,7 @@
         }
 
         .actions-container {
-            position: sticky;
-            top: 60px; /* langsung di bawah header */
-            background-color: #f2f2f2;
-            padding: 15px 0;
-            z-index: 99;
-            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
         }
 
         .search-container input {
@@ -311,7 +314,7 @@
             }
             .main-content {
                 margin-left: 0;
-                padding: 130px 20px 20px 20px;
+                padding: 140px 15px 15px 15px;
             }
             .header{
                 left: 0;
@@ -320,9 +323,10 @@
                 padding-top: 10px 20px;
             }
             .actions-container {
-            top: 120px; 
-            padding-top: 10px;
-            padding-bottom: 10px;
+            margin-bottom: 20px;
+            }
+            .content-card {
+                padding: 15px;
             }
         }
     </style>
