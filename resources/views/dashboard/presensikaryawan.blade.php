@@ -107,7 +107,7 @@
         .main-content {
             margin-left: 250px;
             flex: 1;
-            padding: 110px 30px 30px 30px;
+            padding: 90px 30px 30px 30px; /* sesuaikan agar tidak ketimpa header */
             transition: margin-left 0.3s ease;
             display: flex;
             flex-direction: column;
@@ -147,18 +147,22 @@
         .overlay.active {
             display: block;
         }
-        
         .header {
             position: fixed;
-            top: 60px; 
+            top: 0;
             left: 250px;
             right: 0;
+            height: 60px;
+            background-color: #f2f2f2;
             z-index: 999;
-            background-color: #fff;
-            padding: 15px 30px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #600000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
-
         .header i.fa-arrow-left {
             margin-right: 15px;
         }
