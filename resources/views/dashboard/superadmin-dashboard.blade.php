@@ -26,11 +26,9 @@
             min-height: 100vh;
             padding: 0;
         }
-
-        /* === Menggunakan Semua Gaya Navigasi dari Template Riwayat === */
         .sidebar {
             width: 250px;
-            background-color: #600000; /* Warna disamakan */
+            background-color: #600000; 
             color: white;
             padding: 20px;
             display: flex;
@@ -114,7 +112,7 @@
         .main-content {
             margin-left: 250px;
             flex: 1;
-            padding: 0; /* Dihapus agar topbar menempel */
+            padding: 0;
             transition: margin-left 0.3s ease;
         }
         
@@ -153,11 +151,10 @@
             display: block;
         }
 
-        /* === Gaya Konten Super Admin (Tidak Diubah) === */
         .topbar {
             position: fixed;
             top: 0;
-            left: 250px; /* karena sidebar lebarnya 250px */
+            left: 250px;
             right: 0;
             z-index: 1001;
             background-color: white;
@@ -170,17 +167,17 @@
         }
         
         .content-wrapper {
-            padding: 30px; /* Padding untuk konten di bawah topbar */
+            padding: 30px; 
             padding-top: 100px;
         }
 
-        .custom-chart-size {
-            width: 300px !important;
-            height: 300px !important;
-            max-width: 100%;
-            margin: auto;
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 300px; 
+            margin: auto; 
+            aspect-ratio: 1 / 1; 
         }
-
         .summary-box {
             background-color: white;
             border-radius: 8px;
@@ -217,6 +214,7 @@
             }
             .topbar {
                 left: 0 !important;
+                top: 60px;
             }
             .mobile-navbar {
                 display: flex;
@@ -230,12 +228,9 @@
             .main-content {
                 margin-left: 0;
             }
-            .topbar {
-                display: none; /* Sembunyikan topbar di mobile, karena sudah ada mobile-navbar */
-            }
             .content-wrapper {
                 padding: 20px;
-                padding-top: 80px;
+                padding-top: 140px;
             }
             
         }
@@ -378,7 +373,9 @@
 
             </div>
             <div class="card-body d-flex flex-column align-items-center">
-                <canvas id="absensiChart" class="custom-chart-size"></canvas>
+                <div class="chart-container">
+                    <canvas id="absensiChart"></canvas>
+                </div>
                 <div class="mt-3 w-100">
                     <ul class="list-group list-group-flush text-start">
                         <li class="list-group-item d-flex justify-content-between"><span>Hadir</span><span>{{ $chartData['hadir'] }} Pegawai</span></li>
