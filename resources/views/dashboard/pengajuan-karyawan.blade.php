@@ -146,7 +146,7 @@
         .header {
             position: fixed;
             top: 0;
-            left: 250px; /* agar tidak menabrak sidebar */
+            left: 250px; 
             right: 0;
             height: 60px;
             background-color: #f2f2f2;
@@ -283,10 +283,8 @@
             }
             .main-content {
                 margin-left: 0;
-                padding: 20px;
-                padding-top: 80px;
                 overflow-x: auto;
-                padding-top: 120px;
+                padding: 140px 20px 20px 20px;
             }
             .form-box {
                 padding: 20px;
