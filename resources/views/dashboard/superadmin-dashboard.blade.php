@@ -155,8 +155,14 @@
 
         /* === Gaya Konten Super Admin (Tidak Diubah) === */
         .topbar {
+            position: fixed;
+            top: 0;
+            left: 250px; /* karena sidebar lebarnya 250px */
+            right: 0;
+            z-index: 1001;
             background-color: white;
             padding: 10px 20px;
+            height: 60px;
             border-bottom: 1px solid #dee2e6;
             display: flex;
             justify-content: space-between;
@@ -165,6 +171,7 @@
         
         .content-wrapper {
             padding: 30px; /* Padding untuk konten di bawah topbar */
+            padding-top: 100px;
         }
 
         .custom-chart-size {
@@ -204,6 +211,13 @@
         }
         
         @media (max-width: 768px) {
+            .row.mt-4 > .col-md-6 {
+                width: 100%;
+                max-width: 100%;
+            }
+            .topbar {
+                left: 0 !important;
+            }
             .mobile-navbar {
                 display: flex;
             }
@@ -223,6 +237,7 @@
                 padding: 20px;
                 padding-top: 80px;
             }
+            
         }
     </style>
 </head>
@@ -346,7 +361,7 @@
                 </div>
                 
 <div class="row mt-4">
-    <div class="col-md-6 mb-4">
+    <div class="col-12 col-md-6 mb-4">
         <div class="card">
             <div class="card-header bg-light d-flex justify-content-between align-items-center">
                 <h6 class="mb-0">Rekap Absensi</h6>
@@ -383,7 +398,7 @@
         </div>
     </div>
                     
-                    <div class="col-md-6 mb-4">
+                    <div class="col-12 col-md-6 mb-4">
                         <div class="card h-100" style="min-height: 480px;"> 
                             <div class="card-header bg-light">
                                 <h6 class="mb-2">Daftar Perizinan</h6>
