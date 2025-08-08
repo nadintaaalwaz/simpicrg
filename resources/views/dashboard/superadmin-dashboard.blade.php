@@ -399,23 +399,26 @@
                         <div class="card h-100" style="min-height: 480px;"> 
                             <div class="card-header bg-light">
                                 <h6 class="mb-2">Daftar Perizinan</h6>
-                                <div class="row">
-                                    <div class="col-md-4 mb-2">
-                                        <input type="text" class="form-control" placeholder="Cari Nama...">
+                                <form method="GET" action="{{ route('dashboard.superadmin') }}">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-2">
+                                            <input type="text" class="form-control" name="nama" value="{{ request('nama') }}" placeholder="Cari Nama...">
+                                        </div>
+                                        <div class="col-md-4 mb-2">
+                                            <select class="form-control" name="jenis">
+                                                <option value="">Semua Jenis</option>
+                                                <option value="Izin" {{ request('jenis') == 'Izin' ? 'selected' : '' }}>Izin</option>
+                                                <option value="Cuti" {{ request('jenis') == 'Cuti' ? 'selected' : '' }}>Cuti</option>
+                                                <option value="Sakit" {{ request('jenis') == 'Sakit' ? 'selected' : '' }}>Sakit</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2 mb-2">
+                                            <button type="submit" class="btn btn-primary w-100">Cari</button>
+                                        </div>
                                     </div>
-                                    <div class="col-md-4 mb-2">
-                                        <select class="form-control">
-                                            <option value="">Semua Jenis</option>
-                                            <option value="izin">Izin</option>
-                                            <option value="cuti">Cuti</option>
-                                            <option value="sakit">Sakit</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-4 mb-2">
-                                        <input type="date" class="form-control">
-                                    </div>
-                                </div>
+                                </form>
                             </div>
+
                             <div class="card-body" style="height: 360px; overflow-y: scroll;">
                                 @forelse($pengajuans as $pengajuan)
                                     <div class="pengajuan-item w-100" style="border: 1px solid #eee; border-radius: 8px; padding: 10px; margin-bottom: 15px; text-align: left;">

@@ -66,7 +66,24 @@ class DashboardSuperAdminController extends Controller
         $hariLibur = HariLibur::orderBy('tanggal', 'asc')->get();
         $totalHariLibur = $hariLibur->count();
 
-        $pengajuans = Pengajuan::with('user')->latest()->get();
+        $query = Pengajuan::with('user');
+
+        if ($request->filled('nama')) {
+            $query->whereHas('user', function ($q) use ($request) {
+                $q->where('nama', 'like', '%' . $request->nama . '%');
+            });
+        }
+
+        if ($request->filled('jenis')) {
+            $query->where('keterangan', $request->jenis);
+        }
+
+        if ($request->filled('tanggal')) {
+            $query->whereDate('created_at', $request->tanggal);
+        }
+
+        $pengajuans = $query->latest()->get();
+
         return view('dashboard.superadmin-dashboard', compact(
             'totalKaryawan', 
             'hariLibur', 
