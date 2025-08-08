@@ -220,6 +220,7 @@
             border-radius: 8px;
             font-size: 14px;
         }
+
         .filter-form select {
             -webkit-appearance: none;
             -moz-appearance: none;
@@ -233,6 +234,7 @@
             border-color: #007bff;
             cursor: pointer;
         }
+
         .filter-form a {
             background-color: #6c757d;
             color: white;
@@ -275,6 +277,7 @@
             gap: 8px;
             white-space: nowrap; 
         }
+        
         .btn-pdf:hover {
             background-color: #8b2c2a;
         }
@@ -303,6 +306,11 @@
             font-weight: bold;
         }
         
+        .select-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
         @media (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
@@ -370,6 +378,7 @@
 
                 <div class="filter-container">
                     <form action="{{ route('riwayat') }}" method="GET" class="filter-form">
+                    <div class="select-wrapper">  
                         <select name="month">
                             <option value="">Pilih Bulan</option>
                             @for ($i = 1; $i <= 12; $i++)
@@ -378,7 +387,9 @@
                                 </option>
                             @endfor
                         </select>
+                    </div>
 
+                    <div class="select-wrapper">
                         <select name="year">
                             <option value="">Pilih Tahun</option>
                             @for ($i = date('Y'); $i >= date('Y') - 5; $i--)
@@ -387,6 +398,7 @@
                                 </option>
                             @endfor
                         </select>
+                    </div>
 
                         <button type="submit">Filter</button>
                         <a href="{{ route('riwayat') }}">Reset</a>
