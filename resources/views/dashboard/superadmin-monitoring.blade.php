@@ -242,8 +242,7 @@
             .main-content {
                 margin-left: 0;
                 padding: 20px;
-                padding-top: 150px; /* Sudah cukup ruang untuk mobile-navbar + header */
-            }
+                padding-top: 150px;
 
             .header {
                 position: fixed;
@@ -254,7 +253,7 @@
             }
 
             .search-filter {
-                margin-top: 60px; /* Tambah jarak antara header dan form */
+                margin-top: 60px; 
             }
         }
 

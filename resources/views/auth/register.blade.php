@@ -61,8 +61,7 @@
         padding: 40px;
         border-radius: 20px;
         color: white;
-        width: 500px;           /* ✅ Lebar besar untuk desktop */
-        max-width: 100%;
+        width: 500px;           
         box-shadow: 0 0 25px rgba(255, 0, 0, 0.4); /* Efek glow emas */
         }
         .register-box h2 {
@@ -104,7 +103,7 @@
             font-size: 14px;
             width: 100%;
         }
-        /* Efek bayangan emas untuk input, select, dan file upload */
+        
         .form-group input,
         .form-group select,
         .form-group .password-wrapper input,
@@ -161,7 +160,6 @@
             font-size: 18px;
         }
 
-        /* CSS BARU UNTUK LINK LOGIN */
         .login-link {
             text-align: center;
             margin-top: 20px;
@@ -224,7 +222,7 @@
         .simpi-logo {
             height: 40px;
         }
-        /* Efek glow emas di box form */
+        
         .register-box {
         box-shadow: 0 0 10px rgba(255, 0, 0, 0.3); /* gold glow */
         transition: box-shadow 0.3s ease-in-out;
@@ -236,7 +234,6 @@
         box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
         }
 
-        /* Animasi lucu untuk user image */
         @keyframes tuingTuing {
         0%, 100% {
             transform: rotate(0deg) scale(1);
@@ -572,7 +569,7 @@
                     .catch(() => {
                         emailError.textContent = 'Terjadi kesalahan saat mengecek email.';
                     });
-            }, 500); // tunda sedikit agar tidak terlalu sering request
+            }, 500); 
         });
     </script>
 </body>

@@ -167,8 +167,7 @@
             background-color: #6A1B1A;
             border-radius: 20px;
             padding: 30px;
-            max-width: 600px; /* Sedikit lebih lebar untuk mengakomodasi label */
-            color: white;
+            max-width: 600px; 
             margin: 0 auto;
             text-align: center;
         }
@@ -357,7 +356,6 @@
                         </div>
                     @endif
 
-                    <!-- === PERUBAHAN HTML DIMULAI DI SINI === -->
                     <div class="form-group">
                         <label for="nama">Nama Lengkap</label>
                         <input type="text" id="nama" name="nama" value="{{ old('nama', $user->nama) }}">
@@ -385,7 +383,6 @@
                             <i class="fas fa-eye" id="togglePassword"></i>
                         </div>
                     </div>
-                    <!-- === AKHIR PERUBAHAN HTML === -->
 
                     <button type="submit">Update</button>
                 </form>
