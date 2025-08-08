@@ -211,6 +211,20 @@
             background-color: #fff;
             border-bottom: 1px solid #ccc;
         }
+        select.no-arrow {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: none;
+            background-color: white;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 8px;
+            color: #333;
+            cursor: pointer;
+            padding-right: 30px;
+        }
 
         @media (max-width: 768px) {
             .mobile-navbar {
@@ -246,6 +260,7 @@
 
         .filter-container {
             display: flex;
+            justify-content: space-between;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
@@ -293,6 +308,8 @@
             gap: 5px;
             font-size: 14px;
         }
+
+
     </style>
 </head>
 <body>
@@ -327,12 +344,12 @@
             <!-- Presensi Harian -->
             <div id="harian" class="tab-content active">
                 <div class="search-filter" style="margin-bottom: 20px;">
-                    <input type="text" id="searchHarian" placeholder="Cari nama, divisi, atau tanggal..." style="padding: 10px; width: 100%; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+                    <input type="text" id="searchHarian" placeholder="Cari berdasarkan nama, divisi, atau tanggal..." style="padding: 10px; width: 100%; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
                 </div>
 
                 <div class="filter-container">
                     <form action="{{ route('superadmin.monitoring') }}" method="GET" class="filter-form">
-                        <select name="month">
+                        <select name="month" class="no-arrow">
                             <option value="">Pilih Bulan</option>
                             @for ($i = 1; $i <= 12; $i++)
                                 <option value="{{ $i }}" {{ (request('month') == $i) ? 'selected' : '' }}>
@@ -341,7 +358,7 @@
                             @endfor
                         </select>
 
-                        <select name="year">
+                        <select name="year" class="no-arrow">
                             <option value="">Pilih Tahun</option>
                             @for ($i = date('Y'); $i >= date('Y') - 5; $i--)
                                 <option value="{{ $i }}" {{ (request('year') == $i) ? 'selected' : '' }}>
@@ -353,10 +370,11 @@
                         <button type="submit">Filter</button>
                         <a href="{{ route('superadmin.monitoring') }}">Reset</a>
                     </form>
-
-                    <a href="{{ route('superadmin.monitoring.pdf', ['month' => request('month'), 'year' => request('year')]) }}" class="btn-pdf" target="_blank">
-                        <i class="fas fa-file-pdf"></i> Unduh PDF
-                    </a>
+                    <div>
+                        <a href="{{ route('superadmin.monitoring.pdf', ['month' => request('month'), 'year' => request('year')]) }}" class="btn-pdf" target="_blank" style="margin-left: auto;">
+                            <i class="fas fa-file-pdf"></i> Unduh PDF
+                        </a>
+                    </div>
                 </div>
                 <div class="table-container">
                     <table id="tabelHarian">
