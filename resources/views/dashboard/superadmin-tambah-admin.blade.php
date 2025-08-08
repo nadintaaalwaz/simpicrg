@@ -188,13 +188,11 @@
             color: #777;
         }
 
-        /* === STYLE BARU UNTUK HELPER TEXT === */
         .form-text {
             font-size: 12px;
             color: #f0f0f0;
             width: 100%;
         }
-        /* =================================== */
 
         .form-actions {
             display: flex;
@@ -288,7 +286,7 @@
             .main-content {
                 margin-left: 0;
                 padding: 20px;
-                padding-top: 150px; /* Sudah cukup ruang untuk mobile-navbar + header */
+                padding-top: 150px; 
             }
 
             .header {
@@ -300,7 +298,7 @@
             }
 
             .form-wrapper {
-                margin-top: 60px; /* Tambah jarak antara header dan form */
+                margin-top: 60px; 
             }
         }
     </style>

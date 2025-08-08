@@ -283,16 +283,13 @@
                 padding: 30px;
             }
         }
-        /* ================================= */
     </style>
 </head>
 <body>
-    <!-- === HTML UNTUK RESPONSIVE SIDEBAR === -->
     <div class="mobile-navbar">
         <div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
     </div>
     <div class="overlay" onclick="toggleSidebar()"></div>
-    <!-- =================================== -->
 
     <div class="container">
         <div class="sidebar" id="sidebar">
@@ -333,7 +330,6 @@
                         </div>
                         @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         
-                        <!-- === PERUBAHAN HTML: RADIO MENJADI DROPDOWN === -->
                         <div class="form-group">
                             <label for="jenis_kelamin">Jenis Kelamin</label>
                             <select id="jenis_kelamin" name="jenis_kelamin" required>
@@ -342,8 +338,7 @@
                             </select>
                         </div>
                         @error('jenis_kelamin') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                        <!-- ============================================= -->
-
+                    
                         <div class="form-group">
                             <label for="password">Password Baru</label>
                             <div class="password-wrapper">
@@ -375,7 +370,6 @@
         </div>
     </div>
     
-    <!-- === JAVASCRIPT UNTUK RESPONSIVE SIDEBAR === -->
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
@@ -393,6 +387,5 @@
             });
         });
     </script>
-    <!-- ======================================= -->
 </body>
 </html>

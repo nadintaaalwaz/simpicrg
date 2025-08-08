@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Super Admin</title>
-    <!-- Menggunakan Bootstrap & Font Awesome yang konsisten -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
@@ -361,7 +360,6 @@
             <div class="card-header bg-light d-flex justify-content-between align-items-center">
                 <h6 class="mb-0">Rekap Absensi</h6>
                 
-                <!-- ==================== PERUBAHAN 1: DROPDOWN FILTER ==================== -->
                 <select class="form-select w-auto" style="width: auto;" id="filterPeriode" 
                         onchange="window.location.href = '{{ route('dashboard.superadmin') }}?periode=' + this.value;">
                     <option value="hari" {{ $periode == 'hari' ? 'selected' : '' }}>Hari Ini</option>
@@ -369,7 +367,6 @@
                     <option value="bulan" {{ $periode == 'bulan' ? 'selected' : '' }}>Bulan Ini</option>
                     <option value="tahun" {{ $periode == 'tahun' ? 'selected' : '' }}>Tahun Ini</option>
                 </select>
-                <!-- ==================== AKHIR PERUBAHAN 1 ==================== -->
 
             </div>
             <div class="card-body d-flex flex-column align-items-center">

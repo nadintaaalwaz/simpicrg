@@ -251,8 +251,7 @@
             .main-content {
                 margin-left: 0;
                 padding: 20px;
-                padding-top: 150px; /* Sudah cukup ruang untuk mobile-navbar + header */
-            }
+                padding-top: 150px; 
 
             .header {
                 position: fixed;
@@ -263,11 +262,11 @@
             }
 
             .search-filter {
-                margin-top: 50px !important; /* Agak ke bawah saat mobile */
+                margin-top: 50px !important; 
             }
 
             .add-admin-button {
-                justify-content: flex-start !important; /* Tetap kiri saat mobile juga */
+                justify-content: flex-start !important;
             }
         }
 

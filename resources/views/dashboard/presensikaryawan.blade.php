@@ -304,19 +304,19 @@
             .time-section {
                 text-align: center;
                 margin-top: 0;
-                margin-bottom: 20px; /* ✅ Pastikan jarak tidak terlalu jauh */
+                margin-bottom: 20px; 
             }
 
             .jam-kerja-box {
                 flex-direction: row;
-                flex-wrap: wrap;               /* ✅ Biarkan wrap jika terlalu sempit */
+                flex-wrap: wrap;              
                 gap: 20px;
-                justify-content: center;       /* ✅ Tengah */
+                justify-content: center;       
                 align-items: center;
                 padding: 15px 20px;
                 border-radius: 20px;
-                max-width: 90%;                /* ✅ Agar tidak terlalu lebar */
-                margin: 0 auto 20px auto;      /* ✅ Posisi tengah + jarak bawah */
+                max-width: 90%;                
+                margin: 0 auto 20px auto;     
             }
 
             .jam-kerja-box div {

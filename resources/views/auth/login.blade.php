@@ -146,19 +146,17 @@
       margin-right: auto;
     }
 
-    /* === PERUBAHAN CSS DI SINI === */
     .register-link {
       margin-top: 20px;
       text-align: center;
       font-size: 14px;
-      color: white; /* Atur warna teks di sekitarnya */
+      color: white; 
     }
 
     .register-link a {
-      color: rgb(255, 216, 20); /* Ubah warna link */
+      color: rgb(255, 216, 20); 
       font-weight: bold;
-      text-decoration: underline; /* Tambahkan garis bawah */
-      /* Hapus gaya tombol */
+      text-decoration: underline; 
       background: none;
       padding: 0;
       border-radius: 0;
@@ -228,6 +226,7 @@
       max-width: 100%;
       box-shadow: 0 0 25px rgba(255, 0, 0, 0.4); /* ✅ efek bayangan */
     }
+
     @keyframes tuingTuing {
       0%, 100% {
         transform: rotate(0deg) scale(1);
@@ -255,8 +254,8 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      z-index: 0; /* penting agar tidak menutupi form */
-      pointer-events: none; /* agar tidak mengganggu klik */
+      z-index: 0; 
+      pointer-events: none; 
     }
 
     .bubble {
@@ -283,7 +282,6 @@
       }
     }
 
-    /* 🌈 Bubble lebih besar, berwarna, dan banyak */
     .bubble1 {
       width: 40px;
       height: 40px;
