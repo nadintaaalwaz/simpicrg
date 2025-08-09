@@ -207,6 +207,7 @@
         }
         
         @media (max-width: 768px) {
+
             .row.mt-4 > .col-md-6 {
                 width: 100%;
                 max-width: 100%;
@@ -214,12 +215,15 @@
             .topbar {
                 left: 0 !important;
                 top: 60px;
+                z-index: 999;
             }
             .mobile-navbar {
                 display: flex;
             }
             .sidebar {
                 left: -250px;
+                height: 100%;
+                overflow-y: auto;
             }
             .sidebar.active {
                 left: 0;

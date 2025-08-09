@@ -213,6 +213,8 @@
 
             .sidebar {
                 left: -250px;
+                height: 100%;
+                overflow-y: auto;
             }
 
             .sidebar.active {
