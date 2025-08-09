@@ -274,8 +274,14 @@
 
         @media (max-width: 768px) {
             .mobile-navbar { display: flex; }
-            .sidebar { left: -250px; }
-            .sidebar.active { left: 0; }
+            .sidebar { 
+                left: -250px;
+                height: 100%;
+                overflow: auto; 
+            }
+            .sidebar.active { 
+                left: 0; 
+            }
             
             .header {
                 left: 0;

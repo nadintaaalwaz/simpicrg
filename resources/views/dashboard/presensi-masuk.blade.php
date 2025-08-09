@@ -239,6 +239,8 @@
 
             .sidebar {
                 left: -250px;
+                height: 100%;
+                overflow-y: auto;
             }
 
             .sidebar.active {
@@ -260,7 +262,7 @@
             }
 
             .form-container {
-                margin-top: 60px; /* Tambah jarak antara header dan form */
+                margin-top: 60px; 
             }
         }
     </style>

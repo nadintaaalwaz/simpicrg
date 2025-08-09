@@ -158,6 +158,7 @@
             right: 0;
             z-index: 1000;
             height: 60px;
+            display: none;
         }
 
         .hamburger {
@@ -199,10 +200,13 @@
         @media (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
+                height: 60px;
             }
 
             .sidebar {
                 left: -250px;
+                overflow-y: auto;
+                height: 100%;
             }
 
             .sidebar.active {
@@ -223,7 +227,7 @@
                 font-size: 16px;
             }
             .logo-kanan-atas {
-                display: none !important; /* Sembunyikan logo kanan atas */
+                display: none !important; 
             }
 
             .logo-mobile-inline {

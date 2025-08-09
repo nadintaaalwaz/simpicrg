@@ -357,10 +357,11 @@
         top: 0;
         left: -250px;
         width: 250px;
-        height: 100vh;
+        height: 100%;
         background-color: #600000;
         transition: left 0.3s ease;
         z-index: 1001;
+        overflow-y: auto;
       }
 
       .sidebar.active {

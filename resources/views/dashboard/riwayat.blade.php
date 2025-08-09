@@ -314,22 +314,35 @@
         @media (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
+                z-index: 1001;
             }
             .sidebar {
                 left: -250px;
+                height: 100%;
+                overflow-y: auto;
             }
             .sidebar.active {
                 left: 0;
             }
+            .header{
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                height: 60px;
+                display: flex;
+                align-items: center;
+                padding: 0 20px;
+                background-color: #f2f2f2;
+                border-bottom: 1px solid #ddd;
+                z-index: 999;
+            }
             .main-content {
                 margin-left: 0;
-                padding: 140px 15px 15px 15px;
-            }
-            .header{
-                left: 0;
-                top: 60px;
-                height: 60px;
-                padding-top: 10px 20px;
+                padding: 130px 15px 15px 15px; /* jarak dari navbar + header */
+                flex: 1;
+                min-height: calc(100vh - 130px); /* biar area scroll cukup */
+                overflow-y: auto;
             }
             .actions-container {
             margin-bottom: 20px;
@@ -363,14 +376,14 @@
             </form>
         </div>
 
-        <div class="main-content">
-            <div class="header">
+        <div class="header">
                 <a href="{{ route('dashboard.dashboard_karyawan') }}" style="color: #600000; text-decoration: none;">
                     <i class="fas fa-arrow-left"></i>
                 </a>
                 RIWAYAT PRESENSI
             </div>
 
+        <div class="main-content">
             <div class="actions-container">
                 <div class="search-container">
                     <input type="text" id="searchHarian" placeholder="Cari di tabel berdasarkan nama atau tanggal..." onkeyup="filterTable('harian', this.value)">

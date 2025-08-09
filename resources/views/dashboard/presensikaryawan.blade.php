@@ -264,6 +264,8 @@
 
             .sidebar {
                 left: -250px;
+                height: 100%;
+                overflow-y: auto;
             }
 
             .sidebar.active {
@@ -300,7 +302,6 @@
                 font-size: 48px;
             }
 
-            /* Spacing time & presensi */
             .time-section {
                 text-align: center;
                 margin-top: 0;
