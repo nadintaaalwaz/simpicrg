@@ -10,9 +10,10 @@
             box-sizing: border-box;
         }
 
-        body {
+        html, body {
             margin: 0;
-            font-family: 'Segoe UI', sans-serif;
+            padding: 0;
+            font-family: Arial, sans-serif;
             background-color: #f2f2f2;
         }
 
@@ -101,10 +102,9 @@
 
         .main-content {
             margin-left: 250px;
+            padding: 80px 30px 30px 30px;
             flex: 1;
-            padding: 30px;
             transition: margin-left 0.3s ease;
-            padding-top: 90px !important;
         }
 
         .mobile-navbar {
@@ -145,40 +145,51 @@
         .header {
             position: fixed;
             top: 0;
-            left: 250px;
+            left: 250px; 
             right: 0;
             height: 60px;
             background-color: #f2f2f2;
-            z-index: 999;
+            z-index: 100;
+            padding: 0 30px;
             display: flex;
             align-items: center;
-            padding: 0 20px;
             font-size: 20px;
             font-weight: bold;
             color: #600000;
+            border-bottom: 1px solid #ddd;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .header i {
+            margin-right: 15px;
         }
 
         .search-filter {
-            margin: 20px 0 10px 0;
+            margin-bottom: 15px;
         }
 
         .search-filter input[type="text"] {
-            padding: 10px;
             width: 100%;
-            border-radius: 8px;
+            padding: 10px;
             border: 1px solid #ccc;
-            font-size: 16px;
+            border-radius: 8px;
+            font-size: 14px;
         }
 
         .table-container {
-            overflow-x: auto;
-            margin-top: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden; /* biar rapi */
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
+        .table-responsive-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table-responsive-wrapper table {
+            min-width: 600px; /* biar ada alasan untuk scroll */
         }
 
         th {
@@ -238,10 +249,13 @@
         @media (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
+                z-index: 1001;
             }
 
             .sidebar {
                 left: -250px;
+                height: 100%;
+                overflow-y: auto;
             }
 
             .sidebar.active {
@@ -250,26 +264,33 @@
 
             .main-content {
                 margin-left: 0;
-                padding: 20px;
-                padding-top: 150px; 
+                padding: 130px 15px 15px 15px; /* jarak dari navbar + header */
+                flex: 1;
+                min-height: calc(100vh - 130px); /* biar area scroll cukup */
+                overflow-y: auto;
 
             .header {
                 position: fixed;
                 top: 60px;
                 left: 0;
                 right: 0;
-                z-index: 998;
+                height: 60px;
+                display: flex;
+                align-items: center;
+                padding: 0 20px;
+                background-color: #f2f2f2;
+                border-bottom: 1px solid #ddd;
+                z-index: 999;
             }
 
             .search-filter {
-                margin-top: 50px !important; 
+                margin-top: 5px !important; 
             }
 
             .add-admin-button {
                 justify-content: flex-start !important;
             }
         }
-
     </style>
 </head>
 <body>
@@ -322,53 +343,51 @@
             </div>
             @endif
 
-
+            
             <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="text-align: center;">Nama Lengkap</th>
-                            <th style="text-align: center;">Email</th>
-                            <th style="text-align: center;">Password</th>
-                            <th style="text-align: center;">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {{-- Menggunakan perulangan untuk menampilkan data dinamis --}}
-                        @forelse ($users as $user)
+                <div class="table-responsive-wrapper">
+                    <table>
+                        <thead>
                             <tr>
-                                <td>{{ $user->nama }}</td>
-                                <td style="text-align: center;">{{ $user->email }}</td>
-                                <td style="text-align: center;">********</td>
-                                <td>
-                                    <div class="action-buttons" style="display: flex; justify-content: center; align-items: center; gap: 8px;">
-                                        {{-- Jika superadmin, bisa edit & hapus semua --}}
-                                        @if(Auth::user()->role === 'superadmin')
-                                            <a href="{{ route('superadmin.user.edit', $user->id_user) }}" class="btn-edit">Edit</a>
-                                            <form action="{{ route('superadmin.user.destroy', $user->id_user) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus akun ini?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn-hapus">Hapus</button>
-                                            </form>
-
-                                        {{-- Jika admin, hanya bisa hapus user yang role-nya "karyawan" --}}
-                                        @elseif(Auth::user()->role === 'admin' && $user->role === 'karyawan')
-                                            <form action="{{ route('superadmin.user.destroy', $user->id_user) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus karyawan ini?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn-hapus">Hapus</button>
-                                            </form>
-                                        @endif
-                                    </div>
-                                </td>
+                                <th style="text-align: center;">Nama Lengkap</th>
+                                <th style="text-align: center;">Email</th>
+                                <th style="text-align: center;">Password</th>
+                                <th style="text-align: center;">Aksi</th>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="4" style="text-align: center;">Tidak ada data admin.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            @forelse ($users as $user)
+                                <tr>
+                                    <td>{{ $user->nama }}</td>
+                                    <td style="text-align: center;">{{ $user->email }}</td>
+                                    <td style="text-align: center;">********</td>
+                                    <td>
+                                        <div class="action-buttons" style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+                                            @if(Auth::user()->role === 'superadmin')
+                                                <a href="{{ route('superadmin.user.edit', $user->id_user) }}" class="btn-edit">Edit</a>
+                                                <form action="{{ route('superadmin.user.destroy', $user->id_user) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus akun ini?');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn-hapus">Hapus</button>
+                                                </form>
+                                            @elseif(Auth::user()->role === 'admin' && $user->role === 'karyawan')
+                                                <form action="{{ route('superadmin.user.destroy', $user->id_user) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus karyawan ini?');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn-hapus">Hapus</button>
+                                                </form>
+                                            @endif
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" style="text-align: center;">Tidak ada data admin.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
