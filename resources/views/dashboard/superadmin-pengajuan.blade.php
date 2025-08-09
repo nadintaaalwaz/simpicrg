@@ -33,7 +33,7 @@
             top: 0;
             left: 0;
             height: 100vh;
-            z-index: 1001;
+            z-index: 1002;
             transition: left 0.3s ease;
         }
 
@@ -102,9 +102,9 @@
         .main-content {
             margin-left: 250px;
             flex: 1;
-            padding: 30px;
-            transition: margin-left 0.3s ease;
-            padding-top: 90px !important;
+            width: calc(100% - 250px);
+            display: flex;
+            flex-direction: column;
         }
 
         .mobile-navbar {
@@ -164,19 +164,36 @@
         }
 
         .table-container {
-            overflow-x: auto;
+            margin-top: 135px;
+            flex-grow: 1;
+            display: flex;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .table-responsive-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch; 
         }
 
         .search-filter {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 20px;
+            position: fixed;
+            top: 60px;
+            left: 250px;
+            right: 0;
+            background-color: #f2f2f2;
+            padding: 15px 20px;
+            z-index: 998;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: left 0.3s ease;
         }
 
         .search-filter input[type="text"] {
@@ -223,22 +240,31 @@
 
             .main-content {
                 margin-left: 0;
-                padding: 20px;
-                padding-top: 150px; 
+                width: 100%;
             }
 
             .header {
                 position: fixed;
                 top: 60px;
                 left: 0;
-                right: 0;
-                z-index: 998;
             }
 
             .search-filter {
-                margin-top: 60px; 
+                position: fixed;
+                top: 120px; 
+                left: 0;
+                right: 0;
+                background-color: #f2f2f2; 
+                padding: 15px 20px;
+                z-index: 997; 
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             }
-        }
+            
+            .table-container {
+            margin-top: 195px; 
+            border-radius: 0; 
+            padding: 15px;
+            }
     </style>
 </head>
 <body>
@@ -270,7 +296,6 @@
                 </a>
             </div>
 
-            <!-- Search Bar Full Width -->
             <div class="search-filter">
                 <form method="GET" action="{{ route('superadmin.pengajuan') }}">
                     <input type="text" name="keyword" value="{{ request('keyword') }}" placeholder="Cari berdasarkan nama, divisi, atau tanggal...">
@@ -278,19 +303,20 @@
             </div>
 
             <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="text-align: center;">Nama Lengkap</th>
-                            <th style="text-align: center;">Jenis Perizinan</th>
-                            <th style="text-align: center;">Tanggal</th>
-                            <th style="text-align: center;">Keterangan Tambahan</th>
-                            <th style="text-align: center;">Bukti</th>
-                            <th style="text-align: center;">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($pengajuans as $item)
+                <div class="table-responsive-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="text-align: center;">Nama Lengkap</th>
+                                <th style="text-align: center;">Jenis Perizinan</th>
+                                <th style="text-align: center;">Tanggal</th>
+                                <th style="text-align: center;">Keterangan Tambahan</th>
+                                <th style="text-align: center;">Bukti</th>
+                                <th style="text-align: center;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($pengajuans as $item)
                             <tr>
                                 <td>{{ $item->user->nama ?? 'Tidak Diketahui' }}</td>
                                 <td style="text-align: center;">{{ $item->keterangan }}</td>
@@ -302,9 +328,9 @@
                                 <td>{{ $item->keterangan_tambahan ?? '-' }}</td>
                                 <td style="text-align: center;">
                                     @if ($item->bukti)
-                                        <a href="{{ asset('storage/' . $item->bukti) }}" target="_blank">Lihat</a>
+                                    <a href="{{ asset('storage/' . $item->bukti) }}" target="_blank">Lihat</a>
                                     @else
-                                        Tidak ada
+                                    Tidak ada
                                     @endif
                                 </td>
                                 <td style="text-align: center;">
@@ -315,9 +341,10 @@
                                     </select>
                                 </td>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
