@@ -184,6 +184,9 @@
         .profile-card h2 {
             margin-top: 0px;
             margin-bottom: 10px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
         }
 
         .profile-card form {
@@ -202,7 +205,10 @@
             width: 120px;
             text-align: left;
             flex-shrink: 0;
+            color: white;
+            font-weight: bold;
         }
+
         .form-group input[type="text"],
         .form-group input[type="email"],
         .form-group input[type="password"] {
@@ -301,6 +307,9 @@
             .form-group input[type="email"],
             .form-group .password-wrapper { 
                 width: 100%; 
+            }
+            .profile-card {
+                margin-top: 60px; 
             }
         }
     </style>
