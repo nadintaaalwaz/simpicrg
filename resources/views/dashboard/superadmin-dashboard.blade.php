@@ -216,6 +216,11 @@
                 left: 0 !important;
                 top: 60px;
                 z-index: 999;
+                justify-content: flex-start;
+            }
+            .topbar span{
+                margin-left: auto;
+                font-size: 15px;
             }
             .mobile-navbar {
                 display: flex;
