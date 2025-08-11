@@ -205,7 +205,8 @@
         }
 
         .table-responsive-wrapper table {
-            min-width: 800px; /* biar ada alasan untuk scroll */
+            width: 100%;
+            border-collapse: collapse;
         }
 
         th {
