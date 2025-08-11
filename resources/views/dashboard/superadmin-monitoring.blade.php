@@ -145,22 +145,23 @@
         .header {
             position: fixed;
             top: 0;
-            left: 250px;
+            left: 250px; 
             right: 0;
             height: 60px;
             background-color: #f2f2f2;
-            z-index: 999;
+            z-index: 100;
+            padding: 0 30px;
             display: flex;
             align-items: center;
-            padding: 0 20px;
             font-size: 20px;
             font-weight: bold;
             color: #600000;
+            border-bottom: 1px solid #ddd;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .header i {
-            margin-right: 10px;
+            margin-right: 15px;
         }
 
         .tab-buttons {
@@ -191,12 +192,20 @@
         }
 
         .table-container {
-            overflow-x: auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden; /* biar rapi */
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
+        .table-responsive-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table-responsive-wrapper table {
+            min-width: 800px; /* biar ada alasan untuk scroll */
         }
 
         th {
@@ -229,10 +238,13 @@
         @media (max-width: 768px) {
             .mobile-navbar {
                 display: flex;
+
             }
 
             .sidebar {
                 left: -250px;
+                height: 100%;
+                overflow-y: auto;
             }
 
             .sidebar.active {
@@ -241,19 +253,27 @@
 
             .main-content {
                 margin-left: 0;
-                padding: 20px;
-                padding-top: 150px;
+                padding: 130px 15px 15px 15px; /* jarak dari navbar + header */
+                flex: 1;
+                min-height: calc(100vh - 130px); /* biar area scroll cukup */
+                overflow-y: auto;
 
             .header {
                 position: fixed;
                 top: 60px;
                 left: 0;
                 right: 0;
-                z-index: 998;
+                height: 60px;
+                display: flex;
+                align-items: center;
+                padding: 0 20px;
+                background-color: #f2f2f2;
+                border-bottom: 1px solid #ddd;
+                z-index: 999;
             }
 
             .search-filter {
-                margin-top: 60px; 
+                margin-top: 50px !important;  
             }
         }
 
@@ -376,34 +396,36 @@
                     </div>
                 </div>
                 <div class="table-container">
-                    <table id="tabelHarian">
-                        <thead>
-                            <tr>
-                                <th>Nama</th>
-                                <th>Divisi</th>
-                                <th>Tanggal</th>
-                                <th>Jam Masuk</th>
-                                <th>Jam Keluar</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        @forelse ($presensiHarian as $harian)
-                            <tr>
-                                <td>{{ $harian->user->nama ?? 'User tidak ditemukan' }}</td>
-                                <td>{{ $harian->user->division->name ?? 'N/A' }}</td>
-                                <td>{{ \Carbon\Carbon::parse($harian->tanggal)->format('d-m-Y') }}</td>
-                                <td>{{ \Carbon\Carbon::parse($harian->jam_masuk)->format('H:i') }}</td>
-                                <td>{{ $harian->jam_keluar ? \Carbon\Carbon::parse($harian->jam_keluar)->format('H:i') : '-' }}</td>
-                                <td>{{ $harian->status_kehadiran }}</td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" style="text-align: center;">Tidak ada data presensi harian.</td>
-                            </tr>
-                        @endforelse
-                        </tbody>
-                    </table>
+                    <div class="table-responsive-wrapper">
+                        <table id="tabelHarian">
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Divisi</th>
+                                    <th>Tanggal</th>
+                                    <th>Jam Masuk</th>
+                                    <th>Jam Keluar</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($presensiHarian as $harian)
+                                    <tr>
+                                        <td>{{ $harian->user->nama ?? 'User tidak ditemukan' }}</td>
+                                        <td>{{ $harian->user->division->name ?? 'N/A' }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($harian->tanggal)->format('d-m-Y') }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($harian->jam_masuk)->format('H:i') }}</td>
+                                        <td>{{ $harian->jam_keluar ? \Carbon\Carbon::parse($harian->jam_keluar)->format('H:i') : '-' }}</td>
+                                        <td>{{ $harian->status_kehadiran }}</td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="6" style="text-align: center;">Tidak ada data presensi harian.</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
