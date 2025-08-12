@@ -104,7 +104,6 @@ class RiwayatController extends Controller
             $pengajuanStart = Carbon::parse($pengajuan->tanggal_mulai);
             $pengajuanEnd = Carbon::parse($pengajuan->tanggal_selesai);
             
-            // Tentukan rentang tanggal yang relevan (irisan antara periode pengajuan dan periode filter)
             $actualStart = $pengajuanStart->max($startDate);
             $actualEnd = $pengajuanEnd->min($endDate);
 
@@ -126,7 +125,6 @@ class RiwayatController extends Controller
                 }
             }
         }
-        
         $tanggalDownload = Carbon::now()->isoFormat('D MMMM YYYY');
 
         $data = [
