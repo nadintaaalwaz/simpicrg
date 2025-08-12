@@ -278,57 +278,110 @@
             }
         }
 
-        .filter-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
+            .filter-container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                flex-wrap: wrap;
+                margin-bottom: 20px;
+            }
 
-        .filter-form {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+            .filter-form {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
 
-        .filter-form select,
-        .filter-form button,
-        .filter-form a {
-            padding: 8px 12px;
-            font-size: 14px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            background-color: white;
-            color: #333;
-            cursor: pointer;
-            text-decoration: none;
-        }
+            .filter-form select,
+            .filter-form button,
+            .filter-form a {
+                padding: 8px 12px;
+                font-size: 14px;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+                background-color: white;
+                color: #333;
+                cursor: pointer;
+                text-decoration: none;
+            }
 
-        .filter-form button {
-            background-color: #007bff;
-            color: white;
-            border: none;
-        }
+            .filter-form button {
+                background-color: #007bff;
+                color: white;
+                border: none;
+            }
 
-        .filter-form a {
-            background-color: #6c757d;
-            color: white;
-        }
+            .filter-form a {
+                background-color: #6c757d;
+                color: white;
+            }
 
-        .btn-pdf {
-            background-color: #600000;
-            color: white;
-            padding: 8px 12px;
-            border-radius: 8px;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 14px;
+            .btn-pdf {
+                background-color: #600000;
+                color: white;
+                padding: 8px 12px;
+                border-radius: 8px;
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 14px;
+            }
         }
+            /* Style tombol filter, reset, dan unduh PDF khusus desktop */
+        @media (min-width: 769px) {
+            .filter-container {
+                display: flex;
+                justify-content: space-between; /* Filter di kiri, PDF di kanan */
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 20px;
+            }
 
+            .filter-form {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+            }
+
+            /* Samakan ukuran Filter & Reset */
+            .filter-form button,
+            .filter-form a {
+                min-width: 90px; /* biar lebarnya konsisten */
+                height: 38px;    /* samakan tinggi */
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 8px;
+                font-size: 14px;
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+            .filter-form button {
+                background-color: #007bff;
+                color: white;
+                border: none;
+            }
+
+            .filter-form a {
+                background-color: #6c757d;
+                color: white;
+            }
+
+            .btn-pdf {
+                background-color: #600000;
+                color: white;
+                padding: 8px 16px;
+                border-radius: 8px;
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 14px;
+            }
+        }
 
     </style>
 </head>
