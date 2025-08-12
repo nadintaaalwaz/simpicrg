@@ -164,19 +164,18 @@
         }
 
         .table-container {
-            margin-top: 135px;
-            flex-grow: 1;
-            display: flex;
-            background-color: #fff;
+            background-color: white;
             padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 30px; /* jarak dari tepi */
+            margin-top: 150px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 800px;
         }
 
         .table-responsive-wrapper {
@@ -196,12 +195,37 @@
             transition: left 0.3s ease;
         }
 
+        .search-filter form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         .search-filter input[type="text"] {
             padding: 10px;
             width: 100%;
             border-radius: 8px;
             border: 1px solid #ccc;
             font-size: 16px;
+        }
+
+        .search-filter button,
+        .search-filter a {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-search {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #resetBtn {
+            background-color: #f44336;
+            color: white;
         }
 
         th {
@@ -258,13 +282,17 @@
                 padding: 15px 20px;
                 z-index: 997; 
                 box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                transition: left 0.3s ease;
+                margin-bottom: 15px;
             }
             
             .table-container {
+                margin: 15px;
                 margin-top: 195px; 
-                border-radius: 0; 
+                border-radius: 0;
                 padding: 15px;
             }
+        }
     </style>
 </head>
 <body>
@@ -297,8 +325,17 @@
             </div>
 
             <div class="search-filter">
-                <form method="GET" action="{{ route('superadmin.pengajuan') }}">
-                    <input type="text" name="keyword" value="{{ request('keyword') }}" placeholder="Cari berdasarkan nama, divisi, atau tanggal...">
+                <form method="GET" action="{{ route('superadmin.pengajuan') }}" id="searchForm">
+                    <input 
+                        type="text" 
+                        name="keyword" 
+                        id="searchInput"
+                        value="{{ request('keyword') }}" 
+                        placeholder="Cari berdasarkan nama, divisi, atau tanggal..."
+                    >
+                    <button type="button" id="resetBtn" style="display:none;">
+                        Reset
+                    </button>
                 </form>
             </div>
 
@@ -355,38 +392,62 @@
             document.querySelector('.overlay').classList.toggle('active');
         }
 
-        function handleStatusChange(select) {
-            const newValue = select.value;
-            alert('Status diperbarui menjadi: ' + newValue);
-            // Tambahkan AJAX/POST ke Laravel jika ingin menyimpan perubahan ke database.
-        }
         function handleStatusChange(selectElement, pengajuanId) {
-        const newStatus = selectElement.value;
+            const newStatus = selectElement.value;
 
-        fetch("{{ route('pengajuan.updateStatus') }}", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRF-TOKEN": "{{ csrf_token() }}"
-            },
-            body: JSON.stringify({
-                id: pengajuanId,
-                status: newStatus
+            fetch("{{ route('pengajuan.updateStatus') }}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                },
+                body: JSON.stringify({
+                    id: pengajuanId,
+                    status: newStatus
+                })
             })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                alert("Status berhasil diperbarui.");
-            } else {
-                alert("Gagal memperbarui status.");
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Status berhasil diperbarui.");
+                } else {
+                    alert("Gagal memperbarui status.");
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("Terjadi kesalahan.");
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const searchInput = document.getElementById("searchInput");
+            const searchForm = document.getElementById("searchForm");
+            const resetBtn = document.getElementById("resetBtn");
+
+            let typingTimer;
+            const delay = 400;
+
+            if (searchInput.value.trim() !== "") {
+                resetBtn.style.display = "inline-block";
             }
-        })
-        .catch(error => {
-            console.error("Error:", error);
-            alert("Terjadi kesalahan.");
+
+            searchInput.addEventListener("input", function() {
+                clearTimeout(typingTimer);
+                resetBtn.style.display = searchInput.value.trim() ? "inline-block" : "none";
+
+                typingTimer = setTimeout(() => {
+                    searchForm.submit();
+                }, delay);
+            });
+
+            resetBtn.addEventListener("click", function() {
+                searchInput.value = "";
+                resetBtn.style.display = "none";
+                searchForm.submit();
+            });
         });
-    }
-    </script>
+        </script>
+
 </body>
 </html>
