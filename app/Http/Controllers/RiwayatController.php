@@ -45,9 +45,6 @@ class RiwayatController extends Controller
         return view('dashboard.riwayat', compact('presensiHarian', 'presensiKegiatan'));
     }
 
-    /**
-     * Generate PDF rekap absensi berdasarkan filter yang dipilih.
-     */
     public function generatePDF(Request $request)
     {
         $user = Auth::user();
@@ -98,11 +95,37 @@ class RiwayatController extends Controller
         // Membuat summary dari data yang sudah di-query
         $summary = [
             'hadir' => $dailyRecords->whereIn('status_kehadiran', ['Hadir', 'Terlambat'])->count(),
-            // PERBAIKAN: Gunakan kolom 'keterangan' dari model Pengajuan
-            'izin' => $perizinanRecords->where('keterangan', 'Izin')->count(),
-            'sakit' => $perizinanRecords->where('keterangan', 'Sakit')->count(),
-            'cuti' => $perizinanRecords->where('keterangan', 'Cuti')->count(),
+            'izin' => 0,
+            'sakit' => 0,
+            'cuti' => 0,
         ];
+
+        foreach ($perizinanRecords as $pengajuan) {
+            $pengajuanStart = Carbon::parse($pengajuan->tanggal_mulai);
+            $pengajuanEnd = Carbon::parse($pengajuan->tanggal_selesai);
+            
+            // Tentukan rentang tanggal yang relevan (irisan antara periode pengajuan dan periode filter)
+            $actualStart = $pengajuanStart->max($startDate);
+            $actualEnd = $pengajuanEnd->min($endDate);
+
+            // Hitung selisih hari (inklusif)
+            if ($actualStart->lte($actualEnd)) {
+                $daysCount = $actualStart->diffInDays($actualEnd) + 1;
+
+                // Tambahkan jumlah hari ke kategori yang sesuai
+                switch (strtolower($pengajuan->keterangan)) {
+                    case 'izin':
+                        $summary['izin'] += $daysCount;
+                        break;
+                    case 'sakit':
+                        $summary['sakit'] += $daysCount;
+                        break;
+                    case 'cuti':
+                        $summary['cuti'] += $daysCount;
+                        break;
+                }
+            }
+        }
         
         $tanggalDownload = Carbon::now()->isoFormat('D MMMM YYYY');
 
