@@ -83,7 +83,7 @@
                 <tr>
                     <td>{{ $index + 1 }}</td>
                     <td class="text-left">{{ $data['nama'] }}</td>
-                    <td>{{ $data['hari_kerja'] }}</td>
+                    <td>24</td>
                     <td>{{ $data['sakit'] }}</td>
                     <td>{{ $data['izin'] }}</td>
                     <td>{{ $data['cuti'] }}</td>
