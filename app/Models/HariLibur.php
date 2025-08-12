@@ -16,4 +16,7 @@ class HariLibur extends Model
         'tanggal',
         'keterangan',
     ];
+    protected $casts = [
+        'tanggal' => 'date', // Ini akan mengubah 'tanggal' menjadi objek Carbon secara otomatis
+    ];
 }

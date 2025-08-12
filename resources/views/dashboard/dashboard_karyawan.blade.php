@@ -412,12 +412,8 @@
                 $cuti = $chartData->cuti ?? 0;
                 $izin = $chartData->izin ?? 0;
                 $sakit = $chartData->sakit ?? 0;
+                $tidak_hadir = $chartData->tidak_hadir ?? 0;
                 $belum = $chartData->belum ?? 0;
-
-                // Cek jika belum presensi masuk atau keluar
-                if (!isset($presensi) || !$presensi->jam_masuk || !$presensi->jam_keluar) {
-                    $belum += 1;
-                }
             @endphp
             <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
             <script>
@@ -426,16 +422,17 @@
                 const absensiChart = new Chart(ctx, {
                     type: 'doughnut',
                     data: {
-                        labels: ['Hadir', 'Belum Absen', 'Cuti', 'Izin', 'Sakit'],
+                        labels: ['Hadir','Tidak Hadir','Belum Absen', 'Cuti', 'Izin', 'Sakit'],
                         datasets: [{
                             data: [
                                 {{ $hadir }},
+                                {{ $tidak_hadir}},
                                 {{ $belum }},
                                 {{ $cuti }},
                                 {{ $izin }},
                                 {{ $sakit }}
                             ],
-                            backgroundColor: ['#34c38f', '#f46a6a', '#f1b44c', '#50a5f1', '#6f42c1'],
+                            backgroundColor: ['#34c38f','#343a40', '#f46a6a', '#f1b44c', '#50a5f1', '#6f42c1'],
                             borderWidth: 1
                         }]
                     },
@@ -460,8 +457,6 @@
                     });
                 });
             </script>
-</body>
-</html>
         </div>
     </div>
     <script>
