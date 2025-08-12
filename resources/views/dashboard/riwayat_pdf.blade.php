@@ -6,7 +6,7 @@
     <title>Rekap Absensi - {{ $user->nama }}</title>
     <style>
         body {
-            font-family: 'Arial', sans-serif; /* Font yang umum untuk dokumen formal */
+            font-family: 'Arial', sans-serif; 
             font-size: 11px;
             color: #000;
         }
