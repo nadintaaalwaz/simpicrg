@@ -431,14 +431,9 @@
                             @endfor
                         </select>
 
-                        <select name="year" class="no-arrow">
-                            <option value="">Pilih Tahun</option>
-                            @for ($i = date('Y'); $i >= date('Y') - 5; $i--)
-                                <option value="{{ $i }}" {{ (request('year') == $i) ? 'selected' : '' }}>
-                                    {{ $i }}
-                                </option>
-                            @endfor
-                        </select>
+                        <input type="text" name="year" placeholder="Masukkan Tahun"
+                            value="{{ request('year') }}"
+                            style="border: 1px solid #ccc; border-radius: 8px; padding: 8px 12px; font-size: 14px; width: 120px;">
 
                         <button type="submit">Filter</button>
                         <a href="{{ route('superadmin.monitoring') }}">Reset</a>
