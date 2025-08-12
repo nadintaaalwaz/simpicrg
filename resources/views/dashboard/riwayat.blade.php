@@ -403,14 +403,9 @@
                     </div>
 
                     <div class="select-wrapper">
-                        <select name="year">
-                            <option value="">Pilih Tahun</option>
-                            @for ($i = date('Y'); $i >= date('Y') - 5; $i--)
-                                <option value="{{ $i }}" {{ (request('year') == $i) ? 'selected' : '' }}>
-                                    {{ $i }}
-                                </option>
-                            @endfor
-                        </select>
+                        <input type="number" name="year" placeholder="Masukkan Tahun" 
+                            value="{{ request('year') }}" min="1900" max="2100" 
+                            style="padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px;">
                     </div>
 
                         <button type="submit">Filter</button>
