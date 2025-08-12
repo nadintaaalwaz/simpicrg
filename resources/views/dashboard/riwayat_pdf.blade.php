@@ -98,9 +98,16 @@
             </tr>
         </thead>
         <tbody>
+            @php $counter = 1; @endphp
             @forelse ($dailyRecords as $record)
+                @php
+                    // Lewati hari libur di PDF agar lebih ringkas
+                    if (in_array($record->status_kehadiran, ['Libur Nasional', 'Libur Akhir Pekan'])) {
+                        continue;
+                    }
+                @endphp
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $counter++ }}</td>
                     <td class="text-left">{{ \Carbon\Carbon::parse($record->tanggal)->isoFormat('D MMMM YYYY') }}</td>
                     <td>24</td> 
                     <td>{{ $record->jam_masuk ? \Carbon\Carbon::parse($record->jam_masuk)->format('H:i') : '-' }}</td>
@@ -117,10 +124,11 @@
     <div class="summary-container">
         <table>
             <tr>
-                <td style="width: 25%;"><strong>Total Kehadiran</strong>: {{ $summary['hadir'] ?? 0 }} hari</td>
-                <td style="width: 25%;"><strong>Izin</strong>: {{ $summary['izin'] ?? 0 }} hari</td>
-                <td style="width: 25%;"><strong>Sakit</strong>: {{ $summary['sakit'] ?? 0 }} hari</td>
-                <td style="width: 25%;"><strong>Cuti</strong>: {{ $summary['cuti'] ?? 0 }} hari</td>
+                <td style="width: 20%;"><strong>Total Kehadiran</strong>: {{ $summary['hadir'] ?? 0 }} hari</td>
+                <td style="width: 20%;"><strong>Tidak Hadir</strong>: {{ $summary['tidak_hadir'] ?? 0 }} hari</td>
+                <td style="width: 20%;"><strong>Izin</strong>: {{ $summary['izin'] ?? 0 }} hari</td>
+                <td style="width: 20%;"><strong>Sakit</strong>: {{ $summary['sakit'] ?? 0 }} hari</td>
+                <td style="width: 20%;"><strong>Cuti</strong>: {{ $summary['cuti'] ?? 0 }} hari</td>
             </tr>
         </table>
     </div>

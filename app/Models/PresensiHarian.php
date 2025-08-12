@@ -21,6 +21,11 @@ class PresensiHarian extends Model
         'foto_keluar',
         'status_kehadiran',
     ];
+    protected $casts = [
+        'tanggal' => 'date', // Otomatis ubah kolom tanggal
+        'jam_masuk' => 'datetime', // Mungkin perlu juga untuk jam
+        'jam_keluar' => 'datetime', // Mungkin perlu juga untuk jam
+    ];
 
     // Relasi ke tabel users
     public function user()

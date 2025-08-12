@@ -8,123 +8,68 @@ use App\Models\PresensiHarian;
 use App\Models\PresensiKegiatan;
 use App\Models\Pengajuan;
 use App\Models\User;
+use App\Models\HariLibur; // Pastikan model ini ada
 use Carbon\Carbon;
+use Carbon\CarbonPeriod; // Library untuk iterasi tanggal
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class RiwayatController extends Controller
 {
+    /**
+     * Menampilkan halaman riwayat yang lengkap (termasuk hari tidak hadir).
+     */
     public function index(Request $request)
     {
         $user = Auth::user();
         
-        // Ambil input filter dari request (URL)
-        $selectedMonth = $request->input('month');
-        $selectedYear = $request->input('year');
+        // Default ke bulan dan tahun saat ini jika tidak ada filter
+        $selectedMonth = $request->input('month', now()->month);
+        $selectedYear = $request->input('year', now()->year);
 
-        // Query dasar untuk presensi harian
-        $queryHarian = PresensiHarian::with('user.division')
-            ->where('id_user', $user->id_user);
+        // Panggil fungsi untuk membangun data riwayat yang lengkap
+        $dailyRecords = $this->buildFullAttendanceHistory($user, $selectedMonth, $selectedYear);
 
-        // Terapkan filter jika ada yang dipilih oleh pengguna
-        if ($selectedMonth) {
-            $queryHarian->whereMonth('tanggal', $selectedMonth);
-        }
-        if ($selectedYear) {
-            $queryHarian->whereYear('tanggal', $selectedYear);
-        }
-
-        // Ambil data setelah difilter
-        $presensiHarian = $queryHarian->orderByDesc('tanggal')->get();
-
-        // Anda bisa menambahkan filter yang sama di sini jika diperlukan untuk presensi kegiatan
+        // Ambil data presensi kegiatan (jika masih diperlukan)
         $presensiKegiatan = PresensiKegiatan::with('user.division')
             ->where('id_user', $user->id_user)
+            ->whereMonth('tanggal', $selectedMonth)
+            ->whereYear('tanggal', $selectedYear)
             ->orderByDesc('tanggal')
             ->get();
-
-        return view('dashboard.riwayat', compact('presensiHarian', 'presensiKegiatan'));
+            
+        // Kirim data yang sudah lengkap ke view
+        return view('dashboard.riwayat', [
+            'presensiHarian' => $dailyRecords, // Ubah variabel ke 'presensiHarian' agar view lama tetap jalan
+            'presensiKegiatan' => $presensiKegiatan
+        ]);
     }
 
+    /**
+     * Generate PDF rekap absensi berdasarkan filter yang dipilih.
+     */
     public function generatePDF(Request $request)
     {
         $user = Auth::user();
+        $month = $request->input('month', now()->month);
+        $year = $request->input('year', now()->year);
+
+        // Panggil fungsi yang sama untuk konsistensi data antara view dan PDF
+        $dailyRecords = $this->buildFullAttendanceHistory($user, $month, $year);
         
-        $month = $request->input('month');
-        $year = $request->input('year');
-
-        // Variabel default
-        $startDate = null;
-        $endDate = null;
-        $period = "KESELURUHAN";
-        $dateForFilename = Carbon::now();
-
-        // Tentukan periode berdasarkan filter yang aktif
-        if ($year && $month) {
-            $date = Carbon::createFromDate($year, $month, 1);
-            $startDate = $date->copy()->startOfMonth();
-            $endDate = $date->copy()->endOfMonth();
-            $period = mb_strtoupper($date->isoFormat('MMMM YYYY'), 'UTF-8');
-            $dateForFilename = $date;
-        } elseif ($year) {
-            $date = Carbon::createFromDate($year, 1, 1);
-            $startDate = $date->copy()->startOfYear();
-            $endDate = $date->copy()->endOfYear();
-            $period = "TAHUN " . $year;
-            $dateForFilename = $date;
-        }
-
-        // Query Presensi Harian berdasarkan periode
-        $dailyRecordsQuery = PresensiHarian::where('id_user', $user->id_user);
-        if ($startDate && $endDate) {
-            $dailyRecordsQuery->whereBetween('tanggal', [$startDate, $endDate]);
-        }
-        $dailyRecords = $dailyRecordsQuery->orderBy('tanggal', 'asc')->get();
-
-        // Query Pengajuan (Izin, Sakit, Cuti) berdasarkan periode
-        $perizinanRecordsQuery = Pengajuan::where('user_id', $user->id_user)
-                                        ->where('status', 'Disetujui'); // Hanya ambil yang sudah disetujui
-        if ($startDate && $endDate) {
-            // Logika untuk mencari pengajuan yang bersinggungan dengan periode
-            $perizinanRecordsQuery->where(function ($query) use ($startDate, $endDate) {
-                $query->where('tanggal_mulai', '<=', $endDate)
-                      ->where('tanggal_selesai', '>=', $startDate);
-            });
-        }
-        $perizinanRecords = $perizinanRecordsQuery->get();
-
-        // Membuat summary dari data yang sudah di-query
+        // Buat Summary dari data yang sudah jadi
         $summary = [
-            'hadir' => $dailyRecords->whereIn('status_kehadiran', ['Hadir', 'Terlambat'])->count(),
-            'izin' => 0,
-            'sakit' => 0,
-            'cuti' => 0,
+            'hadir' => collect($dailyRecords)->whereIn('status_kehadiran', ['Hadir', 'Terlambat'])->count(),
+            'izin' => collect($dailyRecords)->where('status_kehadiran', 'Izin')->count(),
+            'sakit' => collect($dailyRecords)->where('status_kehadiran', 'Sakit')->count(),
+            'cuti' => collect($dailyRecords)->where('status_kehadiran', 'Cuti')->count(),
+            'tidak_hadir' => collect($dailyRecords)->where('status_kehadiran', 'Tidak Hadir')->count(),
         ];
 
-        foreach ($perizinanRecords as $pengajuan) {
-            $pengajuanStart = Carbon::parse($pengajuan->tanggal_mulai);
-            $pengajuanEnd = Carbon::parse($pengajuan->tanggal_selesai);
-            
-            $actualStart = $pengajuanStart->max($startDate);
-            $actualEnd = $pengajuanEnd->min($endDate);
-
-            // Hitung selisih hari (inklusif)
-            if ($actualStart->lte($actualEnd)) {
-                $daysCount = $actualStart->diffInDays($actualEnd) + 1;
-
-                // Tambahkan jumlah hari ke kategori yang sesuai
-                switch (strtolower($pengajuan->keterangan)) {
-                    case 'izin':
-                        $summary['izin'] += $daysCount;
-                        break;
-                    case 'sakit':
-                        $summary['sakit'] += $daysCount;
-                        break;
-                    case 'cuti':
-                        $summary['cuti'] += $daysCount;
-                        break;
-                }
-            }
-        }
+        // Format periode untuk judul PDF
+        $date = Carbon::create($year, $month, 1);
+        $period = mb_strtoupper($date->isoFormat('MMMM YYYY'), 'UTF-8');
+        $dateForFilename = $date;
+        
         $tanggalDownload = Carbon::now()->isoFormat('D MMMM YYYY');
 
         $data = [
@@ -139,5 +84,87 @@ class RiwayatController extends Controller
         $fileName = 'rekap-absensi-' . str_replace(' ', '-', $user->nama) . '-' . $dateForFilename->format('Y-m') . '.pdf';
         
         return $pdf->download($fileName);
+    }
+
+    /**
+     * Fungsi utama untuk membangun riwayat absensi lengkap per hari.
+     */
+    private function buildFullAttendanceHistory(User $user, $month, $year): array
+    {
+        $startDate = Carbon::create($year, $month, 1)->startOfMonth();
+        $endDate = $startDate->copy()->endOfMonth();
+
+        // 1. Ambil semua data yang diperlukan dalam satu kali query per tabel
+        $presensiData = PresensiHarian::where('id_user', $user->id_user)
+            ->whereBetween('tanggal', [$startDate, $endDate])
+            ->get()->keyBy(fn($item) => Carbon::parse($item->tanggal)->toDateString());
+
+        $pengajuanData = Pengajuan::where('user_id', $user->id_user)
+            ->where('status', 'Disetujui')
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->where('tanggal_mulai', '<=', $endDate)
+                      ->where('tanggal_selesai', '>=', $startDate);
+            })->get();
+        
+        $liburData = HariLibur::whereBetween('tanggal', [$startDate, $endDate])
+            ->pluck('tanggal')->map(fn($d) => Carbon::parse($d)->toDateString())->toArray();
+
+        // 2. Proses pengajuan menjadi array yang mudah diakses per tanggal
+        $leaveMap = [];
+        foreach ($pengajuanData as $pengajuan) {
+            $leavePeriod = CarbonPeriod::create($pengajuan->tanggal_mulai, $pengajuan->tanggal_selesai);
+            foreach ($leavePeriod as $date) {
+                $leaveMap[$date->toDateString()] = $pengajuan->keterangan; // 'Izin', 'Sakit', atau 'Cuti'
+            }
+        }
+        
+        // 3. Bangun hasil akhir dengan mengiterasi setiap hari dalam sebulan
+        $finalRecords = [];
+        $period = CarbonPeriod::create($startDate, $endDate);
+
+        foreach ($period as $date) {
+            $dateString = $date->toDateString();
+            
+            // Cek prioritas status:
+            // 1. Cek Presensi
+            if (isset($presensiData[$dateString])) {
+                $finalRecords[] = $presensiData[$dateString];
+            } 
+            // 2. Cek Izin/Sakit/Cuti
+            elseif (isset($leaveMap[$dateString])) {
+                $finalRecords[] = (object)[
+                    'user' => $user, // tambahkan data user
+                    'tanggal' => $date->toDateString(),
+                    'jam_masuk' => null,
+                    'jam_keluar' => null,
+                    'status_kehadiran' => $leaveMap[$dateString],
+                    'foto_masuk' => null,
+                    'foto_keluar' => null,
+                ];
+            }
+            // 3. Cek Hari Libur Nasional
+            elseif (in_array($dateString, $liburData)) {
+                // Lewati atau bisa ditambahkan jika ingin ditampilkan
+            }
+            // 4. Cek Weekend (Sabtu/Minggu)
+            elseif ($date->isWeekend()) {
+                // Lewati hari libur
+            }
+            // 5. Jika tidak ada semua di atas dan bukan hari di masa depan, maka Tidak Hadir
+            elseif ($date->isPast() || $date->isToday()) {
+                 $finalRecords[] = (object)[
+                    'user' => $user,
+                    'tanggal' => $date->toDateString(),
+                    'jam_masuk' => null,
+                    'jam_keluar' => null,
+                    'status_kehadiran' => 'Tidak Hadir',
+                    'foto_masuk' => null,
+                    'foto_keluar' => null,
+                ];
+            }
+        }
+        
+        // Urutkan berdasarkan tanggal dari yang terbaru
+        return array_reverse($finalRecords);
     }
 }
