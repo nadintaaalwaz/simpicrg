@@ -443,30 +443,40 @@
                             </thead>
                             <tbody>
                                 @forelse ($presensiHarian as $harian)
-                                <tr>
-                                    <td>{{ $harian->user->nama }}</td>
-                                    <td>{{ $harian->user->division->name ?? '-' }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($harian->tanggal)->format('d-m-Y') }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($harian->jam_masuk)->format('H:i') }}</td>
-                                    <td>{{ $harian->status_kehadiran ?? '-' }}</td>
-                                    <td>{{ $harian->jam_keluar ? \Carbon\Carbon::parse($harian->jam_keluar)->format('H:i') : '-' }}</td>
-                                    <td>
-                                        @if ($harian->foto_masuk)
-                                            <a href="{{ asset('storage/' . $harian->foto_masuk) }}" target="_blank" style="color: #600000; text-decoration: none;">Lihat Foto</a>
-                                        @else
-                                            -
-                                        @endif
-                                    </td>
-                                    <td>
-                                        @if ($harian->foto_keluar)
-                                            <a href="{{ asset('storage/' . $harian->foto_keluar) }}" target="_blank" style="color: #600000; text-decoration: none;">Lihat Foto</a>
-                                        @else
-                                            -
-                                        @endif
-                                    </td>
-                                </tr>
+                                    @php
+                                        // Menentukan style baris berdasarkan status
+                                        $rowStyle = '';
+                                        if ($harian->status_kehadiran == 'Tidak Hadir') {
+                                            $rowStyle = 'background-color: #f8d7da; color: #721c24;'; // Merah muda
+                                        } elseif (in_array($harian->status_kehadiran, ['Izin', 'Sakit', 'Cuti'])) {
+                                            $rowStyle = 'background-color: #fff3cd; color: #664d03;'; // Kuning muda
+                                        }
+                                    @endphp
+                                    <tr style="{{ $rowStyle }}">
+                                        <td>{{ $harian->user->nama }}</td>
+                                        <td>{{ $harian->user->division->name ?? '-' }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($harian->tanggal)->format('d-m-Y') }}</td>
+                                        <td>{{ $harian->jam_masuk ? \Carbon\Carbon::parse($harian->jam_masuk)->format('H:i') : '-' }}</td>
+                                        <td style="font-weight: bold;">{{ $harian->status_kehadiran ?? '-' }}</td>
+                                        <td>{{ $harian->jam_keluar ? \Carbon\Carbon::parse($harian->jam_keluar)->format('H:i') : '-' }}</td>
+                                        <td>
+                                            @if ($harian->foto_masuk)
+                                                <a href="{{ asset('storage/' . $harian->foto_masuk) }}" target="_blank" style="color: #600000; text-decoration: none;">Lihat Foto</a>
+                                            @else
+                                                -
+                                            @endif
+                                        </td>
+                                        <td>
+                                            @if ($harian->foto_keluar)
+                                                <a href="{{ asset('storage/' . $harian->foto_keluar) }}" target="_blank" style="color: #600000; text-decoration: none;">Lihat Foto</a>
+                                            @else
+                                                -
+                                            @endif
+                                        </td>
+                                    </tr>
                                 @empty
-                                <tr><td colspan="8">Tidak ada data</td></tr> @endforelse
+                                    <tr><td colspan="8">Tidak ada data untuk periode yang dipilih.</td></tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>
