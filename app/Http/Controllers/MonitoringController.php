@@ -8,6 +8,7 @@ use App\Models\PresensiKegiatan;
 use App\Models\User;
 use App\Models\Pengajuan;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 
 class MonitoringController extends Controller
 {
@@ -45,8 +46,11 @@ class MonitoringController extends Controller
      */
     public function exportPdf(Request $request)
     {
-        $month = $request->input('month');
-        $year = $request->input('year');
+        $year = $request->input('year', now()->year);
+        $month = $request->input('month', now()->month);
+
+        $labelBulan = Carbon::createFromDate($year, $month, 1)
+            ->locale('id')->translatedFormat('F Y');
 
         // Ambil semua user yang role-nya karyawan
         $users = User::with('division')
@@ -113,7 +117,8 @@ class MonitoringController extends Controller
         $pdf = Pdf::loadView('dashboard.monitoring_pdf', [
             'rekap' => $rekap,
             'month' => $month,
-            'year' => $year,
+            'year'  => $year,
+            'labelBulan' => strtoupper($labelBulan),
         ])->setPaper('a4', 'landscape');
 
         $filename = 'rekap-monitoring-' . now()->setTimezone('Asia/Jakarta')->format('Y-m-d') . '.pdf';

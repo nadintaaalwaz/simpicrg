@@ -13,12 +13,12 @@
 
         .kop-header {
             text-align: center;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
         }
 
         .kop-header img {
             width: 100%;
-            max-width: 500px;
+            max-width: 700px;
         }
 
         .title {
@@ -63,7 +63,7 @@
     </div>
 
     <div class="title">REKAP ABSENSI KARYAWAN CANDRATAMA GRANITES</div>
-    <div class="subtitle">{{ strtoupper($bulan ?? 'Agustus 2025') }}</div>
+    <div class="subtitle">{{ $labelBulan }}</div>
 
     <table>
         <thead>
