@@ -214,11 +214,29 @@
             flex-grow: 1;
         }
 
-        .filter-form select, .filter-form button, .filter-form a {
-            padding: 10px;
-            border: 1px solid #ccc;
+        .filter-form select, 
+        .filter-form input[type="number"], 
+        .filter-form button, 
+        .filter-form a {
+            height: 38px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            padding: 8px 12px;
             border-radius: 8px;
+        }
+
+        .filter-form button, .filter-form a {
+            height: 38px;
+            min-width: 90px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px; 
             font-size: 14px;
+            text-decoration: none;
         }
 
         .filter-form select {
@@ -231,7 +249,7 @@
         .filter-form button {
             background-color: #007bff;
             color: white;
-            border-color: #007bff;
+            border: none;
             cursor: pointer;
         }
 
@@ -312,6 +330,19 @@
         }
 
         @media (max-width: 768px) {
+            .filter-form button,
+            .filter-form a {
+                min-width: 90px; /* Menentukan lebar minimal tombol */
+                height: 38px;    /* Menentukan tinggi tombol */
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 8px 12px; /* Menyesuaikan padding agar pas */
+            }
+
+            .filter-form select, .filter-form input[type="number"] {
+                height: 38px; /* Menyamakan tinggi input dan select */
+            }
             .mobile-navbar {
                 display: flex;
                 z-index: 1001;
