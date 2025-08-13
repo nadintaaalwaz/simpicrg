@@ -386,12 +386,10 @@
                     <ul class="list-group list-group-flush text-start">
                         <li class="list-group-item d-flex justify-content-between"><span>Hadir</span><span>{{ $chartData['hadir'] }} Pegawai</span></li>
                         <li class="list-group-item d-flex justify-content-between"><span>Terlambat</span><span>{{ $chartData['terlambat'] }} Pegawai</span></li>
-                        
-                        <!-- Hanya tampilkan 'Belum Absen' jika periode adalah 'hari' -->
                         @if($periode == 'hari')
                         <li class="list-group-item d-flex justify-content-between"><span>Belum Absen</span><span>{{ $chartData['belum_absen'] }} Pegawai</span></li>
                         @endif
-
+                        <li class="list-group-item d-flex justify-content-between"><span>Tidak Hadir</span><span>{{ $chartData['tidak_hadir'] }} Pegawai</span></li>
                         <li class="list-group-item d-flex justify-content-between"><span>Cuti</span><span>{{ $chartData['cuti'] }} Pegawai</span></li>
                         <li class="list-group-item d-flex justify-content-between"><span>Izin</span><span>{{ $chartData['izin'] }} Pegawai</span></li>
                         <li class="list-group-item d-flex justify-content-between"><span>Sakit</span><span>{{ $chartData['sakit'] }} Pegawai</span></li>
@@ -486,13 +484,14 @@
         const absensiChart = new Chart(ctx, {
             type: 'doughnut',
             data: {
-                labels: ['Hadir', 'Terlambat', 'Belum Absen', 'Cuti', 'Izin', 'Sakit'],
+                labels: ['Hadir', 'Terlambat', 'Belum Absen','Tidak Hadir', 'Cuti', 'Izin', 'Sakit'],
                 datasets: [{
                     label: 'Jumlah',
                     data: [
                         {{ $chartData['hadir'] ?? 0 }}, 
                         {{ $chartData['terlambat'] ?? 0 }}, 
-                        {{ $chartData['belum_absen'] ?? 0 }}, 
+                        {{ $chartData['belum_absen'] ?? 0 }},
+                        {{ $chartData['tidak_hadir'] ?? 0 }}, 
                         {{ $chartData['cuti'] ?? 0 }}, 
                         {{ $chartData['izin'] ?? 0 }}, 
                         {{ $chartData['sakit'] ?? 0 }}
@@ -501,6 +500,7 @@
                         '#4caf50',   // Hadir
                         '#ffc107',   // Terlambat
                         '#f44336',   // Belum Absen
+                        '#343a40',   // Tidak Hadir
                         '#2196f3',   // Cuti
                         '#ff9800',   // Izin
                         '#9c27b0'    // Sakit

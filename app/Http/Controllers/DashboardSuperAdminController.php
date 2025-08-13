@@ -50,11 +50,15 @@ class DashboardSuperAdminController extends Controller
         } else {
             $belumAbsen = 0; 
         }
+        $tidakHadirCount = PresensiHarian::whereBetween('tanggal', [$startDate, $endDate])
+                                ->where('status_kehadiran', 'Tidak Hadir')
+                                ->count();
 
         $chartData = [
             'hadir' => $hadirTepatWaktu,
             'terlambat' => $terlambat,
             'belum_absen' => $belumAbsen < 0 ? 0 : $belumAbsen, 
+            'tidak_hadir' => $tidakHadirCount,
             'cuti' => 0, 
             'izin' => 0, 
             'sakit' => 0, 
