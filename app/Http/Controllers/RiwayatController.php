@@ -8,10 +8,12 @@ use App\Models\PresensiHarian;
 use App\Models\PresensiKegiatan;
 use App\Models\Pengajuan;
 use App\Models\User;
-use App\Models\HariLibur; // Pastikan model ini ada
+use App\Models\HariLibur; 
 use Carbon\Carbon;
-use Carbon\CarbonPeriod; // Library untuk iterasi tanggal
+use Carbon\CarbonPeriod;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Pagination\LengthAwarePaginator;
+
 
 class RiwayatController extends Controller
 {
@@ -22,14 +24,32 @@ class RiwayatController extends Controller
     {
         $user = Auth::user();
         
-        // Default ke bulan dan tahun saat ini jika tidak ada filter
         $selectedMonth = $request->input('month', now()->month);
         $selectedYear = $request->input('year', now()->year);
 
-        // Panggil fungsi untuk membangun data riwayat yang lengkap
-        $dailyRecords = $this->buildFullAttendanceHistory($user, $selectedMonth, $selectedYear);
+        // Fungsi ini mengembalikan array, kita tampung dulu
+        $dailyRecordsArray = $this->buildFullAttendanceHistory($user, $selectedMonth, $selectedYear);
 
-        // Ambil data presensi kegiatan (jika masih diperlukan)
+        // 2. LOGIKA UTAMA UNTUK MENGUBAH ARRAY MENJADI OBJEK PAGINASI
+        $perPage = 15; // Jumlah item per halaman, bisa diubah
+        $currentPage = $request->input('page', 1); // Mengambil nomor halaman dari URL (?page=2)
+        $totalRecords = count($dailyRecordsArray); // Menghitung total data
+
+        // "Memotong" array besar menjadi potongan kecil sesuai halaman saat ini
+        $itemsForCurrentPage = array_slice($dailyRecordsArray, ($currentPage - 1) * $perPage, $perPage);
+
+        // Membuat objek Paginator secara manual dari potongan data
+        $presensiHarian = new LengthAwarePaginator(
+            $itemsForCurrentPage, // data untuk halaman ini
+            $totalRecords,        // total semua data
+            $perPage,             // item per halaman
+            $currentPage,         // halaman saat ini
+            // Opsi ini penting agar filter (bulan & tahun) tetap ada di link paginasi
+            ['path' => $request->url(), 'query' => $request->query()]
+        );
+        // ====================================================================
+
+        // Ambil data presensi kegiatan (tidak berubah)
         $presensiKegiatan = PresensiKegiatan::with('user.division')
             ->where('id_user', $user->id_user)
             ->whereMonth('tanggal', $selectedMonth)
@@ -37,9 +57,9 @@ class RiwayatController extends Controller
             ->orderByDesc('tanggal')
             ->get();
             
-        // Kirim data yang sudah lengkap ke view
+        // 3. KIRIM OBJEK PAGINATOR KE VIEW
         return view('dashboard.riwayat', [
-            'presensiHarian' => $dailyRecords, // Ubah variabel ke 'presensiHarian' agar view lama tetap jalan
+            'presensiHarian' => $presensiHarian, // Variabel ini sekarang adalah objek Paginator
             'presensiKegiatan' => $presensiKegiatan
         ]);
     }

@@ -180,6 +180,8 @@
         
         .table-responsive-wrapper {
             overflow-x: auto;
+            overflow-y: auto;
+            max-height: 500px;
             -webkit-overflow-scrolling: touch; 
         }
 
@@ -327,6 +329,53 @@
         .select-wrapper {
             position: relative;
             display: inline-block;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 8px;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+
+        .pagination li {
+            display: inline-block;
+        }
+
+        .pagination li a,
+        .pagination li span {
+            display: inline-flex; /* Menggunakan flex untuk alignment */
+            justify-content: center;
+            align-items: center;
+            width: 40px; /* Lebar tombol */
+            height: 40px; /* Tinggi tombol */
+            border-radius: 8px; /* Sudut lebih bulat */
+            border: 1px solid #ddd;
+            background-color: white;
+            color: #600000;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .pagination li a:hover {
+            background-color: #f0f0f0;
+            border-color: #ccc;
+        }
+
+        .pagination .active span {
+            background-color: #600000;
+            color: white;
+            border-color: #600000;
+        }
+
+        .pagination .disabled span {
+            color: #aaa;
+            background-color: #f7f7f7;
+            border-color: #ddd;
+            cursor: not-allowed;
         }
 
         @media (max-width: 768px) {
@@ -505,6 +554,11 @@
                                 @endforelse
                             </tbody>
                         </table>
+                        @if ($presensiHarian->hasPages())
+                            <div class="pagination-wrapper" style="margin-top: 20px; display: flex; justify-content: center;">
+                                {{ $presensiHarian->links('pagination::bootstrap-4') }}
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>

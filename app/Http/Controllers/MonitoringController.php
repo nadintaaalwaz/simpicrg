@@ -20,16 +20,14 @@ class MonitoringController extends Controller
         $month = $request->input('month');
         $year = $request->input('year');
 
-        // Pagination untuk presensi harian (20 data per halaman)
         $presensiHarian = PresensiHarian::with('user.division')
             ->when($month, fn($query) => $query->whereMonth('tanggal', $month))
             ->when($year, fn($query) => $query->whereYear('tanggal', $year))
             ->orderBy('tanggal', 'desc')
             ->orderBy('jam_masuk', 'desc')
-            ->paginate(10) // ⬅ batasi 20 data per halaman
-            ->appends($request->query()); // ⬅ supaya query string filter tetap ada
-
-        // Presensi kegiatan (bisa juga dipagination kalau perlu)
+            ->paginate(10) 
+            ->appends($request->query());
+            
         $presensiKegiatan = PresensiKegiatan::with('user.division')
             ->orderBy('tanggal', 'desc')
             ->orderBy('waktu_kegiatan', 'desc')
