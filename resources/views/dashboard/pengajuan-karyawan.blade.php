@@ -347,6 +347,10 @@
         }
     
         @media (max-width: 768px) {
+            body, html {
+                overflow-x: hidden; /* cegah scroll samping global */
+            }
+
             .mobile-navbar { display: flex; }
             .sidebar { 
                 left: -250px;
@@ -363,6 +367,7 @@
             .main-content {
                 margin-left: 0;
                 padding: 140px 15px 20px 15px;
+                overflow-x: hidden; /* hilangkan scroll global di main-content */
             }
             .form-box {
                 padding: 20px;
@@ -380,9 +385,13 @@
                 padding: 10px;
             }
             .table-responsive-wrapper {
-                max-height: 60vh; 
+                max-height: 60vh;
+                overflow-x: auto; /* scroll horizontal khusus tabel */
+                -webkit-overflow-scrolling: touch;
             }
-
+            .table-responsive-wrapper table {
+                min-width: 700px; /* pastikan tabel cukup lebar untuk trigger scroll */
+            }
             .pagination-wrapper {
                 padding: 0 10px;
             }
