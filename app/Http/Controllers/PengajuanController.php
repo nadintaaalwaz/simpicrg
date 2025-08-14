@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Storage;
 class PengajuanController extends Controller
 {
     public function index()
-    {
+    { 
         $pengajuans = Pengajuan::where('user_id', Auth::user()->id_user)
                             ->latest()
                             ->paginate(5); 
@@ -50,14 +50,15 @@ class PengajuanController extends Controller
         $keyword = $request->keyword;
 
         $pengajuans = Pengajuan::with('user')
-            ->when($keyword, function ($query) use ($keyword) {
-                $query->whereHas('user', function ($q) use ($keyword) {
-                    $q->where('nama', 'like', '%' . $keyword . '%');
-                })->orWhereDate('tanggal_mulai', $keyword)
-                ->orWhereDate('tanggal_selesai', $keyword);
-            })
-            ->latest()
-            ->get();
+        ->when($keyword, function ($query) use ($keyword) {
+            $query->whereHas('user', function ($q) use ($keyword) {
+                $q->where('nama', 'like', '%' . $keyword . '%');
+            })->orWhereDate('tanggal_mulai', $keyword)
+            ->orWhereDate('tanggal_selesai', $keyword);
+        })
+        ->latest()
+        ->paginate(8) 
+        ->withQueryString();
 
         return view('dashboard.superadmin-pengajuan', compact('pengajuans'));
     }
