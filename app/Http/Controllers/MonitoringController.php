@@ -8,6 +8,7 @@ use App\Models\PresensiKegiatan;
 use App\Models\User;
 use App\Models\Pengajuan;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 
 class MonitoringController extends Controller
 {
@@ -19,16 +20,14 @@ class MonitoringController extends Controller
         $month = $request->input('month');
         $year = $request->input('year');
 
-        // Pagination untuk presensi harian (20 data per halaman)
         $presensiHarian = PresensiHarian::with('user.division')
             ->when($month, fn($query) => $query->whereMonth('tanggal', $month))
             ->when($year, fn($query) => $query->whereYear('tanggal', $year))
             ->orderBy('tanggal', 'desc')
             ->orderBy('jam_masuk', 'desc')
-            ->paginate(10) // ⬅ batasi 20 data per halaman
-            ->appends($request->query()); // ⬅ supaya query string filter tetap ada
-
-        // Presensi kegiatan (bisa juga dipagination kalau perlu)
+            ->paginate(10) 
+            ->appends($request->query());
+            
         $presensiKegiatan = PresensiKegiatan::with('user.division')
             ->orderBy('tanggal', 'desc')
             ->orderBy('waktu_kegiatan', 'desc')
@@ -45,8 +44,11 @@ class MonitoringController extends Controller
      */
     public function exportPdf(Request $request)
     {
-        $month = $request->input('month');
-        $year = $request->input('year');
+        $year = $request->input('year', now()->year);
+        $month = $request->input('month', now()->month);
+
+        $labelBulan = Carbon::createFromDate($year, $month, 1)
+            ->locale('id')->translatedFormat('F Y');
 
         // Ambil semua user yang role-nya karyawan
         $users = User::with('division')
@@ -113,7 +115,8 @@ class MonitoringController extends Controller
         $pdf = Pdf::loadView('dashboard.monitoring_pdf', [
             'rekap' => $rekap,
             'month' => $month,
-            'year' => $year,
+            'year'  => $year,
+            'labelBulan' => strtoupper($labelBulan),
         ])->setPaper('a4', 'landscape');
 
         $filename = 'rekap-monitoring-' . now()->setTimezone('Asia/Jakarta')->format('Y-m-d') . '.pdf';

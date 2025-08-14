@@ -15,7 +15,6 @@
             padding: 0;
             font-family: Arial, sans-serif;
             background-color: #f2f2f2;
-            /* Dihapus: overflow-x: hidden; agar scroll bisa berfungsi */
         }
 
         .container {
@@ -61,7 +60,7 @@
             font-size: 16px;
         }
 
-        .sidebar ul li a:hover {
+        .sidebar ul li a:hover, .sidebar ul li a.active {
             background-color: #8b2c2a;
         }
 
@@ -160,7 +159,6 @@
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
-
         .header i {
             margin-right: 10px;
         }
@@ -252,26 +250,102 @@
             font-style: italic;
             text-align: center;
         }
-
         .table-container {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 30px; 
         }
 
-        table {
+        .table-responsive-wrapper {
+            overflow-y: auto;
+            max-height: 400px; 
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .table-responsive-wrapper table {
             width: 100%;
             min-width: 700px;
             border-collapse: collapse;
+        }
+
+        .table-responsive-wrapper th {
+            background-color: #600000;
+            color: white;
+            padding: 12px 15px;
+            text-align: center;
+            white-space: nowrap;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table-responsive-wrapper td {
+            padding: 12px 15px;
+            color: #333;
+            white-space: nowrap;
+            border-bottom: 1px solid #eee;
+            text-align: left; 
+        }
+
+        .table-responsive-wrapper td[style*="center"] {
+            text-align: center;
+        }
+
+        .table-responsive-wrapper tr:last-child td {
+            border-bottom: none;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 8px;
+            padding-left: 0;
+            margin: 0;
+        }
+        .pagination-wrapper {
             margin-top: 20px;
+            display: flex;
+            justify-content: center;
         }
-
-        table, th, td { border: 1px solid #ccc; }
-        th, td { padding: 10px; text-align: left; white-space: nowrap; }
-        select { appearance: none; -webkit-appearance: none; -moz-appearance: none; background-image: none; }
-        .simpi-logo {
+        .pagination li {
+            display: inline-block;
+        }
+        .pagination li a,
+        .pagination li span {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
             height: 40px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background-color: white;
+            color: #888; 
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
         }
-
+        .pagination li a:hover {
+            background-color: #f0f0f0;
+            border-color: #ccc;
+        }
+        .pagination .active span {
+            background-color: #600000;
+            color: white;
+            border-color: #600000;  
+        }
+        .pagination .disabled span {
+            color: #ccc; 
+            background-color: #f7f7f7;
+            border-color: #ddd;
+            cursor: not-allowed;
+        }
+    
         @media (max-width: 768px) {
             .mobile-navbar { display: flex; }
             .sidebar { 
@@ -282,15 +356,13 @@
             .sidebar.active { 
                 left: 0; 
             }
-            
             .header {
                 left: 0;
                 top: 60px;
             }
             .main-content {
                 margin-left: 0;
-                overflow-x: auto;
-                padding: 140px 20px 20px 20px;
+                padding: 140px 15px 20px 15px;
             }
             .form-box {
                 padding: 20px;
@@ -298,14 +370,21 @@
             }
             .form-wrapper {
                 width: 100%;
-                padding: 0 10px;
+                padding: 0;
             }
             .file-upload-container > label,
             #file-name {
                 font-size: 12px;
             }
-            .simpi-logo {
-                height: 28px;
+            .table-container {
+                padding: 10px;
+            }
+            .table-responsive-wrapper {
+                max-height: 60vh; 
+            }
+
+            .pagination-wrapper {
+                padding: 0 10px;
             }
         }
     </style>
@@ -316,13 +395,12 @@
     </div>
     <div class="overlay" onclick="toggleSidebar()"></div>
     <div class="container">
-        <!-- Sidebar -->
         <div class="sidebar" id="sidebar">
             <img src="{{ asset('/logo.png') }}" alt="Logo">
             <ul>
                 <li><a href="{{ route('dashboard.dashboard_karyawan') }}"><i class="fas fa-home"></i> Dashboard</a></li>
                 <li><a href="{{ route('presensi.index') }}"><i class="fas fa-pen"></i> Presensi</a></li>
-                <li><a href="{{ route('pengajuan-karyawan') }}"><i class="fas fa-file-alt"></i> Perizinan</a></li>
+                <li><a href="{{ route('pengajuan-karyawan') }}" class="active"><i class="fas fa-file-alt"></i> Perizinan</a></li>
                 <li><a href="{{ route('riwayat') }}"><i class="fas fa-history"></i> Riwayat</a></li>
                 <li><a href="{{ route('profile') }}"><i class="fas fa-user"></i> Profile</a></li>
             </ul>
@@ -332,7 +410,6 @@
             </form>
         </div>
 
-        <!-- Main Content -->
         <div class="main-content">
             <div class="header">
                 <a href="{{ route('dashboard.dashboard_karyawan') }}" style="color: #600000; text-decoration: none;">
@@ -340,8 +417,9 @@
                 </a> 
                 FORM PERIZINAN
             </div>
+            
             @if(session('success'))
-                <div style="margin: 20px; padding: 15px; background-color: #d4edda; color: #155724; border-radius: 5px; border: 1px solid #c3e6cb;">
+                <div style="margin-bottom: 20px; padding: 15px; background-color: #d4edda; color: #155724; border-radius: 8px; border: 1px solid #c3e6cb;">
                     {{ session('success') }}
                 </div>
             @endif
@@ -350,8 +428,7 @@
                 <div class="form-box">
                     <h2>Form Perizinan</h2>
                     <form id="formPengajuan" method="POST" action="{{ route('pengajuan.store') }}" enctype="multipart/form-data">
-                    @csrf
-
+                        @csrf
                         <input type="text" value="{{ Auth::user()->nama }}" readonly>
                         <input type="text" value="{{ Auth::user()->division?->name ?? 'Belum dipilih' }}" readonly>
                         <select name="keterangan" id="keterangan" onchange="toggleTanggal()" required>
@@ -360,7 +437,6 @@
                             <option value="Izin" {{ old('keterangan') == 'Izin' ? 'selected' : '' }}>Izin</option>
                             <option value="Sakit" {{ old('keterangan') == 'Sakit' ? 'selected' : '' }}>Sakit</option>
                         </select>
-
                         <div id="tanggal-container" style="display: none; flex-direction: column; gap: 10px;">
                             <div class="date-inputs-container">
                                 <div>
@@ -370,11 +446,9 @@
                                 <div>
                                     <label for="tanggal_selesai">Tanggal Selesai</label>
                                     <input type="date" name="tanggal_selesai" value="{{ old('tanggal_selesai') }}" required>
-
                                 </div>
                             </div>
                         </div>
-
                         <div class="file-upload-container">
                             <label>Unggah Lampiran (PDF/JPG/PNG)</label>
                             <div class="file-upload-button-wrapper">
@@ -385,9 +459,7 @@
                             </div>
                             <input id="fileUpload" name="bukti" type="file" accept=".pdf, .jpg, .jpeg, .png" style="display: none;" onchange="showFileName()">
                         </div>
-
                         <textarea name="keterangan_tambahan" placeholder="Keterangan tambahan (Detail alasan, kontak, dll)" rows="3" style="resize: vertical;">{{ old('keterangan_tambahan') }}</textarea>
-
                         <div style="display: flex; gap: 10px;">
                             <button type="submit" class="btn btn-primary" onclick="return confirmSubmit(event)">Ajukan</button>
                             <button type="reset" class="btn btn-secondary">Batalkan</button>
@@ -395,39 +467,56 @@
                     </form>
                 </div>
             </div>
+
             <div class="note-bawah">
-                Isi form diatas dengan lengkap dan dengan bukti yang akurat
+                Riwayat Pengajuan Anda
             </div>
+            
             <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="text-align: center;">Jenis Perizinan</th>
-                            <th style="text-align: center;">Tanggal</th>
-                            <th style="text-align: center;">Keterangan Tambahan</th>
-                            <th style="text-align: center;">Status</th>
-                            <th style="text-align: center;">Bukti</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($pengajuans as $pengajuan)
+                <div class="table-responsive-wrapper">
+                    <table>
+                        <thead>
                             <tr>
-                                <td>{{ $pengajuan->keterangan }}</td>
-                                <td style="text-align: center;">{{ $pengajuan->tanggal_mulai }} - {{ $pengajuan->tanggal_selesai }}</td>
-                                <td>{{ $pengajuan->keterangan_tambahan ?? '-' }}</td>
-                                <td >{{ $pengajuan->status }}</td>
-                                <td style="text-align: center;">
-                                    @if($pengajuan->bukti)
-                                        <a  href="{{ asset('storage/' . $pengajuan->bukti) }}" target="_blank">Lihat</a>
-                                    @else
-                                        -
-                                    @endif
-                                </td>
+                                <th style="text-align: center;">Jenis Perizinan</th>
+                                <th style="text-align: center;">Tanggal</th>
+                                <th style="text-align: center;">Keterangan Tambahan</th>
+                                <th style="text-align: center;">Status</th>
+                                <th style="text-align: center;">Bukti</th>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            @if(count($pengajuans) > 0)
+                                @foreach($pengajuans as $pengajuan)
+                                    <tr>
+                                        <td>{{ $pengajuan->keterangan }}</td>
+                                        <td style="text-align: center;">{{ \Carbon\Carbon::parse($pengajuan->tanggal_mulai)->format('d-m-Y') }} - {{ \Carbon\Carbon::parse($pengajuan->tanggal_selesai)->format('d-m-Y') }}</td>
+                                        <td>{{ $pengajuan->keterangan_tambahan ?? '-' }}</td>
+                                        <td>{{ $pengajuan->status }}</td>
+                                        <td style="text-align: center;">
+                                            @if($pengajuan->bukti)
+                                                <a href="{{ asset('storage/' . $pengajuan->bukti) }}" target="_blank" style="color: #600000; text-decoration: none;">Lihat</a>
+                                            @else
+                                                -
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @else
+                                <tr>
+                                    <td colspan="5" style="text-align: center;">Anda belum memiliki riwayat pengajuan.</td>
+                                </tr>
+                            @endif
+                        </tbody>
+                    </table>
+                </div> 
+                
+                @if ($pengajuans->hasPages())
+                    <div class="pagination-wrapper">
+                        {{ $pengajuans->links('pagination::bootstrap-4') }}
+                    </div>
+                @endif
             </div>
+
         </div>
     </div>
     <script>
@@ -450,12 +539,19 @@
             }
         }
         function confirmSubmit(event) {
+            // Cek validitas form sebelum konfirmasi
+            const form = document.getElementById('formPengajuan');
+            if (!form.checkValidity()) {
+                // Jika form tidak valid, browser akan menampilkan pesan error bawaan
+                form.reportValidity();
+                return;
+            }
+            
             event.preventDefault();
 
-            if (confirm("Ajukan pengajuan ini?")) {
-                document.getElementById('formPengajuan').submit();
+            if (confirm("Apakah Anda yakin ingin mengajukan perizinan ini?")) {
+                form.submit();
             } else {
-                // Tetap di form, isian tidak hilang
                 return false;
             }
         }
@@ -463,6 +559,29 @@
             document.getElementById('sidebar').classList.toggle('active');
             document.querySelector('.overlay').classList.toggle('active');
         }
+
+        // Jalankan saat halaman dimuat untuk memastikan state awal benar
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleTanggal();
+            // Menandai menu aktif di sidebar
+            const currentUrl = window.location.href;
+            const sidebarLinks = document.querySelectorAll('.sidebar ul li a');
+            sidebarLinks.forEach(link => {
+                if (currentUrl.includes(link.getAttribute('href'))) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            // Pastikan link "Perizinan" selalu aktif di halaman ini
+            const perizinanLink = document.querySelector('a[href*="pengajuan-karyawan"]');
+            if (perizinanLink) {
+                 // Hapus dulu semua class active
+                sidebarLinks.forEach(link => link.classList.remove('active'));
+                // Tambahkan class active ke link perizinan
+                perizinanLink.classList.add('active');
+            }
+        });
     </script>
 </body>
 </html>

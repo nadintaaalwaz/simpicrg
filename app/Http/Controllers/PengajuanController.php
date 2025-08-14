@@ -11,7 +11,10 @@ class PengajuanController extends Controller
 {
     public function index()
     {
-        $pengajuans = Pengajuan::where('user_id', Auth::user()->id_user)->latest()->get();
+        $pengajuans = Pengajuan::where('user_id', Auth::user()->id_user)
+                            ->latest()
+                            ->paginate(5); 
+
         return view('dashboard.pengajuan-karyawan', compact('pengajuans'));
     }
 
