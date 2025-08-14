@@ -377,9 +377,22 @@
                 width: 100%;
                 padding: 0;
             }
-            .file-upload-container > label,
+            .file-upload-container {
+                flex-direction: column; /* Susun ke bawah saat mobile */
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .file-upload-button-wrapper {
+                flex-wrap: wrap;
+            }
+            .custom-file-upload {
+                padding: 8px 50px;
+                font-size: 15px;
+            }
             #file-name {
                 font-size: 12px;
+                word-break: break-word;
+                max-width: 100%;
             }
             .table-container {
                 padding: 10px;
