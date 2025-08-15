@@ -169,7 +169,7 @@
             border-radius: 12px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
             overflow: hidden;
-            margin: 30px; /* jarak dari tepi */
+            margin: 30px; 
             margin-top: 150px;
         }
 

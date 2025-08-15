@@ -12,22 +12,37 @@ use Carbon\Carbon;
 
 class MonitoringController extends Controller
 {
-    /**
-     * Menampilkan halaman monitoring dengan data presensi harian dan kegiatan.
-     */
     public function index(Request $request)
     {
         $month = $request->input('month');
         $year = $request->input('year');
+        $keyword = $request->input('keyword'); // Ambil kata kunci pencarian
 
-        $presensiHarian = PresensiHarian::with('user.division')
+        // Mulai query
+        $presensiQuery = PresensiHarian::with('user.division')
             ->when($month, fn($query) => $query->whereMonth('tanggal', $month))
-            ->when($year, fn($query) => $query->whereYear('tanggal', $year))
-            ->orderBy('tanggal', 'desc')
+            ->when($year, fn($query) => $query->whereYear('tanggal', $year));
+
+        // Tambahkan kondisi pencarian JIKA ada keyword
+        $presensiQuery->when($keyword, function ($query, $keyword) {
+            $query->where(function ($subQuery) use ($keyword) {
+                $subQuery->where('tanggal', 'like', "%{$keyword}%") // Cari di kolom tanggal
+                    ->orWhereHas('user', function ($userQuery) use ($keyword) {
+                        $userQuery->where('nama', 'like', "%{$keyword}%"); // Cari di nama user
+                    })
+                    ->orWhereHas('user.division', function ($divisionQuery) use ($keyword) {
+                        $divisionQuery->where('name', 'like', "%{$keyword}%"); // Cari di nama divisi
+                    });
+            });
+        });
+
+        // Lanjutkan dengan ordering dan paginasi
+        $presensiHarian = $presensiQuery->orderBy('tanggal', 'desc')
             ->orderBy('jam_masuk', 'desc')
-            ->paginate(10) 
-            ->appends($request->query());
-            
+            ->paginate(10)
+            ->withQueryString(); // withQueryString akan membawa semua filter (bulan, tahun, keyword) saat pindah halaman
+
+        // Data kegiatan tidak berubah
         $presensiKegiatan = PresensiKegiatan::with('user.division')
             ->orderBy('tanggal', 'desc')
             ->orderBy('waktu_kegiatan', 'desc')
