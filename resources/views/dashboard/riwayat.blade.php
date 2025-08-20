@@ -466,7 +466,7 @@
         <div class="main-content">
             <div class="actions-container">
                 <div class="search-container">
-                    <input type="text" id="searchHarian" placeholder="Cari di tabel berdasarkan nama atau tanggal..." onkeyup="filterTable('harian', this.value)">
+                    <input type="text" id="searchHarian" placeholder="Cari berdasarkan tanggal (DD-MM-YYYY)..." onkeyup="filterTable('harian', this.value)">
                 </div>
 
                 <div class="filter-container">
