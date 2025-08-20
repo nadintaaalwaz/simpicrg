@@ -320,6 +320,12 @@
                     </div>
                 @endif
 
+                <style>
+                    #video {
+                        transform: scaleX(-1); /* hilangkan mirror di preview */
+                    }
+                </style>
+
                 <div style="margin-bottom: 20px;">
                     <label>Ambil Foto Presensi</label>
                     <div style="display: flex; gap: 15px; margin-top: 10px;">
@@ -408,9 +414,23 @@
             canvas.width = video.videoWidth;
             canvas.height = video.videoHeight;
             let context = canvas.getContext('2d');
-            context.drawImage(video, 0, 0);
 
-            // Tambahkan timestamp lengkap format: Hari, Tanggal, Jam:Menit:Detik WIB
+            // Reset transform dulu (penting biar hasil tidak mirror default)
+            context.setTransform(1, 0, 0, 1, 0, 0);
+
+            if (useFrontCamera) {
+                // ✅ Kamera depan: dibalik biar hasil tidak mirror
+                context.translate(canvas.width, 0);
+                context.scale(-1, 1);
+            }
+
+            // Gambar video ke canvas
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            // Reset transform lagi, biar teks timestamp tidak ikut mirror
+            context.setTransform(1, 0, 0, 1, 0, 0);
+
+            // Tambahkan timestamp
             const date = new Date();
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             const tanggal = date.toLocaleDateString('id-ID', options);
@@ -426,10 +446,10 @@
             const x = canvas.width - textWidth - 20;
             const y = canvas.height - 20;
 
-            // Tambahkan outline agar teks terlihat jelas di background apapun
             context.strokeText(timeString, x, y);
             context.fillText(timeString, x, y);
 
+            // Simpan hasil ke preview + hidden input
             const dataURL = canvas.toDataURL('image/jpeg');
             photoPreview.src = dataURL;
             photoPreview.style.display = 'block';
