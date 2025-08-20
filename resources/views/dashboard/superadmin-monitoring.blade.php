@@ -438,7 +438,7 @@
                                 type="text" 
                                 name="keyword" 
                                 value="{{ request('keyword') }}" 
-                                placeholder="Cari berdasarkan nama, divisi, atau tanggal..."
+                                placeholder="Cari berdasarkan nama dan divisi..."
                             >
                         </div>
                         {{-- BARIS BAWAH: FILTER LAIN & TOMBOL AKSI --}}

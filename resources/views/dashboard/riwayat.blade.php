@@ -483,7 +483,7 @@
                     </div>
 
                     <div class="select-wrapper">
-                        <input type="number" name="year" placeholder="Masukkan Tahun" 
+                        <input type="number" name="year" placeholder="Tahun" 
                             value="{{ request('year') }}" min="1900" max="2100" 
                             style="padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px;">
                     </div>
