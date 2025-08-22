@@ -180,12 +180,11 @@
             padding: 20px;
             border-radius: 12px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            overflow: hidden; /* biar rapi */
         }
 
         .table-responsive-wrapper {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
+            max-height: calc(100vh - 250px); /* sesuaikan 250px dengan total tinggi header + search */
+            overflow-y: auto;
         }
 
         .table-responsive-wrapper table {
@@ -231,6 +230,48 @@
             border-radius: 6px;
             cursor: pointer;
             font-size: 14px;
+        }
+        /* Styling Pagination Laravel (Bootstrap-4) */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 8px;
+            padding-left: 0;
+        }
+
+        .pagination li {
+            display: inline-block;
+        }
+
+        .pagination li a,
+        .pagination li span {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background-color: white;
+            color: #600000;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .pagination li a:hover {
+            background-color: #600000;
+            color: white;
+        }
+
+        .pagination .active span {
+            background-color: #600000;
+            color: white;
+            border-color: #600000;
+        }
+
+        .pagination .disabled span {
+            color: #aaa;
+            background-color: #f2f2f2;
+            cursor: not-allowed;
         }
         
         .alert { padding: 15px; margin-bottom: 20px; border: 1px solid transparent; border-radius: .25rem; }
@@ -388,6 +429,10 @@
                             @endforelse
                         </tbody>
                     </table>
+                </div>
+                {{-- Pagination --}}
+                <div style="margin-top: 15px; display: flex; justify-content: center;">
+                    {{ $users->links('pagination::bootstrap-4') }}
                 </div>
             </div>
         </div>

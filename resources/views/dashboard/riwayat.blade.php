@@ -466,7 +466,7 @@
         <div class="main-content">
             <div class="actions-container">
                 <div class="search-container">
-                    <input type="text" id="searchHarian" placeholder="Cari di tabel berdasarkan nama atau tanggal..." onkeyup="filterTable('harian', this.value)">
+                    <input type="text" id="searchHarian" placeholder="Cari berdasarkan tanggal (DD-MM-YYYY)..." onkeyup="filterTable('harian', this.value)">
                 </div>
 
                 <div class="filter-container">
@@ -483,7 +483,7 @@
                     </div>
 
                     <div class="select-wrapper">
-                        <input type="number" name="year" placeholder="Masukkan Tahun" 
+                        <input type="number" name="year" placeholder="Tahun" 
                             value="{{ request('year') }}" min="1900" max="2100" 
                             style="padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px;">
                     </div>

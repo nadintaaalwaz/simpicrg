@@ -169,7 +169,7 @@
             border-radius: 12px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
             overflow: hidden;
-            margin: 30px; /* jarak dari tepi */
+            margin: 30px; 
             margin-top: 150px;
         }
 
@@ -245,6 +245,60 @@
             padding: 5px;
             font-size: 14px;
             border-radius: 6px;
+        }
+
+        .pagination-wrapper {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 8px;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .pagination li {
+            display: inline-block;
+        }
+
+        .pagination li a,
+        .pagination li span {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background-color: white;
+            color: #888;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .pagination li a:hover {
+            background-color: #f0f0f0;
+            border-color: #ccc;
+        }
+
+        .pagination .active span {
+            background-color: #600000;
+            color: white;
+            border-color: #600000;
+        }
+
+        .pagination .disabled span {
+            color: #ccc;
+            background-color: #f7f7f7;
+            border-color: #ddd;
+            cursor: not-allowed;
         }
 
         @media (max-width: 768px) {
@@ -381,6 +435,11 @@
                             @endforeach
                         </tbody>
                     </table>
+                    @if ($pengajuans->hasPages())
+                        <div class="pagination-wrapper">
+                            {{ $pengajuans->links('pagination::bootstrap-4') }}
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>

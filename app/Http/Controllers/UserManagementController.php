@@ -19,16 +19,15 @@ class UserManagementController extends Controller
         $user = Auth::user();
 
         if ($user->role === 'superadmin') {
-            $users = User::all(); // Superadmin bisa melihat semua user
+            $users = User::paginate(8); // <= ini penting, jangan pakai all()/get()
         } elseif ($user->role === 'admin') {
-            $users = User::where('role', 'karyawan')->get(); // Admin hanya melihat karyawan
+            $users = User::where('role', 'karyawan')->paginate(8);
         } else {
             abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
         }
 
         return view('dashboard.superadmin-user-management', compact('users'));
     }
-
     /**
      * Menampilkan formulir untuk membuat pengguna baru.
      */
