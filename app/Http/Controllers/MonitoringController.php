@@ -113,11 +113,12 @@ class MonitoringController extends Controller
         }
 
         $pdf = Pdf::loadView('dashboard.monitoring_pdf', [
-            'rekap' => $rekap,
-            'month' => $month,
-            'year'  => $year,
-            'labelBulan' => strtoupper($labelBulan),
-        ])->setPaper('a4', 'landscape');
+        'rekap' => $rekap,
+        'month' => $month,
+        'year'  => $year,
+        'labelBulan' => strtoupper($labelBulan),
+    ])
+    ->setPaper('a4', 'portrait');
 
         $filename = 'rekap-monitoring-' . now()->setTimezone('Asia/Jakarta')->format('Y-m-d') . '.pdf';
         return $pdf->download($filename);

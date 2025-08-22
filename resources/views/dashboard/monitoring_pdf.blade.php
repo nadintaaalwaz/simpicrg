@@ -8,7 +8,7 @@
             font-family: Arial, sans-serif;
             font-size: 12px;
             color: #000;
-            margin: 30px;
+            margin: 0;
         }
 
         .kop-header {
@@ -17,8 +17,9 @@
         }
 
         .kop-header img {
-            width: 100%;
-            max-width: 700px;
+            width: 100%;        /* Lebar penuh */
+            height: auto;       /* Jaga proporsi gambar */
+            display: block;
         }
 
         .title {
