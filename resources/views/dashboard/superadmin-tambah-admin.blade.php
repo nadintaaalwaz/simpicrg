@@ -93,29 +93,22 @@
             background-color: #8b2c2a;
         }
 
+        /* --- PERUBAHAN CSS 1 --- */
         .main-content {
             margin-left: 250px;
             flex: 1;
-            padding: 30px;
+            padding: 30px; /* Menghapus padding-top: 90px !important; */
             transition: margin-left 0.3s ease;
-            padding-top: 90px !important;
         }
 
+        /* --- PERUBAHAN CSS 2 --- */
         .header {
-            position: fixed;
-            top: 0;
-            left: 250px;
-            right: 0;
-            height: 60px;
-            background-color: #f2f2f2;
-            z-index: 999;
-            display: flex;
+            display: flex; /* Menyesuaikan style agar sama dengan halaman Edit Admin */
             align-items: center;
-            padding: 0 20px;
             font-size: 20px;
             font-weight: bold;
             color: #600000;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px; /* Mengganti properti fixed position dengan margin bottom */
         }
 
         .header i {
@@ -283,22 +276,38 @@
                 left: 0;
             }
 
+            /* --- PERUBAHAN CSS 3 --- */
             .main-content {
                 margin-left: 0;
                 padding: 20px;
-                padding-top: 150px; 
+                padding-top: 80px; /* Disesuaikan: 60px navbar mobile + 20px padding content */
             }
 
-            .header {
-                position: fixed;
-                top: 60px;
-                left: 0;
-                right: 0;
-                z-index: 998;
-            }
-
+            /* Aturan header fixed di mobile dihapus agar header ikut scroll */
+            
             .form-wrapper {
-                margin-top: 60px; 
+                margin-top: 0; /* Menghapus margin-top spesifik mobile */
+            }
+            
+            .form-card {
+                padding: 30px; /* Menyesuaikan padding card di mobile */
+            }
+
+            /* Menambahkan style responsive untuk form group jika diperlukan (opsional, agar label di atas input) */
+            .form-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .form-group label {
+                width: auto;
+                margin-bottom: 8px;
+            }
+            .form-group input[type="text"],
+            .form-group input[type="email"],
+            .form-group input[type="password"],
+            .form-group select,
+            .password-wrapper {
+                width: 100%;
             }
         }
     </style>
