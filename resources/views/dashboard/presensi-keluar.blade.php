@@ -322,7 +322,12 @@
 
                 <style>
                     #video {
-                        transform: scaleX(-1); /* hilangkan mirror di preview */
+                        /* Default kamera depan mirror */
+                        transform: scaleX(-1);
+                    }
+                    /* Saat kamera belakang aktif, hilangkan mirror */
+                    .back-camera {
+                        transform: scaleX(1) !important;
                     }
                 </style>
 
@@ -391,7 +396,16 @@
                 currentStream = await navigator.mediaDevices.getUserMedia(constraints);
                 video.srcObject = currentStream;
 
-                btnAmbilFoto.style.display = 'inline-block'; // tampilkan tombol ambil foto saat kamera aktif
+                // Atur mirror sesuai kamera
+                if (useFrontCamera) {
+                    video.classList.remove("back-camera");
+                    video.style.transform = "scaleX(-1)";
+                } else {
+                    video.classList.add("back-camera");
+                    video.style.transform = "scaleX(1)";
+                }
+
+                btnAmbilFoto.style.display = 'inline-flex'; 
 
             } catch (err) {
                 console.error(err);
@@ -411,29 +425,37 @@
         function capturePhoto() {
             const btnAmbilFoto = document.getElementById('btnAmbilFoto');
 
+            // Orientasi layar
+            let orientation = (screen.orientation || {}).type || screen.mozOrientation || screen.msOrientation;
+
             canvas.width = video.videoWidth;
             canvas.height = video.videoHeight;
             let context = canvas.getContext('2d');
 
-            // Reset transform dulu (penting biar hasil tidak mirror default)
             context.setTransform(1, 0, 0, 1, 0, 0);
 
             if (useFrontCamera) {
-                // ✅ Kamera depan: dibalik biar hasil tidak mirror
+                // Kamera depan mirror
                 context.translate(canvas.width, 0);
                 context.scale(-1, 1);
             }
 
-            // Gambar video ke canvas
+            // Jika HP landscape → rotasi hasil
+            if (orientation && orientation.includes("landscape")) {
+                canvas.width = video.videoHeight;
+                canvas.height = video.videoWidth;
+                context.translate(canvas.width, 0);
+                context.rotate(Math.PI / 2);
+            }
+
             context.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-            // Reset transform lagi, biar teks timestamp tidak ikut mirror
+            // Reset transform agar teks timestamp tidak ikut mirror
             context.setTransform(1, 0, 0, 1, 0, 0);
 
             // Tambahkan timestamp
             const date = new Date();
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            const tanggal = date.toLocaleDateString('id-ID', options);
+            const tanggal = date.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
             const waktu = date.toLocaleTimeString('id-ID', { hour12: false });
             const timeString = `${tanggal}, ${waktu} WIB`;
 
@@ -455,7 +477,7 @@
             photoPreview.style.display = 'block';
             document.getElementById('foto_keluar').value = dataURL;
 
-            // Matikan kamera & tombol ambil
+            // Matikan kamera & sembunyikan tombol ambil
             if (currentStream) {
                 currentStream.getTracks().forEach(track => track.stop());
             }
