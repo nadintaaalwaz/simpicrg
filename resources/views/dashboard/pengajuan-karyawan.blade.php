@@ -491,7 +491,7 @@
             </div>
 
             <div class="note-bawah">
-                Riwayat Pengajuan Anda
+                Riwayat Perizinan Anda
             </div>
             
             <div class="table-container">
