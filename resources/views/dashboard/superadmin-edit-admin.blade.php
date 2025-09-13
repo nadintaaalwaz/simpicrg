@@ -309,7 +309,7 @@
         <div class="main-content">
             <div class="header">
                 <a href="{{ route('superadmin.user.management') }}" style="color: #600000; text-decoration: none;">
-                    <i class="fas fa-arrow-left"></i> Edit Admin
+                    <i class="fas fa-arrow-left"></i> Form Edit
                 </a>
             </div>
 
