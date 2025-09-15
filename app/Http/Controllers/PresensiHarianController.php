@@ -142,7 +142,7 @@ class PresensiHarianController extends Controller
         Storage::disk('public')->put($fotoPath, $imageData);
 
         $jamSekarang = Carbon::now($tz);
-        $batasTelat = Carbon::createFromTime(8, 0, 0, $tz);
+        $batasTelat = Carbon::createFromTime(7, 30, 0, $tz);
         $status = $jamSekarang->gt($batasTelat) ? 'Terlambat' : 'Hadir';
 
         // Update record (kalau sebelumnya "Tidak Hadir" untuk hari ini), atau buat baru

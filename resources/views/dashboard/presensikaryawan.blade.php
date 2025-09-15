@@ -411,7 +411,7 @@
                 <div class="jam-kerja-box">
                     <div style="text-align: center;">
                         <div style="font-size: 18px; color: #555;">Jam Masuk</div>
-                        <div style="font-size: 28px; font-weight: bold; color:#600000;">08:00</div>
+                        <div style="font-size: 28px; font-weight: bold; color:#600000;">07:30</div>
                     </div>
                     <div style="display: flex; align-items: center;">
                         <i class="fas fa-clock" style="font-size: 36px; color: #600000;"></i>
