@@ -271,36 +271,28 @@
             .filter-wrapper {
                 flex-direction: column;
                 align-items: center;
-                gap: 15px;
+                gap: 10px;
             }
             .filter-form-row {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
+                flex-direction: column;
+                align-items: stretch;
                 width: 100%;
-                gap: 10px;
             }
             .search-container {
                 margin-bottom: 15px;
                 width: 100%;
             }
-            .filter-form select {
-                width: 50%;
-                min-width: 120px;
-            }
-            .filter-form input[type="number"] {
-                width: 100px; /* Lebar tetap untuk input tahun */
-            }
+            .filter-form-row select,
+            .filter-form-row input,
             .filter-form-row button,
             .filter-form-row a {
-                width: auto;
-                min-width: 90px;
+                width: 100%;   /* semua elemen full width */
             }
             .btn-pdf {
-                width: auto;
+                width: 100%;   /* tombol PDF ikut full width */
+                margin-top: 5px;
+                align-self: stretch;
                 justify-content: center;
-                align-self: flex-start; /* Mengatur tombol PDF agar sejajar ke kiri */
-                margin-top: 15px;
             }
         }
     </style>
