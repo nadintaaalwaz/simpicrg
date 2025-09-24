@@ -429,9 +429,6 @@
         function capturePhoto() {
             const btnAmbilFoto = document.getElementById('btnAmbilFoto');
 
-            // Orientasi layar
-            let orientation = (screen.orientation || {}).type || screen.mozOrientation || screen.msOrientation;
-
             canvas.width = video.videoWidth;
             canvas.height = video.videoHeight;
             let context = canvas.getContext('2d');
@@ -444,13 +441,7 @@
                 context.scale(-1, 1);
             }
 
-            // Jika HP landscape → rotasi hasil
-            if (orientation && orientation.includes("landscape")) {
-                canvas.width = video.videoHeight;
-                canvas.height = video.videoWidth;
-                context.translate(canvas.width, 0);
-                context.rotate(Math.PI / 2);
-            }
+            // ❌ Hapus bagian rotasi orientasi landscape
 
             context.drawImage(video, 0, 0, canvas.width, canvas.height);
 
@@ -475,13 +466,11 @@
             context.strokeText(timeString, x, y);
             context.fillText(timeString, x, y);
 
-            // Simpan hasil ke preview + hidden input
             const dataURL = canvas.toDataURL('image/jpeg');
             photoPreview.src = dataURL;
             photoPreview.style.display = 'block';
             document.getElementById('foto_masuk').value = dataURL;
 
-            // Matikan kamera & sembunyikan tombol ambil
             if (currentStream) {
                 currentStream.getTracks().forEach(track => track.stop());
             }

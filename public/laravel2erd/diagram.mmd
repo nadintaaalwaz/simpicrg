@@ -1,0 +1,71 @@
+erDiagram
+    %% Laravel ERD Diagram
+
+    User {
+        string nama
+        string email
+        string jenis_kelamin
+        string password
+        string foto_profile
+        string divisi_id FK
+        string role
+        timestamp email_verified_at
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PresensiKegiatan {
+        bigint id PK
+        string id_user FK
+        string tanggal
+        string deskripsi_kegiatan
+        string foto
+        string latitude
+        string longitude
+        string waktu_kegiatan
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PresensiHarian {
+        string id_user FK
+        date tanggal
+        timestamp jam_masuk
+        timestamp jam_keluar
+        string foto_masuk
+        string foto_keluar
+        string status_kehadiran
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    Pengajuan {
+        string user_id FK
+        string keterangan
+        string tanggal_mulai
+        string tanggal_selesai
+        string bukti
+        string keterangan_tambahan
+        string status
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    HariLibur {
+        date tanggal
+        string keterangan
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    Division {
+        string name
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    User }o--|| Division : "belongs to"
+    PresensiKegiatan }o--|| User : "belongs to"
+    PresensiHarian }o--|| User : "belongs to"
+    Pengajuan }o--|| User : "belongs to"
+    Division ||--o{ User : "has many"
